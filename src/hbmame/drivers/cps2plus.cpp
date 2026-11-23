@@ -6,6 +6,10 @@
 
     8 MiB program: the original encrypted 4 MiB window plus a plaintext
     4 MiB window at a00000..dfffff, for both data reads and opcode fetches.
+    12 MiB program (selected by the size of the program region alone): two
+    more plaintext read-only windows, E at e00000..feffff (region 800000)
+    and F at 500000..5fffff (region a00000). Region 9f0000..9fffff and
+    b00000..bfffff are unreachable padding. An 8 MiB set maps neither.
     64 MiB graphics: object-write alias A14 selects the extra 32 MiB;
     scroll attribute bit 9 selects that half after native bank mapping.
     256 or 512 KiB Z80 program/sequence ROM; up to 32 MiB QSound samples, with the original DSP and Z80 protocol.
@@ -181,6 +185,18 @@ void cps2plus_state::cps2_sound_gain(double gain)
 MACHINE_START_MEMBER(cps2plus_state, cps2plus)
 {
 	MACHINE_START_CALL_MEMBER(cps2);
+	if (memregion("maincpu")->bytes() == PROGRAM_SIZE_12M)
+	{
+		// The 12 MiB program board. Writes stay unmapped, as on the 4 MiB
+		// extension; the windows hold plaintext for data and opcode reads.
+		u8 *const program = memregion("maincpu")->base();
+		for (int const spacenum : { AS_PROGRAM, AS_OPCODES })
+		{
+			address_space &space = m_maincpu->space(spacenum);
+			space.install_rom(0xe00000, 0xfeffff, program + 0x800000);
+			space.install_rom(0x500000, 0x5fffff, program + 0xa00000);
+		}
+	}
 	u32 const sound_bytes = memregion("audiocpu")->bytes();
 	// MAME's standard 0x50000 region includes the 0x8000 loading gap.
 	// The expanded board has exactly 0x80000 linear bytes plus that gap.
@@ -206,8 +222,9 @@ MACHINE_RESET_MEMBER(cps2plus_state, cps2plus)
 
 void cps2plus_state::init_cps2plus()
 {
-	if (memregion("maincpu")->bytes() != PROGRAM_SIZE || memregion("gfx")->bytes() != GRAPHICS_SIZE)
-		fatalerror("cps2plus: expected 8 MiB program and 64 MiB graphics\n");
+	u32 const program = memregion("maincpu")->bytes();
+	if ((program != PROGRAM_SIZE && program != PROGRAM_SIZE_12M) || memregion("gfx")->bytes() != GRAPHICS_SIZE)
+		fatalerror("cps2plus: expected 8 or 12 MiB program and 64 MiB graphics\n");
 	u32 const samples = memregion("qsound")->bytes();
 	if ((samples != 0x800000 && samples != 0x1000000 && samples != 0x2000000) || samples <= m_sample_mask)
 		fatalerror("cps2plus: sample region does not fit the configured address decoder\n");
