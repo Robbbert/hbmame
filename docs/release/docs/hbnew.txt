@@ -12,6 +12,8 @@ New Games
 - [kof2001s54]          Kof2001 (All Rugal, 2026-11-19)
 - [nbajam08]            NBA Jam Tournament Edition 2027
 - [nbajam09]            NBA Jam Tournament Edition Legends
+- [sfa3max]             Street Fighter Alpha 3 MAX (060207U, Backport, 2026-11-28)
+- [sfz3dup]             Street Fighter Zero 3 Double Upper (060119J, Backport, 2026-11-28)
 - [tumblepn]            Tumble Pop (Neo-Geo port, v1.0.0)
 - [vendettan]           Vendetta (Neo-Geo port, v1.0)
 
