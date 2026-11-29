@@ -28,6 +28,7 @@ public:
 
 private:
 	static constexpr u32 PROGRAM_SIZE = 0x800000;
+	static constexpr u32 PROGRAM_SIZE_12M = 0xc00000; // adds CPU windows E and F
 	static constexpr u32 ENCRYPTED_SIZE = 0x400000;
 	static constexpr u32 GRAPHICS_SIZE = 0x4000000;
 	static constexpr u32 OBJECT_TILE_BYTES = 128;

@@ -12,6 +12,8 @@ New Games
 - [kof2001s54]          Kof2001 (All Rugal, 2026-11-19)
 - [nbajam08]            NBA Jam Tournament Edition 2027
 - [nbajam09]            NBA Jam Tournament Edition Legends
+- [sfa3max]             Street Fighter Alpha 3 MAX (060207U, Backport, 2026-11-28)
+- [sfz3dup]             Street Fighter Zero 3 Double Upper (060119J, Backport, 2026-11-28)
 - [tumblepn]            Tumble Pop (Neo-Geo port, v1.0.0)
 - [vendettan]           Vendetta (Neo-Geo port, v1.0)
 
@@ -25,6 +27,10 @@ Updated Games
 - [perfectf]            Perfect Fighter, the (demo v6)
 - [rtypen]              R-Type (Neo-Geo port, v1.3.2)
 - [sd_kodn]             King of Dragons, the (Neo-Geo port, v1.5)
+- [sfa3ru]              Street Fighter Alpha 3 (980904J, English Restoration, 2026-11-28)
+- [sfa3up]              Street Fighter Alpha 3 Upper (060613U, Backport, 2026-11-28)
+- [sfz3rj]              Street Fighter Zero 3 (980904J, Japanese Restoration, 2026-11-28)
+- [sfz3up]              Street Fighter Zero 3 Upper (060525J, Backport, 2026-11-28)
 - [ssridersn]           Sunset Riders (Neo-Geo port, v1.1.1)
 - [sotbn]               Shadow of the Beast (Neo-Geo port, v1.0.0)
 - [tmntn]               Teenage Mutant Ninja Turtles (Neo-Geo port, v1.2)
