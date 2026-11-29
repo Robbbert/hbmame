@@ -26,6 +26,7 @@ Updated Games
 - [rtypen]              R-Type (Neo-Geo port, v1.3.2)
 - [sd_kodn]             King of Dragons, the (Neo-Geo port, v1.5)
 - [ssridersn]           Sunset Riders (Neo-Geo port, v1.1.1)
+- [sotbn]               Shadow of the Beast (Neo-Geo port, v1.0.0)
 - [tmntn]               Teenage Mutant Ninja Turtles (Neo-Geo port, v1.2)
 - [yosaku]              Yosaku
 
