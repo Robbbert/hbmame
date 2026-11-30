@@ -36,6 +36,8 @@ Updated Games
 - [ssridersn]           Sunset Riders (Neo-Geo port, v1.1.1)
 - [sotbn]               Shadow of the Beast (Neo-Geo port, v1.0.0)
 - [tmntn]               Teenage Mutant Ninja Turtles (Neo-Geo port, v1.2)
+- [xmvsfex]             X-Men Vs. Street Fighter EX (USA, 2026-11-29)
+- [xmvsfexj]            X-Men Vs. Street Fighter EX (Japan, 2026-11-29)
 - [yosaku]              Yosaku
 
 
