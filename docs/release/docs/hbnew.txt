@@ -10,6 +10,8 @@ New Games
 - [cninjan]             Caveman Ninja (Neo-Geo port, v1.0.1)
 - [goldnmame]           Golden Poker (MAME tribute edition)
 - [kof2001s54]          Kof2001 (All Rugal, 2026-11-19)
+- [mshexj]              Marvel Super Heroes EX (951117J, 2026-11-29)
+- [mshexu]              Marvel Super Heroes EX (951117U, 2026-11-29)
 - [nbajam08]            NBA Jam Tournament Edition 2027
 - [nbajam09]            NBA Jam Tournament Edition Legends
 - [sfa3max]             Street Fighter Alpha 3 MAX (060207U, Backport, 2026-11-28)

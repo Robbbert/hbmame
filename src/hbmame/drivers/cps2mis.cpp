@@ -2443,6 +2443,74 @@ ROM_START( msh04 )
 	ROM_LOAD( "msh.key",      0x00, 0x14, CRC(b494368e) SHA1(8efc561cec2bcc17902d27ed4e27b7d2b9eccdbc) )
 ROM_END
 
+ROM_START( mshexu )
+	ROM_REGION( CODE_SIZE, "maincpu", 0 )
+	ROM_LOAD16_WORD_SWAP( "mshexu.03g", 0x000000, 0x80000, CRC(c7953d04) SHA1(4a51b038d14216264dfc30535de680e909f10dbc) )
+	ROM_LOAD16_WORD_SWAP( "mshexu.04g", 0x080000, 0x80000, CRC(5457c1b8) SHA1(8c8e86652784645397902e4ebe675bfd1a808757) )
+	ROM_LOAD16_WORD_SWAP( "mshexu.05a", 0x100000, 0x80000, CRC(1aac2a1a) SHA1(89fc2a22a542766ea4ee2b52b1f6f435b6d8c7f0) )
+	ROM_LOAD16_WORD_SWAP( "mshexu.06b", 0x180000, 0x80000, CRC(b2903199) SHA1(c9c7720db3b0d233c2d9c4dcca0e594745b39f80) )
+	ROM_LOAD16_WORD_SWAP( "msh.07a",    0x200000, 0x80000, CRC(c45f8e27) SHA1(4d28e0782c31ce56e728ac6ef5edd10437f00637) )
+	ROM_LOAD16_WORD_SWAP( "mshexu.08a", 0x280000, 0x80000, CRC(1fc2a988) SHA1(49400a9c14df49ed44b963aa173294488ac605b6) )
+	ROM_LOAD16_WORD_SWAP( "msh.09a",    0x300000, 0x80000, CRC(82ec27af) SHA1(caf76268063ba91d28e8af684d60c2d71f29b9b9) )
+	ROM_LOAD16_WORD_SWAP( "mshexu.10b", 0x380000, 0x80000, CRC(b2bc3b1c) SHA1(fc0d9791522b60c609a1151a46232e446352c7e8) )
+
+	ROM_REGION( 0x2000000, "gfx", 0 )
+	ROM_LOAD64_WORD( "mshexu.13m", 0x0000000, 0x400000, CRC(7d5655f3) SHA1(440e6ef48a67cb1b1c5b91c2c915aa6c42270ef8) )
+	ROM_LOAD64_WORD( "mshexu.15m", 0x0000002, 0x400000, CRC(3e225fc2) SHA1(e2229f95f6358afc1bef4cd2a201ab6a8e91bf48) )
+	ROM_LOAD64_WORD( "mshexu.17m", 0x0000004, 0x400000, CRC(edb400e4) SHA1(c4926bce6bb639e4d6df783ee1d0352a4154a1fc) )
+	ROM_LOAD64_WORD( "mshexu.19m", 0x0000006, 0x400000, CRC(41ff6c5a) SHA1(295a37962f76e51f5151cb0877eb6ad2d795d737) )
+	ROM_LOAD64_WORD( "msh.14m",    0x1000000, 0x400000, CRC(4197973e) SHA1(93aeea1a480b5f452c8a40ae3fff956796b859fa) )
+	ROM_LOAD64_WORD( "msh.16m",    0x1000002, 0x400000, CRC(438da4a0) SHA1(ca93b14c3a570f9dd582efbb3f0536a92e535042) )
+	ROM_LOAD64_WORD( "msh.18m",    0x1000004, 0x400000, CRC(4db92d94) SHA1(f1b25ccc0627139ad5b287a8f2ab3b4a2fb8b8e4) )
+	ROM_LOAD64_WORD( "msh.20m",    0x1000006, 0x400000, CRC(a2b0c6c0) SHA1(71016c01c1a706b73cf5b9ac7e384a030c6cf08d) )
+
+	ROM_REGION( QSOUND_SIZE, "audiocpu", 0 )
+	ROM_LOAD( "mshex.01",   0x00000, 0x08000, CRC(04f35a43) SHA1(20c76ce069df18a9daf7763719913925d4ec3707) )
+	ROM_CONTINUE(         0x10000, 0x18000 )
+	ROM_LOAD( "msh.02",     0x28000, 0x20000, CRC(ce67d0d9) SHA1(324226597cc5a11603f04085fef7715a314ecc05) )
+
+	ROM_REGION( 0x400000, "qsound", 0 )
+	ROM_LOAD16_WORD_SWAP( "msh.11m",  0x000000, 0x200000, CRC(37ac6d30) SHA1(ec67421fbf4a08a686e76792cb35e9cbf04d022d) )
+	ROM_LOAD16_WORD_SWAP( "msh.12m",  0x200000, 0x200000, CRC(de092570) SHA1(a03d0df901f6ea79685eaed67db65bee14ec29c6) )
+
+	ROM_REGION( 0x20, "key", 0 )
+	ROM_LOAD( "mshj.key",     0x00, 0x14, CRC(888761ac) SHA1(a1c72deedab2bafe5d594bba905a6274575b6e56) )
+ROM_END
+
+ROM_START( mshexj )
+	ROM_REGION( CODE_SIZE, "maincpu", 0 )
+	ROM_LOAD16_WORD_SWAP( "mshexj.03g", 0x000000, 0x80000, CRC(83442335) SHA1(a0060330cf5323087184da6201333c9069e17f86) )
+	ROM_LOAD16_WORD_SWAP( "mshexj.04g", 0x080000, 0x80000, CRC(0cc916e6) SHA1(6d2d6a2f3277f9140945415d16b946d18fc7eeee) )
+	ROM_LOAD16_WORD_SWAP( "mshexj.05a", 0x100000, 0x80000, CRC(a236ef43) SHA1(1f83b974ea92ce82715b36f34e4d7672ef63cbfb) )
+	ROM_LOAD16_WORD_SWAP( "mshexj.06b", 0x180000, 0x80000, CRC(e86b880d) SHA1(059bda9507a7be28bf6093b6ead4e41021c21d66) )
+	ROM_LOAD16_WORD_SWAP( "msh.07a",    0x200000, 0x80000, CRC(c45f8e27) SHA1(4d28e0782c31ce56e728ac6ef5edd10437f00637) )
+	ROM_LOAD16_WORD_SWAP( "mshexj.08a", 0x280000, 0x80000, CRC(7bd4bec3) SHA1(6276faa6ff6516004c02e2a50dc96412b95201ec) )
+	ROM_LOAD16_WORD_SWAP( "msh.09a",    0x300000, 0x80000, CRC(82ec27af) SHA1(caf76268063ba91d28e8af684d60c2d71f29b9b9) )
+	ROM_LOAD16_WORD_SWAP( "mshexj.10b", 0x380000, 0x80000, CRC(d3a537e6) SHA1(459f56b544a9a0ee7166bbc844619dedf96a1c8b) )
+
+	ROM_REGION( 0x2000000, "gfx", 0 )
+	ROM_LOAD64_WORD( "mshexj.13m", 0x0000000, 0x400000, CRC(7d5655f3) SHA1(440e6ef48a67cb1b1c5b91c2c915aa6c42270ef8) )
+	ROM_LOAD64_WORD( "mshexj.15m", 0x0000002, 0x400000, CRC(3e225fc2) SHA1(e2229f95f6358afc1bef4cd2a201ab6a8e91bf48) )
+	ROM_LOAD64_WORD( "mshexj.17m", 0x0000004, 0x400000, CRC(edb400e4) SHA1(c4926bce6bb639e4d6df783ee1d0352a4154a1fc) )
+	ROM_LOAD64_WORD( "mshexj.19m", 0x0000006, 0x400000, CRC(41ff6c5a) SHA1(295a37962f76e51f5151cb0877eb6ad2d795d737) )
+	ROM_LOAD64_WORD( "msh.14m",    0x1000000, 0x400000, CRC(4197973e) SHA1(93aeea1a480b5f452c8a40ae3fff956796b859fa) )
+	ROM_LOAD64_WORD( "msh.16m",    0x1000002, 0x400000, CRC(438da4a0) SHA1(ca93b14c3a570f9dd582efbb3f0536a92e535042) )
+	ROM_LOAD64_WORD( "msh.18m",    0x1000004, 0x400000, CRC(4db92d94) SHA1(f1b25ccc0627139ad5b287a8f2ab3b4a2fb8b8e4) )
+	ROM_LOAD64_WORD( "msh.20m",    0x1000006, 0x400000, CRC(a2b0c6c0) SHA1(71016c01c1a706b73cf5b9ac7e384a030c6cf08d) )
+
+	ROM_REGION( QSOUND_SIZE, "audiocpu", 0 )
+	ROM_LOAD( "mshex.01",   0x00000, 0x08000, CRC(04f35a43) SHA1(20c76ce069df18a9daf7763719913925d4ec3707) )
+	ROM_CONTINUE(         0x10000, 0x18000 )
+	ROM_LOAD( "msh.02",     0x28000, 0x20000, CRC(ce67d0d9) SHA1(324226597cc5a11603f04085fef7715a314ecc05) )
+
+	ROM_REGION( 0x400000, "qsound", 0 )
+	ROM_LOAD16_WORD_SWAP( "msh.11m",  0x000000, 0x200000, CRC(37ac6d30) SHA1(ec67421fbf4a08a686e76792cb35e9cbf04d022d) )
+	ROM_LOAD16_WORD_SWAP( "msh.12m",  0x200000, 0x200000, CRC(de092570) SHA1(a03d0df901f6ea79685eaed67db65bee14ec29c6) )
+
+	ROM_REGION( 0x20, "key", 0 )
+	ROM_LOAD( "mshj.key",     0x00, 0x14, CRC(888761ac) SHA1(a1c72deedab2bafe5d594bba905a6274575b6e56) )
+ROM_END
+
  /****************************
  19XX The War Against Destiny
 *******************************/
@@ -8591,6 +8659,8 @@ GAME( 2014, msh01,      msh,      cps2,      cps2_2p6b, cps2_state, init_cps2, R
 GAME( 2015, msh02,      msh,      cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "hack", "Marvel Super Heroes (951024E, Enhanced Edition, 2015-12-04)", MACHINE_SUPPORTS_SAVE )
 GAME( 1995, msh03,      msh,      cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "Pipi899", "Marvel Super Heroes (951117J, Get maximum power on attack)", MACHINE_SUPPORTS_SAVE )
 GAME( 1995, msh04,      msh,      cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "Yumeji", "Marvel Super Heroes (951024E, Enable Hidden Characters)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, mshexu,     msh,      cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Marvel Super Heroes EX (951117U, 2026-11-29)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, mshexj,     msh,      cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Marvel Super Heroes EX (951117J, 2026-11-29)", MACHINE_SUPPORTS_SAVE )
 // Marvel Super Heroes Vs. Street Fighter
 GAME( 2010, mshvsf01,   mshvsf,   cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "Kakakawa", "Marvel Super Heroes Vs. Street Fighter (970625E, Substitute At Any Time, 2010-08-18)", MACHINE_SUPPORTS_SAVE )
 GAME( 2013, mshvsf02,   mshvsf,   cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "Kakakawa", "Marvel Super Heroes Vs. Street Fighter (970625E, Enhanced Edition, 2013-10-08)", MACHINE_SUPPORTS_SAVE )
