@@ -552,6 +552,7 @@ files {
 
 createHBMAMEProjects(_target, _subtarget, "midway")
 files {
+	MAME_DIR .. "src/hbmame/drivers/invcomm.cpp",
 	MAME_DIR .. "src/hbmame/drivers/invaders.cpp",
 	MAME_DIR .. "src/hbmame/drivers/spcenctr.cpp",
 	MAME_DIR .. "src/hbmame/drivers/astrocde.cpp",

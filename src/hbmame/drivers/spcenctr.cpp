@@ -8,36 +8,11 @@ Some sounds are missing
 
 Can't use namespace here, won't compile
 ***************************************************************************************/
-#include "emu.h"
-#include "cpu/i8085/i8085.h"
+#include "invcomm.h"
 #include "machine/eepromser.h"
 #include "machine/timer.h"
-#include "machine/watchdog.h"
 #include "sound/discrete.h"
-#include "sound/sn76477.h"
-#include "screen.h"
-#include "speaker.h"
 #include "spcenctr.lh"
-
-#define MW8080BW_MASTER_CLOCK             (19968000.0)
-#define MW8080BW_CPU_CLOCK                (MW8080BW_MASTER_CLOCK / 10)
-#define MW8080BW_PIXEL_CLOCK              (MW8080BW_MASTER_CLOCK / 4)
-#define MW8080BW_HTOTAL                   (0x140)
-#define MW8080BW_HBEND                    (0x000)
-#define MW8080BW_HBSTART                  (0x100)
-#define MW8080BW_VTOTAL                   (0x106)
-#define MW8080BW_VBEND                    (0x000)
-#define MW8080BW_VBSTART                  (0x0e0)
-#define MW8080BW_VCOUNTER_START_NO_VBLANK (0x020)
-#define MW8080BW_VCOUNTER_START_VBLANK    (0x0da)
-#define MW8080BW_INT_TRIGGER_COUNT_1      (0x080)
-#define MW8080BW_INT_TRIGGER_VBLANK_1     (0)
-#define MW8080BW_INT_TRIGGER_COUNT_2      MW8080BW_VCOUNTER_START_VBLANK
-#define MW8080BW_INT_TRIGGER_VBLANK_2     (1)
-#define MW8080BW_60HZ                     (MW8080BW_PIXEL_CLOCK / MW8080BW_HTOTAL / MW8080BW_VTOTAL)
-
-// +4 is added to HBSTART because the hardware displays that many pixels after setting HBLANK
-#define MW8080BW_HPIXCOUNT                (MW8080BW_HBSTART + 4)
 
 class spcenctr_audio_device : public device_t
 {
@@ -64,46 +39,25 @@ private:
 	bool m_sound_en = 0;
 };
 
-class spcenctr_state : public driver_device
+class spcenctr_state : public invcomm_class
 {
 public:
 	spcenctr_state(const machine_config &mconfig, device_type type, const char *tag)
-		: driver_device(mconfig, type, tag)
-		, m_maincpu(*this,"maincpu")
-		, m_watchdog(*this, "watchdog")
-		, m_main_ram(*this, "main_ram")
-		, m_screen(*this, "screen")
+		: invcomm_class(mconfig, type, tag)
 		, m_soundboard(*this, "soundboard")
 	{ }
 
 	void spcenctr(machine_config &config);
 
-	IRQ_CALLBACK_MEMBER(interrupt_vector);
-
 private:
 	virtual void machine_start() override;
 	virtual void machine_reset() override;
 
-	void int_enable_w(int);
-
 	// device/memory pointers
-	required_device<cpu_device> m_maincpu;
-	required_device<watchdog_timer_device> m_watchdog;
-	required_shared_ptr<uint8_t> m_main_ram;
-	required_device<screen_device> m_screen;
 	required_device<spcenctr_audio_device> m_soundboard;
 
-	void main_map(address_map &map);
+	void mem_map(address_map &map);
 	void io_map(address_map &map);
-
-	attotime m_interrupt_time;
-	emu_timer *m_interrupt_timer = nullptr;
-
-	bool m_int_enable = 0;
-
-	TIMER_CALLBACK_MEMBER(interrupt_trigger);
-	uint8_t vpos_to_vysnc_chain_counter(int vpos);
-	int vysnc_chain_counter_to_vpos(uint8_t counter, int vblank);
 
 	void io_w(offs_t offset, u8 data);
 
@@ -111,93 +65,11 @@ private:
 
 	u8 m_trench_width = 0;
 	u8 m_trench_center = 0;
-	u8 m_trench_slope[16];  // 16x4 bit RAM
+	u8 m_trench_slope[16]{};  // 16x4 bit RAM
 	u8 m_bright_control = 0;
 	u8 m_brightness = 0;
 };
 
-
-/*************************************
- *
- *  Interrupt generation
- *
- *************************************/
-
-uint8_t spcenctr_state::vpos_to_vysnc_chain_counter( int vpos )
-{
-	/* convert from a vertical position to the actual values on the vertical sync counters */
-	uint8_t counter;
-	int vblank = (vpos >= MW8080BW_VBSTART);
-
-	if (vblank)
-		counter = vpos - MW8080BW_VBSTART + MW8080BW_VCOUNTER_START_VBLANK;
-	else
-		counter = vpos + MW8080BW_VCOUNTER_START_NO_VBLANK;
-
-	return counter;
-}
-
-int spcenctr_state::vysnc_chain_counter_to_vpos( uint8_t counter, int vblank )
-{
-	/* convert from the vertical sync counters to an actual vertical position */
-	int vpos;
-
-	if (vblank)
-		vpos = counter - MW8080BW_VCOUNTER_START_VBLANK + MW8080BW_VBSTART;
-	else
-		vpos = counter - MW8080BW_VCOUNTER_START_NO_VBLANK;
-
-	return vpos;
-}
-
-TIMER_CALLBACK_MEMBER(spcenctr_state::interrupt_trigger)
-{
-	int const vpos = m_screen->vpos();
-	uint8_t const counter = vpos_to_vysnc_chain_counter(vpos);
-
-	if (m_int_enable)
-	{
-		m_maincpu->set_input_line(0, ASSERT_LINE);
-		m_interrupt_time = machine().time();
-	}
-	else
-		m_maincpu->set_input_line(0, CLEAR_LINE);
-
-	// set up for next interrupt
-	uint8_t next_counter;
-	int next_vblank;
-	if (counter == MW8080BW_INT_TRIGGER_COUNT_1)
-	{
-		next_counter = MW8080BW_INT_TRIGGER_COUNT_2;
-		next_vblank = MW8080BW_INT_TRIGGER_VBLANK_2;
-	}
-	else
-	{
-		next_counter = MW8080BW_INT_TRIGGER_COUNT_1;
-		next_vblank = MW8080BW_INT_TRIGGER_VBLANK_1;
-	}
-
-	int const next_vpos = vysnc_chain_counter_to_vpos(next_counter, next_vblank);
-	m_interrupt_timer->adjust(m_screen->time_until_pos(next_vpos));
-}
-
-void spcenctr_state::int_enable_w(int state)
-{
-	m_int_enable = state;
-}
-
-IRQ_CALLBACK_MEMBER(spcenctr_state::interrupt_vector)
-{
-	int vpos = m_screen->vpos();
-	// MAME scheduling quirks cause this to happen more often than you might think, in fact far too often
-	if (machine().time() < m_interrupt_time)
-		vpos++;
-	uint8_t counter = vpos_to_vysnc_chain_counter(vpos);
-	uint8_t vector = 0xc7 | ((counter & 0x40) >> 2) | ((~counter & 0x40) >> 3);
-
-	m_maincpu->set_input_line(0, CLEAR_LINE);
-	return vector;
-}
 
 /*************************************
  *
@@ -207,10 +79,7 @@ IRQ_CALLBACK_MEMBER(spcenctr_state::interrupt_vector)
 
 void spcenctr_state::machine_reset()
 {
-	int vpos = vysnc_chain_counter_to_vpos(MW8080BW_INT_TRIGGER_COUNT_1, MW8080BW_INT_TRIGGER_VBLANK_1);
-	m_interrupt_timer->adjust(m_screen->time_until_pos(vpos));
-
-	m_interrupt_time = attotime::zero;
+	invcomm_class::machine_reset();
 }
 
 //************************************************** VIDEO *************************************************
@@ -253,7 +122,7 @@ uint32_t spcenctr_state::screen_update(screen_device &screen, bitmap_rgb32 &bitm
 
 	uint8_t x = 0;
 	uint8_t y = MW8080BW_VCOUNTER_START_NO_VBLANK;
-	uint8_t video_data = 0;
+	uint8_t data = 0;
 	uint8_t draw_line = 0;
 	uint8_t draw_trench = 0;
 	uint8_t draw_floor = 0;
@@ -273,7 +142,7 @@ uint32_t spcenctr_state::screen_update(screen_device &screen, bitmap_rgb32 &bitm
 	while (1)
 	{
 		// plot the current pixel
-		uint8_t bit = video_data & 0x01;
+		uint8_t bit = data & 0x01;
 		pen_t pen = bit ? rgb_t::white() : rgb_t::black();
 
 		if (!(width & 0x80) && draw_trench) // possibly draw trench in the background, top of trench first
@@ -301,29 +170,30 @@ uint32_t spcenctr_state::screen_update(screen_device &screen, bitmap_rgb32 &bitm
 
 		bitmap.pix(y - MW8080BW_VCOUNTER_START_NO_VBLANK, x) = pen;
 
-		center = center + 1;
+		center++;
 		width = width + ((center & 0x80) ? -1 : 1);
 		floor_width = floor_width + ((center & 0x80) ? -1 : 1);
 
 		// next pixel
-		video_data = video_data >> 1;
-		x = x + 1;
+		data >>= 1;
+		x++;
 
 		if (x == 0) // end of line?
 		{
 			// yes, flush out the shift register
 			for (int i = 0; i < 4; i++)
 			{
-				if (video_data & 0x01)
+				if (data & 0x01)
 					pen = rgb_t::white();
-				else if(m_brightness)
+				else
+				if(m_brightness)
 					pen = rgb_t(m_brightness, m_brightness, m_brightness);
 				else
 					pen = rgb_t::black();
 
 				bitmap.pix(y - MW8080BW_VCOUNTER_START_NO_VBLANK, 256 + i) = pen;
 
-				video_data = video_data >> 1;
+				data >>= 1;
 			}
 
 			/* update the trench control for the next line */
@@ -353,16 +223,17 @@ uint32_t spcenctr_state::screen_update(screen_device &screen, bitmap_rgb32 &bitm
 				floor_width = floor_width + ((m_trench_slope[y & 0x0f] & 0x0c) >> 2);
 
 			// next row, video_data is now 0, so the next line will start with 4 blank pixels
-			y = y + 1;
+			y++;
 
 			// end of screen?
 			if (y == 0)
 				break;
 		}
-		else if ((x & 0x07) == 0x04) // the video RAM is read at every 8 pixels starting with pixel 4
+		else
+		if ((x & 0x07) == 0x04) // the video RAM is read at every 8 pixels starting with pixel 4
 		{
 			offs_t const offs = ((offs_t)y << 5) | (x >> 3);
-			video_data = m_main_ram[offs];
+			data = m_main_ram[offs];
 		}
 	}
 
@@ -1009,7 +880,7 @@ void spcenctr_state::io_w(offs_t offset, u8 data)
 }
 
 
-void spcenctr_state::main_map(address_map &map)
+void spcenctr_state::mem_map(address_map &map)
 {
 	map.global_mask(0x7fff);
 	map(0x0000, 0x1fff).rom().nopw();
@@ -1083,7 +954,7 @@ void spcenctr_state::spcenctr(machine_config &config)
 {
 	/* basic machine hardware */
 	i8080_cpu_device &maincpu(I8080(config, m_maincpu, MW8080BW_CPU_CLOCK));
-	maincpu.set_addrmap(AS_PROGRAM, &spcenctr_state::main_map);
+	maincpu.set_addrmap(AS_PROGRAM, &spcenctr_state::mem_map);
 	maincpu.set_addrmap(AS_IO, &spcenctr_state::io_map);
 	maincpu.set_irq_acknowledge_callback(FUNC(spcenctr_state::interrupt_vector));
 	maincpu.out_inte_func().set(FUNC(spcenctr_state::int_enable_w));
@@ -1124,6 +995,6 @@ ROM_START( senctest )
 	ROM_LOAD( "m645a-4m26.a1", 0x5800, 0x0800, CRC(7f1d1f44) SHA1(2f4951171a55e7ac072742fa24eceeee6aca7e39) )
 ROM_END
 
-GAMEL( 1980, spcenctr,   0,        spcenctr, spcenctr, spcenctr_state, empty_init, ROT0,   "Midway", "Space Encounters", MACHINE_SUPPORTS_SAVE, layout_spcenctr )
-GAMEL( 2008, senctest, spcenctr,   spcenctr, spcenctr, spcenctr_state, empty_init, ROT0,   "Timothy Shiels", "Space Encounters Test Rom", MACHINE_SUPPORTS_SAVE, layout_spcenctr )
+GAMEL( 1980, spcenctr,   0,        spcenctr, spcenctr, spcenctr_state, empty_init, ROT0, "Midway", "Space Encounters", MACHINE_SUPPORTS_SAVE, layout_spcenctr )
+GAMEL( 2008, senctest, spcenctr,   spcenctr, spcenctr, spcenctr_state, empty_init, ROT0, "Timothy Shiels", "Space Encounters Test Rom", MACHINE_SUPPORTS_SAVE, layout_spcenctr )
 

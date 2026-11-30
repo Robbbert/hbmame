@@ -6,99 +6,50 @@ Yosaku, recreated by AI and Stuey's Repair Shop.
 
 The maker shows as OLCA CORPORATION, assumed to actually be ORCA.
 
-Game seems to be mostly fine, except when the wild boar appears. In the invulnerability
- mode you simply swing your axe at it and it dies. But in normal mode swinging the axe
- does nothing and the player loses a life.
-If you pause for a bit, a supercharged snake may kill you from below.
-Because of these things, a game generally lasts less than a minute, even with 6 lives.
+1. Use your axe to chop a tree from both sides to make it fall.
+   3 or 4 swings on the left side, 4 on the right.
+2. Watch out for the boar. Kill it with your axe, don't let it touch you.
+3. Snakes and falling twigs can also kill you.
+4. Bird shit stuns you for a few seconds, leaving you unable to move.
+5. If you take a break, a supercharged snake may suddenly emerge from below and kill you.
+6. The last digit of the level number shows in the trees.
+7. Each fallen tree gives (level*100) points.
 
 *******************************************************************************************/
 
-#include "emu.h"
-#include "cpu/i8085/i8085.h"
-#include "machine/mb14241.h"
-#include "machine/watchdog.h"
-#include "sound/samples.h"
-#include "sound/sn76477.h"
+#include "invcomm.h"
 #include "sound/discrete.h"
-#include "emupal.h"
-#include "screen.h"
-#include "speaker.h"
+
+#undef  MW8080BW_HBEND
+#define MW8080BW_HBEND                    0x007
+#undef  MW8080BW_HPIXCOUNT
+#define MW8080BW_HPIXCOUNT                MW8080BW_HBSTART - 8
 
 namespace {
 
-#define MW8080BW_MASTER_CLOCK             (19968000.0)
-#define MW8080BW_CPU_CLOCK                (MW8080BW_MASTER_CLOCK / 10)
-#define MW8080BW_PIXEL_CLOCK              (MW8080BW_MASTER_CLOCK / 4)
-#define MW8080BW_HTOTAL                   (0x140)
-#define MW8080BW_HBEND                    (0x000)
-#define MW8080BW_HBSTART                  (0x100)
-#define MW8080BW_VTOTAL                   (0x106)
-#define MW8080BW_VBEND                    (0x000)
-#define MW8080BW_VBSTART                  (0x0e0)
-#define MW8080BW_VCOUNTER_START_NO_VBLANK (0x020)
-#define MW8080BW_VCOUNTER_START_VBLANK    (0x0da)
-#define MW8080BW_INT_TRIGGER_COUNT_1      (0x080)
-#define MW8080BW_INT_TRIGGER_VBLANK_1     (0)
-#define MW8080BW_INT_TRIGGER_COUNT_2      MW8080BW_VCOUNTER_START_VBLANK
-#define MW8080BW_INT_TRIGGER_VBLANK_2     (1)
-#define MW8080BW_HPIXCOUNT                MW8080BW_HBSTART
-
-
-class yosaku_class : public driver_device
+class yosaku_class : public invcomm_class
 {
 public:
 	yosaku_class(const machine_config &mconfig, device_type type, const char *tag)
-		: driver_device(mconfig, type, tag)
-		, m_maincpu(*this,"maincpu")
-		, m_palette(*this, "palette")
-		, m_main_ram(*this, "main_ram")
+		: invcomm_class(mconfig, type, tag)
 		, m_colorram(*this, "colorram")
-		, m_mb14241(*this,"mb14241")
-		, m_watchdog(*this, "watchdog")
-		, m_samples(*this, "samples")
-		, m_sn(*this, "snsnd")
 		, m_discrete(*this, "discrete")
-		, m_screen(*this, "screen")
 	{ }
 
 	void yosaku(machine_config &config);
 
-protected:
-
-	void machine_start() override;
-	void machine_reset() override;
+private:
 	void mem_map(address_map &map);
 	void io_map(address_map &map);
-	required_device<i8080_cpu_device> m_maincpu;
-	required_device<palette_device> m_palette;
-	required_shared_ptr<u8> m_main_ram;
 	required_shared_ptr<u8> m_colorram;
-	optional_device<mb14241_device> m_mb14241;
-	optional_device<watchdog_timer_device> m_watchdog;
-	optional_device<samples_device> m_samples;
-	required_device<sn76477_device> m_sn;
 	required_device<discrete_sound_device> m_discrete;
-	required_device<screen_device> m_screen;
 	// video
 	u32 screen_update(screen_device &screen, bitmap_rgb32 &bitmap, const rectangle &cliprect);
-	bool m_flip_screen = false;
 	void colour_w(offs_t, uint8_t);
-	// interrupts
-	bool m_int_enable = 0;
-	void int_enable_w(int);
-	TIMER_CALLBACK_MEMBER(interrupt_trigger);
-	IRQ_CALLBACK_MEMBER(interrupt_vector);
-	attotime m_interrupt_time;
-	emu_timer *m_interrupt_timer = nullptr;
-	int vpos_to_vysnc_chain_counter(int);
-	int vysnc_chain_counter_to_vpos(uint8_t, int);
 	// sound
 	void port00_w(uint8_t);
 	void port03_w(uint8_t);
 	void port05_w(uint8_t);
-	uint8_t m_port03 = 0;
-	uint8_t m_port05 = 0;
 };
 
 static const discrete_dac_r1_ladder indianbt_music_dac =
@@ -186,105 +137,6 @@ void yosaku_class::port05_w(uint8_t data)
 	m_flip_screen = BIT(data, 5) & BIT(ioport("IN2")->read(), 2);
 
 	m_port05 = data;
-}
-
-void yosaku_class::machine_start()
-{
-	m_interrupt_timer = timer_alloc(FUNC(yosaku_class::interrupt_trigger), this);
-	save_item(NAME(m_flip_screen));
-	save_item(NAME(m_port03));
-	save_item(NAME(m_port05));
-}
-
-
-void yosaku_class::machine_reset()
-{
-	m_flip_screen = 0;
-
-	port03_w(0);
-	port05_w(0);
-
-	int vpos = vysnc_chain_counter_to_vpos(MW8080BW_INT_TRIGGER_COUNT_1, MW8080BW_INT_TRIGGER_VBLANK_1);
-	m_interrupt_timer->adjust(m_screen->time_until_pos(vpos));
-
-	m_interrupt_time = attotime::zero;
-}
-
-int yosaku_class::vpos_to_vysnc_chain_counter( int vpos )
-{
-	/* convert from a vertical position to the actual values on the vertical sync counters */
-	int counter;
-	int vblank = (vpos >= MW8080BW_VBSTART);
-
-	if (vblank)
-		counter = vpos - MW8080BW_VBSTART + MW8080BW_VCOUNTER_START_VBLANK;
-	else
-		counter = vpos + MW8080BW_VCOUNTER_START_NO_VBLANK;
-
-	return counter;
-}
-
-
-int yosaku_class::vysnc_chain_counter_to_vpos( u8 counter, int vblank )
-{
-	/* convert from the vertical sync counters to an actual vertical position */
-	int vpos;
-
-	if (vblank)
-		vpos = counter - MW8080BW_VCOUNTER_START_VBLANK + MW8080BW_VBSTART;
-	else
-		vpos = counter - MW8080BW_VCOUNTER_START_NO_VBLANK;
-
-	return vpos;
-}
-
-TIMER_CALLBACK_MEMBER(yosaku_class::interrupt_trigger)
-{
-	int const vpos = m_screen->vpos();
-	uint8_t const counter = vpos_to_vysnc_chain_counter(vpos);
-
-	if (m_int_enable)
-	{
-		m_maincpu->set_input_line(0, ASSERT_LINE);
-		m_interrupt_time = machine().time();
-	}
-	else
-		m_maincpu->set_input_line(0, CLEAR_LINE);
-
-	// set up for next interrupt
-	uint8_t next_counter;
-	int next_vblank;
-	if (counter == MW8080BW_INT_TRIGGER_COUNT_1)
-	{
-		next_counter = MW8080BW_INT_TRIGGER_COUNT_2;
-		next_vblank = MW8080BW_INT_TRIGGER_VBLANK_2;
-	}
-	else
-	{
-		next_counter = MW8080BW_INT_TRIGGER_COUNT_1;
-		next_vblank = MW8080BW_INT_TRIGGER_VBLANK_1;
-	}
-
-	int const next_vpos = vysnc_chain_counter_to_vpos(next_counter, next_vblank);
-	m_interrupt_timer->adjust(m_screen->time_until_pos(next_vpos));
-}
-
-void yosaku_class::int_enable_w(int state)
-{
-	m_int_enable = state;
-}
-
-IRQ_CALLBACK_MEMBER(yosaku_class::interrupt_vector)
-{
-	int vpos = m_screen->vpos();
-	// MAME scheduling quirks cause this to happen more often than you might think, in fact far too often
-	if (machine().time() < m_interrupt_time)
-		vpos++;
-	uint8_t counter = vpos_to_vysnc_chain_counter(vpos);
-	uint8_t vector = 0xc7 | ((counter & 0x40) >> 2) | ((~counter & 0x40) >> 3);
-
-	m_maincpu->set_input_line(0, CLEAR_LINE);
-	return vector;
 }
 
 void yosaku_class::colour_w(offs_t offset, u8 data)
@@ -397,7 +249,6 @@ void yosaku_class::yosaku(machine_config &config)
 	PALETTE(config, m_palette, palette_device::RBG_3BIT);
 
 	WATCHDOG_TIMER(config, m_watchdog);
-	//MCFG_MACHINE_START_OVERRIDE(yosaku_class,sflush)
 
 	// add shifter
 	MB14241(config, m_mb14241);
