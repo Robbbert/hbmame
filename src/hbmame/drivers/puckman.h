@@ -1,10 +1,11 @@
 // license:BSD-3-Clause
-// copyright-holders:Nicola Salmoria
+// copyright-holders:Nicola Salmoria, Robbbert
 #ifndef INCLUDES_PUCKMAN_H
 #define INCLUDES_PUCKMAN_H
 
 #pragma once
 
+#include "emu.h"
 #include "machine/74259.h"
 #include "machine/watchdog.h"
 #include "sound/namco.h"
@@ -214,9 +215,6 @@ protected:
 	void pm4n1c_map(address_map &map);
 	void pm4n1d_map(address_map &map);
 	void piranha_writeport(address_map &map);
-	//void woodpek_map(address_map &map);
-	//void woodpek_map(address_map &map);
-	//void woodpek_map(address_map &map);
 	DECLARE_VIDEO_START(pacmanx);
 	DECLARE_VIDEO_START(multipac);
 	u32 screen_update_pacmanx(screen_device &screen, bitmap_ind16 &bitmap, const rectangle &cliprect);
@@ -255,6 +253,28 @@ protected:
 	u8 hbmame_pacplus_decode(offs_t addr, u8 e);
 // END HBMAME
 };
+
+#define PACMAN_SOUND_PROMS \
+	ROM_REGION( 0x0200, "namco", 0 ) \
+	ROM_LOAD( "82s126.1m",    0x0000, 0x0100, CRC(a9cc86bf) SHA1(bbcec0570aeceb582ff8238a4bc8546a23430081) ) \
+	ROM_LOAD( "82s126.3m",    0x0100, 0x0100, CRC(77245b66) SHA1(0c4d0bee858b97632411c440bea6948a74759746) )
+
+#define PACMAN_PROMS \
+	ROM_REGION( 0x0120, "proms", 0 ) \
+	ROM_LOAD( "82s123.7f",    0x0000, 0x0020, CRC(2fc650bd) SHA1(8d0268dee78e47c712202b0ec4f1f51109b1f2a5) ) \
+	ROM_LOAD( "82s126.4a",    0x0020, 0x0100, CRC(3eb3a8e4) SHA1(19097b5f60d1030f8b82d9f1d3a241f93e5c75d6) ) \
+	PACMAN_SOUND_PROMS
+
+#define PACPLUS_PROMS \
+	ROM_REGION( 0x0120, "proms", 0 ) \
+	ROM_LOAD( "pacplus.7f",   0x0000, 0x0020, CRC(063dd53a) SHA1(2e43b46ec3b101d1babab87cdaddfa944116ec06) ) \
+	ROM_LOAD( "pacplus.4a",   0x0020, 0x0100, CRC(e271a166) SHA1(cf006536215a7a1d488eebc1d8a2e2a8134ce1a6) ) \
+	PACMAN_SOUND_PROMS
+
+INPUT_PORTS_EXTERN( mspacman );
+INPUT_PORTS_EXTERN( mspacpls );
+INPUT_PORTS_EXTERN( pacman );
+INPUT_PORTS_EXTERN( pacman0 );
 
 #endif
 

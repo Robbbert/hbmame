@@ -1,7 +1,6 @@
 // license:GPL_2.0
 // copyright-holders:Robbbert
 
-#include "emu.h"
 #include "puckman.h"
 
 #include "cpu/z80/z80.h"

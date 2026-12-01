@@ -722,6 +722,9 @@ files {
 createHBMAMEProjects(_target, _subtarget, "puckman")
 files {
 	MAME_DIR .. "src/hbmame/drivers/jrpacman.cpp",
+	MAME_DIR .. "src/hbmame/drivers/maketrax.cpp",
+	MAME_DIR .. "src/hbmame/drivers/mspacman.cpp",
+	MAME_DIR .. "src/hbmame/drivers/multipac.cpp",
 	MAME_DIR .. "src/hbmame/drivers/puckman.cpp",
 	MAME_DIR .. "src/hbmame/drivers/puckman_v.cpp",
 	MAME_DIR .. "src/hbmame/drivers/pengo.cpp",

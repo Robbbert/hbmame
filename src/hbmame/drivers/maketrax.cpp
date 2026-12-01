@@ -6,6 +6,8 @@
  *
  *************************************/
 
+#include "puckman.h"
+
 void puckman_state::maketrax_protection_w(u8 data)
 {
 	if (data == 0) // disable protection / reset?

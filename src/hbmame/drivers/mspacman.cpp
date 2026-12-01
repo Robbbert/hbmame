@@ -1,8 +1,9 @@
 // license:GPL_2.0
 // copyright-holders:Robbbert
-/* ===== MS PAC MAN ======
+// ===== MS PAC MAN ======
 
-*/
+#include "puckman.h"
+#include "machine/nvram.h"
 
 #define mspacman_enable_decode_latch(m)  m.root_device().membank("bank1")->set_entry(1)
 #define mspacman_disable_decode_latch(m) m.root_device().membank("bank1")->set_entry(0)
