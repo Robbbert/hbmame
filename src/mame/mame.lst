@@ -18692,6 +18692,7 @@ pongboo2
 royalmah
 royalmj
 rkjanoh2
+schange
 seljan
 suzume
 tahjong
@@ -21804,6 +21805,8 @@ fl7_500_gs16
 fl7_500_gs17
 fl7_500_gs18
 fl7_500_gs19
+fl7_500_gs20
+fl7_500_gs21
 fl7_1000
 fl7_2000
 fl7_2k16
@@ -34848,6 +34851,7 @@ valkyrie
 
 @source:namco/namcos10.cpp
 ballpom
+ccshinch
 chocovdr
 dicerom
 g13jnr
