@@ -1,10 +1,28 @@
 // license:GPL_2.0
 // copyright-holders:Robbbert
 #include "../mame/namco/galaga.cpp"
-#include "galaga.h"
+#include "sound/samples.h"
+
+class galaga_class : public galaga_state
+{
+public:
+	galaga_class(const machine_config &mconfig, device_type type, const char *tag)
+		: galaga_state(mconfig, type, tag)
+		, m_samples(*this, "samples")
+		, m_06xx(*this, "06xx")
+		{ }
+
+	void galaga_sample_w(offs_t offset, u8 data);
+	void galagost(machine_config &config);
+	void galagost_map(address_map &map);
+
+private:
+	optional_device<samples_device> m_samples;
+	optional_device<namco_06xx_device> m_06xx;
+};
 
 // Produce pacman death sound in galagost
-void galaga_hbmame::galaga_sample_w(offs_t offset, u8 data)
+void galaga_class::galaga_sample_w(offs_t offset, u8 data)
 {
 	m_06xx->data_w ( offset, data & 0xcf );
 	// When ship blows up, the game sends the sequence 10 10 20 20
@@ -21,16 +39,16 @@ static const char *const galagost_sample_names[] =
 	nullptr   /* end of array */
 };
 
-void galaga_hbmame::galagost_map(address_map &map)
+void galaga_class::galagost_map(address_map &map)
 {
 	galaga_map(map);
-	map(0x7000,0x70ff).r("06xx",FUNC(namco_06xx_device::data_r)).w(FUNC(galaga_hbmame::galaga_sample_w));
+	map(0x7000,0x70ff).r("06xx",FUNC(namco_06xx_device::data_r)).w(FUNC(galaga_class::galaga_sample_w));
 }
 
-void galaga_hbmame::galagost(machine_config &config)
+void galaga_class::galagost(machine_config &config)
 {
 	galaga(config);
-	m_maincpu->set_addrmap(AS_PROGRAM, &galaga_hbmame::galagost_map);
+	m_maincpu->set_addrmap(AS_PROGRAM, &galaga_class::galagost_map);
 
 	/* sound hardware */
 	SAMPLES(config, m_samples);
@@ -686,8 +704,8 @@ GAME( 2000, galagaef,     galaga,  galaga,   galagamw, galaga_state,  init_galag
 GAME( 1981, galagaf,      galaga,  galaga,   galaga,   galaga_state,  init_galaga,  ROT90, "Namco", "Galaga (Fast Shoot Hack)", MACHINE_SUPPORTS_SAVE )
 GAME( 2007, galagap,      galaga,  galaga,   galaga,   galaga_state,  init_galaga,  ROT90, "Don Hodges", "Galaga (patched)", MACHINE_SUPPORTS_SAVE )
 GAME( 1981, galagix,      galaga,  galaga,   galaga,   galaga_state,  init_galaga,  ROT90, "Grand Master Peter", "Galagix", MACHINE_SUPPORTS_SAVE )
-GAME( 2002, galagost,     galaga,  galagost, galaga,   galaga_hbmame, init_galaga,  ROT90, "Twisty", "Galaga Ghost (Set 1)", MACHINE_SUPPORTS_SAVE )
-GAME( 2002, galagosb,     galaga,  galagost, galaga,   galaga_hbmame, init_galaga,  ROT90, "Twisty", "Galaga Ghost (Set 2, 2002-11-28)", MACHINE_SUPPORTS_SAVE )
+GAME( 2002, galagost,     galaga,  galagost, galaga,   galaga_class,  init_galaga,  ROT90, "Twisty", "Galaga Ghost (Set 1)", MACHINE_SUPPORTS_SAVE )
+GAME( 2002, galagosb,     galaga,  galagost, galaga,   galaga_class,  init_galaga,  ROT90, "Twisty", "Galaga Ghost (Set 2, 2002-11-28)", MACHINE_SUPPORTS_SAVE )
 GAME( 1998, galaped,      galaga,  galaga,   galaga,   galaga_state,  init_galaga,  ROT90, "Cary Barnhard", "Galapede (Fast Shoot)", MACHINE_SUPPORTS_SAVE )
 GAME( 1998, galgaxin,     galaga,  galaga,   galaga,   galaga_state,  init_galaga,  ROT90, "T-Bone", "Galagalaxian", MACHINE_SUPPORTS_SAVE )
 GAME( 2000, terror,       galaga,  galaga,   galaga,   galaga_state,  init_galaga,  ROT90, "Hack", "Terrorist", MACHINE_SUPPORTS_SAVE )

@@ -1,8 +1,20 @@
 // license:GPL_2.0
 // copyright-holders:Robbbert
 #include "../mame/galaxian/galaxian.cpp"
-#include "galaxian.h"
 
+class galaxian_class : public galaxian_state
+{
+public:
+	galaxian_class(const machine_config &mconfig, device_type type, const char *tag)
+		: galaxian_state(mconfig, type, tag)
+		{ }
+
+	void tst_frog(machine_config &config);
+	void init_trukker();
+
+private:
+	void tst_frog_map(address_map &map);
+};
 
 /*************************************
  *
@@ -65,12 +77,12 @@ INPUT_PORTS_END
  *
  *************************************/
 
-void galaxian_hbmame::init_trukker()
+void galaxian_class::init_trukker()
 {
 	uint16_t i;
 
 	/* video extensions */
-	common_init(NULL, &galaxian_hbmame::frogger_draw_background, &galaxian_hbmame::frogger_extend_tile_info, &galaxian_hbmame::frogger_extend_sprite_info);
+	common_init(NULL, &galaxian_class::frogger_draw_background, &galaxian_class::frogger_extend_tile_info, &galaxian_class::frogger_extend_sprite_info);
 	m_frogger_adjust = true;
 
 	/* the first ROM of the second CPU has data lines D0 and D1 swapped. Decode it. */
@@ -107,25 +119,25 @@ void galaxian_hbmame::init_trukker()
  *
  ***************************************************************/
 
-void galaxian_hbmame::tst_frog_map(address_map &map) {
+void galaxian_class::tst_frog_map(address_map &map) {
 	map.unmap_value_high();
 	map(0x0000,0x3fff).rom();
 	map(0x8000,0x87ff).ram();
 	map(0x8800,0x8800).nopr();  //r("watchdog", FUNC(watchdog_timer_device::reset_r));
-	map(0xa800,0xabff).mirror(0x0400).ram().w(FUNC(galaxian_hbmame::galaxian_videoram_w)).share("videoram");
-	map(0xb000,0xb0ff).mirror(0x0700).ram().w(FUNC(galaxian_hbmame::galaxian_objram_w)).share("spriteram");
-	map(0xb808,0xb808).mirror(0x07e3).w(FUNC(galaxian_hbmame::irq_enable_w));
-	map(0xb80c,0xb80c).mirror(0x07e3).w(FUNC(galaxian_hbmame::galaxian_flip_screen_y_w));
-	map(0xb810,0xb810).mirror(0x07e3).w(FUNC(galaxian_hbmame::galaxian_flip_screen_x_w));
-	map(0xb818,0xb818).mirror(0x07e3).w(FUNC(galaxian_hbmame::coin_count_0_w));  /* IOPC7 */
-	map(0xb81c,0xb81c).mirror(0x07e3).w(FUNC(galaxian_hbmame::coin_count_1_w));  /* POUT1 */
-	map(0xc000,0xffff).rw(FUNC(galaxian_hbmame::frogger_ppi8255_r),FUNC(galaxian_hbmame::frogger_ppi8255_w));
+	map(0xa800,0xabff).mirror(0x0400).ram().w(FUNC(galaxian_class::galaxian_videoram_w)).share("videoram");
+	map(0xb000,0xb0ff).mirror(0x0700).ram().w(FUNC(galaxian_class::galaxian_objram_w)).share("spriteram");
+	map(0xb808,0xb808).mirror(0x07e3).w(FUNC(galaxian_class::irq_enable_w));
+	map(0xb80c,0xb80c).mirror(0x07e3).w(FUNC(galaxian_class::galaxian_flip_screen_y_w));
+	map(0xb810,0xb810).mirror(0x07e3).w(FUNC(galaxian_class::galaxian_flip_screen_x_w));
+	map(0xb818,0xb818).mirror(0x07e3).w(FUNC(galaxian_class::coin_count_0_w));  /* IOPC7 */
+	map(0xb81c,0xb81c).mirror(0x07e3).w(FUNC(galaxian_class::coin_count_1_w));  /* POUT1 */
+	map(0xc000,0xffff).rw(FUNC(galaxian_class::frogger_ppi8255_r),FUNC(galaxian_class::frogger_ppi8255_w));
 }
 
-void galaxian_hbmame::tst_frog(machine_config &config)
+void galaxian_class::tst_frog(machine_config &config)
 {
 	frogger(config);
-	m_maincpu->set_addrmap(AS_PROGRAM, &galaxian_hbmame::tst_frog_map);
+	m_maincpu->set_addrmap(AS_PROGRAM, &galaxian_class::tst_frog_map);
 	config.device_remove("watchdog");
 }
 
@@ -897,64 +909,64 @@ ROM_END
 //    Year  romname     parent    machine   inputs    class            init           rot
 
 // Frogger
-GAME( 1981, kazzy,      frogger,  frogger,  frogger,  galaxian_hbmame, init_frogger,  ROT90, "Kazzy", "K-azzy", MACHINE_SUPPORTS_SAVE )
-GAME( 1999, trukker,    frogger,  frogger,  frogger,  galaxian_hbmame, init_trukker,  ROT90, "Grimlick", "Trukker", MACHINE_SUPPORTS_SAVE )
-GAME( 2004, frogtest,   frogger,  tst_frog, frogger,  galaxian_hbmame, init_frogger,  ROT90, "msmcdoug / JROK", "Frogger Sound Test", MACHINE_SUPPORTS_SAVE )
-GAME( 2019, frogtest2,  frogger,  frogger,  frogger,  galaxian_hbmame, init_frogger,  ROT90, "Phil Murray", "Frogger Test Rom (2019-01-27)", MACHINE_SUPPORTS_SAVE )
-GAME( 2023, froggerp,   frogger,  frogger,  frogger,  galaxian_state,  init_frogger,  ROT90, "philmurr", "Frogger (fixed)", MACHINE_SUPPORTS_SAVE )
+GAME( 1981, kazzy,      frogger,  frogger,  frogger,  galaxian_class, init_frogger,  ROT90, "Kazzy", "K-azzy", MACHINE_SUPPORTS_SAVE )
+GAME( 1999, trukker,    frogger,  frogger,  frogger,  galaxian_class, init_trukker,  ROT90, "Grimlick", "Trukker", MACHINE_SUPPORTS_SAVE )
+GAME( 2004, frogtest,   frogger,  tst_frog, frogger,  galaxian_class, init_frogger,  ROT90, "msmcdoug / JROK", "Frogger Sound Test", MACHINE_SUPPORTS_SAVE )
+GAME( 2019, frogtest2,  frogger,  frogger,  frogger,  galaxian_class, init_frogger,  ROT90, "Phil Murray", "Frogger Test Rom (2019-01-27)", MACHINE_SUPPORTS_SAVE )
+GAME( 2023, froggerp,   frogger,  frogger,  frogger,  galaxian_state, init_frogger,  ROT90, "philmurr", "Frogger (fixed)", MACHINE_SUPPORTS_SAVE )
 
 
 // Amidar
-GAME( 2007, amidar01,   amidar,   turtles,  amidar,   galaxian_hbmame, init_turtles,  ROT90, "S.Arkames", "Amidar (French, 2007-11-28)(Set 1)", MACHINE_SUPPORTS_SAVE )
-GAME( 2007, amidar02,   amidar,   turtles,  amidar,   galaxian_hbmame, init_turtles,  ROT90, "Arkatrad", "Amidar (French, 2007-11-28)(Set 2)", MACHINE_SUPPORTS_SAVE )
-GAME( 2004, amidar03,   amidar,   turtles,  amidar,   galaxian_hbmame, init_turtles,  ROT90, "GreekRoms", "Amidar (Greek)", MACHINE_SUPPORTS_SAVE )
+GAME( 2007, amidar01,   amidar,   turtles,  amidar,   galaxian_class, init_turtles,  ROT90, "S.Arkames", "Amidar (French, 2007-11-28)(Set 1)", MACHINE_SUPPORTS_SAVE )
+GAME( 2007, amidar02,   amidar,   turtles,  amidar,   galaxian_class, init_turtles,  ROT90, "Arkatrad", "Amidar (French, 2007-11-28)(Set 2)", MACHINE_SUPPORTS_SAVE )
+GAME( 2004, amidar03,   amidar,   turtles,  amidar,   galaxian_class, init_turtles,  ROT90, "GreekRoms", "Amidar (Greek)", MACHINE_SUPPORTS_SAVE )
 
 
 // Scramble
-GAME( 1998, offender,   scramble, scramble, scramble, galaxian_hbmame, init_scramble, ROT90, "Chris Henry (Battlpriest)", "Offender", MACHINE_SUPPORTS_SAVE )
-GAME( 1998, superdog,   scramble, scramble, scramble, galaxian_hbmame, init_scramble, ROT90, "Jerky", "Superdog", MACHINE_SUPPORTS_SAVE )
-GAME( 2019, scratest,   scramble, scramble, scramble, galaxian_hbmame, init_scramble, ROT90, "Phil Murray", "Scramble Test Rom (2019-01-27)", MACHINE_SUPPORTS_SAVE )
-GAME( 2022, hoverbov,   scramble, scramble, scramble, galaxian_hbmame, init_scramble, ROT90, "Jeff Minter", "Hover Bovver", MACHINE_SUPPORTS_SAVE )
+GAME( 1998, offender,   scramble, scramble, scramble, galaxian_class, init_scramble, ROT90, "Chris Henry (Battlpriest)", "Offender", MACHINE_SUPPORTS_SAVE )
+GAME( 1998, superdog,   scramble, scramble, scramble, galaxian_class, init_scramble, ROT90, "Jerky", "Superdog", MACHINE_SUPPORTS_SAVE )
+GAME( 2019, scratest,   scramble, scramble, scramble, galaxian_class, init_scramble, ROT90, "Phil Murray", "Scramble Test Rom (2019-01-27)", MACHINE_SUPPORTS_SAVE )
+GAME( 2022, hoverbov,   scramble, scramble, scramble, galaxian_class, init_scramble, ROT90, "Jeff Minter", "Hover Bovver", MACHINE_SUPPORTS_SAVE )
 
 
 // Super Cobra
-GAME( 2019, scobtest,   scobra,   scobra,   scobra,   galaxian_state,  init_scobra,   ROT90, "Phil Murray", "Super Cobra Test Rom (2019-01-27)", MACHINE_SUPPORTS_SAVE )
+GAME( 2019, scobtest,   scobra,   scobra,   scobra,   galaxian_state, init_scobra,   ROT90, "Phil Murray", "Super Cobra Test Rom (2019-01-27)", MACHINE_SUPPORTS_SAVE )
 
 
 // Galaxian
-GAME( 1979, galnamco,   0,        galaxian, galaxian, galaxian_hbmame, init_galaxian, ROT90, "Namco", "Galaxians", MACHINE_SUPPORTS_SAVE )
-GAME( 1979, galaxian01, galnamco, galaxian, galaxian, galaxian_hbmame, init_galaxian, ROT90, "bootleg", "Galaxian (bootleg 01)", MACHINE_SUPPORTS_SAVE)
-GAME( 1979, galaxian02, galnamco, galaxian, superg,   galaxian_hbmame, init_galaxian, ROT90, "bootleg", "Galaxian (bootleg 02)", MACHINE_SUPPORTS_SAVE)
-GAME( 1979, galaxian03, galnamco, galaxian, superg,   galaxian_hbmame, init_galaxian, ROT90, "hack", "Andromeda", MACHINE_SUPPORTS_SAVE)
-GAME( 1981, galaxian04, galnamco, galaxian, galaxiab, galaxian_hbmame, init_galaxian, ROT90, "bootleg", "Galaxian (Edition Hack)", MACHINE_SUPPORTS_SAVE )
-GAME( 1979, galaxian05, galnamco, galaxian, superg,   galaxian_hbmame, init_galaxian, ROT90, "Kyodo", "Galaxian (Kyodo)", MACHINE_SUPPORTS_SAVE )
-GAME( 1998, galaxian06, galnamco, galaxian, galaxian, galaxian_hbmame, init_galaxian, ROT90, "T-Bone", "Galaxian (Vector Sim)", MACHINE_SUPPORTS_SAVE )
-GAME( 1998, galaxian07, galnamco, galaxian, galaxian, galaxian_hbmame, init_galaxian, ROT90, "The Dog", "Galaxian (Bug sprites)", MACHINE_SUPPORTS_SAVE )
-GAME( 1998, galaxian08, galnamco, galaxian, galaxian, galaxian_hbmame, init_galaxian, ROT90, "T-Bone", "Galaxian (Space Invaders sprites)", MACHINE_SUPPORTS_SAVE )
-GAME( 1979, galaxian09, galnamco, galaxian, superg,   galaxian_hbmame, init_galaxian, ROT90, "bootleg", "Galaxian (bootleg 09)", MACHINE_SUPPORTS_SAVE )
-GAME( 1980, galapx01,   galnamco, galaxian, superg,   galaxian_hbmame, init_galaxian, ROT90, "Petaco S.A.", "Galaxian Part X (New Invasion, set 1)", MACHINE_SUPPORTS_SAVE )
-GAME( 1980, galapx02,   galnamco, galaxian, superg,   galaxian_hbmame, init_galaxian, ROT90, "Petaco S.A.", "Galaxian Part X (New Invasion, set 2)", MACHINE_SUPPORTS_SAVE )
-GAME( 19??, galapx03,   galnamco, galaxian, superg,   galaxian_hbmame, init_galaxian, ROT90, "International Scientific", "Galaxian Part X (Philip)", MACHINE_SUPPORTS_SAVE )
-GAME( 1998, galapx04,   galnamco, galaxian, superg,   galaxian_hbmame, init_galaxian, ROT90, "The Dog", "Gaylaxian", MACHINE_SUPPORTS_SAVE )
-GAME( 19??, galxtest1,  galnamco, galaxian, galaxian, galaxian_state,  init_galaxian, ROT90, "<unknown>", "Galaxian Test Rom", MACHINE_SUPPORTS_SAVE )
-GAME( 2017, galxtest2,  galnamco, galaxian, galaxian, galaxian_state,  init_galaxian, ROT90, "Phil Murray", "Galaxian Test Rom (2017-12-07)", MACHINE_SUPPORTS_SAVE )
+GAME( 1979, galnamco,   0,        galaxian, galaxian, galaxian_class, init_galaxian, ROT90, "Namco", "Galaxians", MACHINE_SUPPORTS_SAVE )
+GAME( 1979, galaxian01, galnamco, galaxian, galaxian, galaxian_class, init_galaxian, ROT90, "bootleg", "Galaxian (bootleg 01)", MACHINE_SUPPORTS_SAVE)
+GAME( 1979, galaxian02, galnamco, galaxian, superg,   galaxian_class, init_galaxian, ROT90, "bootleg", "Galaxian (bootleg 02)", MACHINE_SUPPORTS_SAVE)
+GAME( 1979, galaxian03, galnamco, galaxian, superg,   galaxian_class, init_galaxian, ROT90, "hack", "Andromeda", MACHINE_SUPPORTS_SAVE)
+GAME( 1981, galaxian04, galnamco, galaxian, galaxiab, galaxian_class, init_galaxian, ROT90, "bootleg", "Galaxian (Edition Hack)", MACHINE_SUPPORTS_SAVE )
+GAME( 1979, galaxian05, galnamco, galaxian, superg,   galaxian_class, init_galaxian, ROT90, "Kyodo", "Galaxian (Kyodo)", MACHINE_SUPPORTS_SAVE )
+GAME( 1998, galaxian06, galnamco, galaxian, galaxian, galaxian_class, init_galaxian, ROT90, "T-Bone", "Galaxian (Vector Sim)", MACHINE_SUPPORTS_SAVE )
+GAME( 1998, galaxian07, galnamco, galaxian, galaxian, galaxian_class, init_galaxian, ROT90, "The Dog", "Galaxian (Bug sprites)", MACHINE_SUPPORTS_SAVE )
+GAME( 1998, galaxian08, galnamco, galaxian, galaxian, galaxian_class, init_galaxian, ROT90, "T-Bone", "Galaxian (Space Invaders sprites)", MACHINE_SUPPORTS_SAVE )
+GAME( 1979, galaxian09, galnamco, galaxian, superg,   galaxian_class, init_galaxian, ROT90, "bootleg", "Galaxian (bootleg 09)", MACHINE_SUPPORTS_SAVE )
+GAME( 1980, galapx01,   galnamco, galaxian, superg,   galaxian_class, init_galaxian, ROT90, "Petaco S.A.", "Galaxian Part X (New Invasion, set 1)", MACHINE_SUPPORTS_SAVE )
+GAME( 1980, galapx02,   galnamco, galaxian, superg,   galaxian_class, init_galaxian, ROT90, "Petaco S.A.", "Galaxian Part X (New Invasion, set 2)", MACHINE_SUPPORTS_SAVE )
+GAME( 19??, galapx03,   galnamco, galaxian, superg,   galaxian_class, init_galaxian, ROT90, "International Scientific", "Galaxian Part X (Philip)", MACHINE_SUPPORTS_SAVE )
+GAME( 1998, galapx04,   galnamco, galaxian, superg,   galaxian_class, init_galaxian, ROT90, "The Dog", "Gaylaxian", MACHINE_SUPPORTS_SAVE )
+GAME( 19??, galxtest1,  galnamco, galaxian, galaxian, galaxian_state, init_galaxian, ROT90, "<unknown>", "Galaxian Test Rom", MACHINE_SUPPORTS_SAVE )
+GAME( 2017, galxtest2,  galnamco, galaxian, galaxian, galaxian_state, init_galaxian, ROT90, "Phil Murray", "Galaxian Test Rom (2017-12-07)", MACHINE_SUPPORTS_SAVE )
 
 
 // Moon Cresta
-GAME( 1980, mooncrst01, mooncrst, mooncrst, mooncrst, galaxian_hbmame, init_mooncrsu, ROT90, "bootleg", "Moon Cresta (bootleg)", MACHINE_SUPPORTS_SAVE )
-GAME( 2000, mooncrst02, mooncrst, mooncrst, mooncrst, galaxian_hbmame, init_mooncrst, ROT90, "Kazzy", "Moon Creamsta", MACHINE_SUPPORTS_SAVE )
-GAME( 2017, moontest,   mooncrst, mooncrst, mooncrst, galaxian_hbmame, init_mooncrsu, ROT90, "Phil Murray", "Moon Cresta Test Rom (2017-12-07)", MACHINE_SUPPORTS_SAVE )
+GAME( 1980, mooncrst01, mooncrst, mooncrst, mooncrst, galaxian_class, init_mooncrsu, ROT90, "bootleg", "Moon Cresta (bootleg)", MACHINE_SUPPORTS_SAVE )
+GAME( 2000, mooncrst02, mooncrst, mooncrst, mooncrst, galaxian_class, init_mooncrst, ROT90, "Kazzy", "Moon Creamsta", MACHINE_SUPPORTS_SAVE )
+GAME( 2017, moontest,   mooncrst, mooncrst, mooncrst, galaxian_class, init_mooncrsu, ROT90, "Phil Murray", "Moon Cresta Test Rom (2017-12-07)", MACHINE_SUPPORTS_SAVE )
 
 
 // Other
-GAME( 1980, kingball01, kingball, kingball, kingball, kingball_state,  init_galaxian, ROT90, "bootleg", "King & Balloon (bootleg)", MACHINE_SUPPORTS_SAVE )
-GAME( 1979, cosmicw,    uniwars,  pisces,   spacbatt, pisces_state,    init_pisces,   ROT90, "B.G.Video Ltd", "Cosmic Wars", MACHINE_SUPPORTS_SAVE )
-GAME( 2003, mrdonm,     0,        galaxian, mrdonm,   galaxian_hbmame, init_galaxian, ROT90, "Krazy Ivan", "Mr. Do's Nightmare", MACHINE_SUPPORTS_SAVE )
-GAME( 19??, starfgh2,   pisces,   pisces,   piscesb,  pisces_state,    init_pisces,   ROT90, "bootleg", "Starfighter II", MACHINE_SUPPORTS_SAVE )
-GAME( 1981, wbeast,     0,        galaxian, warofbug, galaxian_hbmame, init_nolock,   ROT90, "Compost", "Wriggly Beasties", MACHINE_SUPPORTS_SAVE )
-GAME( 2022, pandajump,  0,        galaxian, galaxian, galaxian_hbmame, init_galaxian, ROT90, "Ben Larson", "Panda Jump (set 1)", MACHINE_SUPPORTS_SAVE ) // www.blarworld.net
-GAME( 2022, pandajump2, pandajump,galaxian, galaxian, galaxian_hbmame, init_galaxian, ROT90, "Ben Larson", "Panda Jump (set 2)", MACHINE_SUPPORTS_SAVE ) // www.blarworld.net
-GAME( 2023, ramokromok, 0,        galaxian, galaxian, galaxian_hbmame, init_galaxian, ROT90, "Ben Larson", "RAM OK ROM OK (Galaxian hardware demo)", MACHINE_SUPPORTS_SAVE ) // www.blarworld.net
+GAME( 1980, kingball01, kingball, kingball, kingball, kingball_state, init_galaxian, ROT90, "bootleg", "King & Balloon (bootleg)", MACHINE_SUPPORTS_SAVE )
+GAME( 1979, cosmicw,    uniwars,  pisces,   spacbatt, pisces_state,   init_pisces,   ROT90, "B.G.Video Ltd", "Cosmic Wars", MACHINE_SUPPORTS_SAVE )
+GAME( 2003, mrdonm,     0,        galaxian, mrdonm,   galaxian_class, init_galaxian, ROT90, "Krazy Ivan", "Mr. Do's Nightmare", MACHINE_SUPPORTS_SAVE )
+GAME( 19??, starfgh2,   pisces,   pisces,   piscesb,  pisces_state,   init_pisces,   ROT90, "bootleg", "Starfighter II", MACHINE_SUPPORTS_SAVE )
+GAME( 1981, wbeast,     0,        galaxian, warofbug, galaxian_class, init_nolock,   ROT90, "Compost", "Wriggly Beasties", MACHINE_SUPPORTS_SAVE )
+GAME( 2022, pandajump,  0,        galaxian, galaxian, galaxian_class, init_galaxian, ROT90, "Ben Larson", "Panda Jump (set 1)", MACHINE_SUPPORTS_SAVE ) // www.blarworld.net
+GAME( 2022, pandajump2, pandajump,galaxian, galaxian, galaxian_class, init_galaxian, ROT90, "Ben Larson", "Panda Jump (set 2)", MACHINE_SUPPORTS_SAVE ) // www.blarworld.net
+GAME( 2023, ramokromok, 0,        galaxian, galaxian, galaxian_class, init_galaxian, ROT90, "Ben Larson", "RAM OK ROM OK (Galaxian hardware demo)", MACHINE_SUPPORTS_SAVE ) // www.blarworld.net
 
 //----------------------------------------------- MULTI GAMES -------------------------------------------------
 
