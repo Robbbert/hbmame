@@ -14,8 +14,10 @@ New Games
 - [mshexu]              Marvel Super Heroes EX (951117U, 2026-11-29)
 - [nbajam08]            NBA Jam Tournament Edition 2027
 - [nbajam09]            NBA Jam Tournament Edition Legends
+- [pulirulan]           PuLiRuLa (Neo-Geo port, v0.2.1)
 - [sfa3max]             Street Fighter Alpha 3 MAX (060207U, Backport, 2026-11-28)
 - [sfz3dup]             Street Fighter Zero 3 Double Upper (060119J, Backport, 2026-11-28)
+- [thunderxn]           Thunder Cross (Neo-Geo port, 2026-11-14)
 - [tumblepn]            Tumble Pop (Neo-Geo port, v1.0.0)
 - [vendettan]           Vendetta (Neo-Geo port, v1.0)
 
@@ -25,7 +27,7 @@ Updated Games
 - [csw2s02]             Crossed Swords 2 (Reconstructed Cartridge Music, v2)
 - [knightsn]            Knights of the Round (Neo-Geo port, v1.1.2)
 - [lhpb]                Last Hope (Pink Bullets, hack, v1.4)
-- [mysticrin]           Mystic Riders (Neo-Geo port, v1.0.3)
+- [mysticrin]           Mystic Riders (Neo-Geo port, v2.0.0)
 - [perfectf]            Perfect Fighter, the (demo v6)
 - [rtypen]              R-Type (Neo-Geo port, v1.3.2)
 - [sd_kodn]             King of Dragons, the (Neo-Geo port, v1.5)
@@ -33,7 +35,7 @@ Updated Games
 - [sfa3up]              Street Fighter Alpha 3 Upper (060613U, Backport, 2026-11-28)
 - [sfz3rj]              Street Fighter Zero 3 (980904J, Japanese Restoration, 2026-11-28)
 - [sfz3up]              Street Fighter Zero 3 Upper (060525J, Backport, 2026-11-28)
-- [ssridersn]           Sunset Riders (Neo-Geo port, v1.1.1)
+- [ssridersn]           Sunset Riders (Neo-Geo port, v1.1.3)
 - [sotbn]               Shadow of the Beast (Neo-Geo port, v1.0.0)
 - [tmntn]               Teenage Mutant Ninja Turtles (Neo-Geo port, v1.2)
 - [xmvsfex]             X-Men Vs. Street Fighter EX (USA, 2026-11-29)
