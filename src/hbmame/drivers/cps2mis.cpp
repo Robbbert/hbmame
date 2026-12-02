@@ -146,6 +146,42 @@ ROM_START( ssf2re )
 	ROM_LOAD( "ssf2j.key", 0x000000, 0x00014, CRC(bca45cc2) SHA1(5e9ccfde4b476efdce4e4fcbaf8facefe41a4c89) )
 ROM_END
 
+ROM_START( ssf2tbre )
+	ROM_REGION( CODE_SIZE, "maincpu", 0 )
+	ROM_LOAD16_WORD_SWAP( "ssf2tbre.03b", 0x000000, 0x80000, CRC(eb09c07f) SHA1(53bbda39ab89d0e5d915358ba01e49f80eab7a6b) )
+	ROM_LOAD16_WORD_SWAP( "ssf2tbre.04t", 0x080000, 0x80000, CRC(5c135e1d) SHA1(836b7ed27f4da6de4e668d9d01259093562b7ee0) )
+	ROM_LOAD16_WORD_SWAP( "ssftj.05", 0x100000, 0x80000, CRC(a7e35fbc) SHA1(c59737f4dbd9ccde30b0a1e2f151a78f162ceafc) )
+	ROM_LOAD16_WORD_SWAP( "ssfj.06tb", 0x180000, 0x80000, CRC(0737c30d) SHA1(8ecc492f9e638d4a2c1a9c473c0746936eb5553a) )
+	ROM_LOAD16_WORD_SWAP( "ssf2tbre.07t", 0x200000, 0x80000, CRC(8aa469a3) SHA1(28d6875fdf2ac34c2b37dc4b20f3682ab90dbe64) )
+
+	ROM_REGION( 0xc00000, "gfx", 0 )
+	ROM_LOAD64_WORD( "ssf2re.13m", 0x000000, 0x200000, CRC(75dac0eb) SHA1(ad43a0202c74d92430c782910a8853cfb88232ff) )
+	ROM_LOAD64_WORD( "ssf2re.15m", 0x000002, 0x200000, CRC(84dcc039) SHA1(d6698aa8e9a1e8aa70b6cee20a415e5773c2474f) )
+	ROM_LOAD64_WORD( "ssf2re.17m", 0x000004, 0x200000, CRC(bfcaf206) SHA1(7906062c6939eef6e041050a72ab943c16d4f8c2) )
+	ROM_LOAD64_WORD( "ssf2re.19m", 0x000006, 0x200000, CRC(13a55fd3) SHA1(6cd55bd6fd6b97c908984a3b293005caae565d9c) )
+	ROM_LOAD64_WORD( "ssf2re.14m", 0x800000, 0x100000, CRC(98802096) SHA1(daabf9976f67cf470f3916d16e04df1e92976c21) )
+	ROM_LOAD64_WORD( "ssf2re.16m", 0x800002, 0x100000, CRC(ab2c4a5e) SHA1(9099b524fd4250fe912a8a9142617e19f091ebb8) )
+	ROM_LOAD64_WORD( "ssf2re.18m", 0x800004, 0x100000, CRC(462ac669) SHA1(453c70686d5da987beeab85f3a5b64eb8d307b5b) )
+	ROM_LOAD64_WORD( "ssf2re.20m", 0x800006, 0x100000, CRC(1e42a286) SHA1(79d0999346a08193c7acfc5da03dbf7bb1ea4313) )
+
+	ROM_REGION( QSOUND_SIZE, "audiocpu", 0 )
+	ROM_LOAD( "ssf.01", 0x000000, 0x08000, CRC(eb247e8c) SHA1(24296c18d9b1136d69712bf1c9d9d15463041e83) )
+	ROM_CONTINUE(         0x10000, 0x18000 )
+
+	ROM_REGION( 0x400000, "qsound", 0 )
+	ROM_LOAD( "ssf.q01", 0x000000, 0x80000, CRC(a6f9da5c) SHA1(6d19f83a01bd25b838d5c2871f7964529d926c98) )
+	ROM_LOAD( "ssf.q02", 0x080000, 0x80000, CRC(8c66ae26) SHA1(32a82aee6ed4480e5a990f9af161734c7c0a1403) )
+	ROM_LOAD( "ssf.q03", 0x100000, 0x80000, CRC(695cc2ca) SHA1(c2675f0233608b76de528d2a6ef19846d1348060) )
+	ROM_LOAD( "ssf.q04", 0x180000, 0x80000, CRC(9d9ebe32) SHA1(9b26329370041374f1a90b479a172d2bc2801c4d) )
+	ROM_LOAD( "ssf.q05", 0x200000, 0x80000, CRC(4770e7b7) SHA1(0e764f0befb9227b0b36508d8ca8ec9be31bcb05) )
+	ROM_LOAD( "ssf.q06", 0x280000, 0x80000, CRC(4e79c951) SHA1(1144781d7dc57ef8a6458d982f5c91548ff59e27) )
+	ROM_LOAD( "ssf.q07", 0x300000, 0x80000, CRC(cdd14313) SHA1(ebe767a9d4b51dba4282fa0a36a546a88620dd59) )
+	ROM_LOAD( "ssf.q08", 0x380000, 0x80000, CRC(6f5a088c) SHA1(6c0b4690479647a99d76335f174be8455b4ff118) )
+
+	ROM_REGION( 0x20, "key", 0 )
+	ROM_LOAD( "ssf2tbj.key", 0x000000, 0x00014, CRC(bcc2e017) SHA1(9c375eeffa599be4994e8efd7dee9d0e67613a13) )
+ROM_END
+
 /**********************************
 Dungeons & Dragons: Tower of Doom
 ***********************************/
@@ -8732,6 +8768,7 @@ GAME( 1993, ssf2s01,    ssf2,     cps2,      cps2_2p6b, cps2_state, init_cps2, R
 GAME( 1993, ssf2s02,    ssf2,     dead_cps2, cps2_2p6b, cps2_state, init_cps2, ROT0, "Razoola", "Super Street Fighter II: The New Challengers (930911ETC, Phoenix Edition)", MACHINE_SUPPORTS_SAVE )
 GAME( 1993, ssf2s03,    ssf2,     cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "Pipi899", "Super Street Fighter II: The New Challengers (930911ETC, Zangief instruction simplification, 2009-01-05)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, ssf2re,     ssf2,     cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Super Street Fighter II: The New Challengers (931005J, English Restoration, 2026-12-01)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, ssf2tbre,   ssf2,     cps2,      cps2_2p6b, cps2_state, init_ssf2tb, ROT0, "strygo", "Super Street Fighter II: The Tournament Battle (931005J, English Restoration, 2026-12-01)", MACHINE_SUPPORTS_SAVE )
 // Super Street Fighter II Turbo
 GAME( 2014, ssf2t01,    ssf2t,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "KrysoFun", "Super Street Fighter II Turbo (940223ETC, Accelerated Plus V0.9 Beta, 2014-12-16)", MACHINE_SUPPORTS_SAVE )
 GAME( 2009, ssf2t02,    ssf2t,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "Pipi899", "Super Street Fighter II Turbo (940223ETC, Instruction Is Simplified, 2009-05-28)", MACHINE_SUPPORTS_SAVE )
