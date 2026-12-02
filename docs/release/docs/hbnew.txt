@@ -38,6 +38,7 @@ Updated Games
 - [ssridersn]           Sunset Riders (Neo-Geo port, v1.1.3)
 - [sotbn]               Shadow of the Beast (Neo-Geo port, v1.0.0)
 - [tmntn]               Teenage Mutant Ninja Turtles (Neo-Geo port, v1.2)
+- [vamprest]            Darkstalkers: The Night Warriors (940705U, English Restoration, 2026-12-01)
 - [xmvsfex]             X-Men Vs. Street Fighter EX (USA, 2026-11-29)
 - [xmvsfexj]            X-Men Vs. Street Fighter EX (Japan, 2026-11-29)
 - [yosaku]              Yosaku

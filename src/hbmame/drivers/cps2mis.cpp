@@ -1467,13 +1467,13 @@ ROM_END
 
 ROM_START( vamprest )
 	ROM_REGION( CODE_SIZE, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "vamj.03a", 0x000000, 0x80000, CRC(f36d0886) SHA1(8ee2c79a657c539b376f2ca37f9541fc0d53c4a0) )
-	ROM_LOAD16_WORD_SWAP( "vamj.04b", 0x080000, 0x80000, CRC(48f49597) SHA1(5e87069d2bfe288cef41e6d2edfd4292442f40a5) )
+	ROM_LOAD16_WORD_SWAP( "vamj.03a", 0x000000, 0x80000, CRC(4c87deca) SHA1(4ce58be2bd7e727030cdd29620eab0400393381d) )
+	ROM_LOAD16_WORD_SWAP( "vamj.04b", 0x080000, 0x80000, CRC(632653b6) SHA1(131825ae311b21c334f673911065c48c1b21dc9c) )
 	ROM_LOAD16_WORD_SWAP( "c53j.p3", 0x100000, 0x80000, CRC(6c497e92) SHA1(7c1ccdfd77fb50afe024c8402376daaeab641a24) )
 	ROM_LOAD16_WORD_SWAP( "c53j.p4", 0x180000, 0x80000, CRC(f1bbecb6) SHA1(6adba89393e05f16f70b57085cabd6b4c20f53e8) )
 	ROM_LOAD16_WORD_SWAP( "c53j.p5", 0x200000, 0x80000, CRC(1067ad84) SHA1(5e4cc75cfdfd512b6230c656e7304262b5143aee) )
 	ROM_LOAD16_WORD_SWAP( "c53j.p6", 0x280000, 0x80000, CRC(4b89f41f) SHA1(bd78f33a6d448655eecf7448921d282b302fa4cb) )
-	ROM_LOAD16_WORD_SWAP( "vamj.09a", 0x300000, 0x80000, CRC(744507a9) SHA1(590f4a6b9160aac42fa0f585d21ac765f2fd28be) )
+	ROM_LOAD16_WORD_SWAP( "vamj.09a", 0x300000, 0x80000, CRC(d43e14af) SHA1(c8ac467a9551cf7d052533ca40578a8154d5ebe5) )
 	ROM_LOAD16_WORD_SWAP( "c53j.p8", 0x380000, 0x80000, CRC(9270c26b) SHA1(c2a7e199a74c9f27704cf935483ebddc6da256a1) )
 
 	ROM_REGION( 0x1400000, "gfx", 0 )
@@ -8624,7 +8624,7 @@ GAME( 2020, ddtod01,    ddtod,    cps2,      cps2_4p4b, cps2_state, init_cps2, R
 GAME( 2018, ddtod02,    ddtod,    dead_cps2, cps2_4p4b, cps2_state, init_cps2, ROT0, "hack", "Dungeons & Dragons: Tower of Doom (940412E, Plus)", MACHINE_SUPPORTS_SAVE )
 // Darkstalkers: The Night Warriors
 GAME( 2016, dstlk01,    dstlk,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "hack", "Darkstalkers: The Night Warriors (940705E, Simplify Edition, 2016-12-06)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, vamprest,   dstlk,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Darkstalkers: The Night Warriors (940705U, English Restoration, 2026-10-06)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, vamprest,   dstlk,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Darkstalkers: The Night Warriors (940705U, English Restoration, 2026-12-01)", MACHINE_SUPPORTS_SAVE )
 // Vampire The Night Warriors
 GAME( 2006, vampj01,    dstlk,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "Yumeji", "Vampire: The Night Warriors (940705J, Enable hidden characters, 2006-05-31)", MACHINE_SUPPORTS_SAVE )
 // Final Fight EX (CPS-2)
