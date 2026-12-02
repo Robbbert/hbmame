@@ -28,6 +28,7 @@ Updated Games
 - [knightsn]            Knights of the Round (Neo-Geo port, v1.1.2)
 - [lhpb]                Last Hope (Pink Bullets, hack, v1.4)
 - [mysticrin]           Mystic Riders (Neo-Geo port, v2.0.0)
+- [nwarrru]             Night Warriors: Darkstalkers' Revenge (950316U, English Restoration, 2026-12-01)
 - [perfectf]            Perfect Fighter, the (demo v6)
 - [rtypen]              R-Type (Neo-Geo port, v1.3.2)
 - [sd_kodn]             King of Dragons, the (Neo-Geo port, v1.5)
