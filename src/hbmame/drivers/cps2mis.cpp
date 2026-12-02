@@ -1937,10 +1937,10 @@ ROM_END
 
 ROM_START( sfaru )
 	ROM_REGION( CODE_SIZE, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "sfzj.03c", 0x000000, 0x80000, CRC(1cc762a9) SHA1(35339d47305f20c29e6cba3a7e9ba077f2ba022a) )
+	ROM_LOAD16_WORD_SWAP( "sfzj.03c", 0x000000, 0x80000, CRC(5aad77ab) SHA1(150f2eed826b3b66207ff51379a40e7ea0c418a5) )
 	ROM_LOAD16_WORD_SWAP( "sfz.04b",  0x080000, 0x80000, CRC(8d9b2480) SHA1(405305c1572908d00eab735f28676fbbadb4fac6) )
-	ROM_LOAD16_WORD_SWAP( "sfz.05a",  0x100000, 0x80000, CRC(8cf0a98f) SHA1(285f6a2aa5efc6d2c6e659dac119b444a9750d45) )
-	ROM_LOAD16_WORD_SWAP( "sfz.06",   0x180000, 0x80000, CRC(63b58796) SHA1(c7868fb0b42ccd9a4c0981dd36ed7ef7d28a4f5e) )
+	ROM_LOAD16_WORD_SWAP( "sfz.05a",  0x100000, 0x80000, CRC(850f4a9e) SHA1(ba5a1918f4bb0f9ccb048b573edbac2e2f7e0fcc) )
+	ROM_LOAD16_WORD_SWAP( "sfz.06",   0x180000, 0x80000, CRC(42f6ab7e) SHA1(32cae728a075cb5ebf5ad6ea87da7ceacfc8dd1b) )
 
 	ROM_REGION( 0x1000000, "gfx", ROMREGION_ERASE00 )
 	ROM_LOAD64_WORD( "sfz.14m",  0x800000, 0x200000, CRC(abb29988) SHA1(1ba96f0147538aaea57d1fbae376986cf53219dc) )
@@ -2174,7 +2174,7 @@ ROM_END
 
 ROM_START( sfzrj )
 	ROM_REGION( CODE_SIZE, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "sfzj.03c", 0x000000, 0x80000, CRC(2c69cf4c) SHA1(d4043b57171ae288b194290c55e0ca04127f95f7) )
+	ROM_LOAD16_WORD_SWAP( "sfzj.03c", 0x000000, 0x80000, CRC(6a03da4e) SHA1(81c8bb683c1d8f63b8a01dfcb1fc4e77d68aafcd) )
 	ROM_LOAD16_WORD_SWAP( "sfz.04b",  0x080000, 0x80000, CRC(8d9b2480) SHA1(405305c1572908d00eab735f28676fbbadb4fac6) )
 	ROM_LOAD16_WORD_SWAP( "sfz.05a",  0x100000, 0x80000, CRC(fa9ceda6) SHA1(3b2adb12fc379e9e555c22bd24d2987bb7220bb0) )
 	ROM_LOAD16_WORD_SWAP( "sfz.06",   0x180000, 0x80000, CRC(806e8f38) SHA1(b6d6912aa8f2f590335d7ff9a8214648e7131ebb) )
@@ -2200,10 +2200,10 @@ ROM_END
 
 ROM_START( sfzra )
 	ROM_REGION( CODE_SIZE, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "sfzj.03c", 0x000000, 0x80000, CRC(c4e79fb7) SHA1(fd809ff40a5fd0fe8759d218505eb58d109ad258) )
+	ROM_LOAD16_WORD_SWAP( "sfzj.03c", 0x000000, 0x80000, CRC(828d8ab5) SHA1(392a11c5911ec809b23d1c1cd777cd643357dff4) )
 	ROM_LOAD16_WORD_SWAP( "sfz.04b",  0x080000, 0x80000, CRC(8d9b2480) SHA1(405305c1572908d00eab735f28676fbbadb4fac6) )
-	ROM_LOAD16_WORD_SWAP( "sfz.05a",  0x100000, 0x80000, CRC(8cf0a98f) SHA1(285f6a2aa5efc6d2c6e659dac119b444a9750d45) )
-	ROM_LOAD16_WORD_SWAP( "sfz.06",   0x180000, 0x80000, CRC(63b58796) SHA1(c7868fb0b42ccd9a4c0981dd36ed7ef7d28a4f5e) )
+	ROM_LOAD16_WORD_SWAP( "sfz.05a",  0x100000, 0x80000, CRC(850f4a9e) SHA1(ba5a1918f4bb0f9ccb048b573edbac2e2f7e0fcc) )
+	ROM_LOAD16_WORD_SWAP( "sfz.06",   0x180000, 0x80000, CRC(42f6ab7e) SHA1(32cae728a075cb5ebf5ad6ea87da7ceacfc8dd1b) )
 
 	ROM_REGION( 0x1000000, "gfx", ROMREGION_ERASE00 )
 	ROM_LOAD64_WORD( "sfz.14m",  0x800000, 0x200000, CRC(abb29988) SHA1(1ba96f0147538aaea57d1fbae376986cf53219dc) )
@@ -8731,7 +8731,7 @@ GAME( 2017, sfa03,      sfa,      cps2,      cps2_2p6b, cps2_state, init_cps2, R
 GAME( 2016, sfa04,      sfa,      cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "DDJ", "Street Fighter Alpha: Warriors' Dreams (950727E, Enable Hidden Character, 2016-08-26)", MACHINE_SUPPORTS_SAVE )
 GAME( 2016, sfa05,      sfa,      cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "DDJ", "Street Fighter Alpha: Warriors' Dreams (950727E, Full Power, 2016-08-26)", MACHINE_SUPPORTS_SAVE )
 GAME( 1995, sfa06,      sfa,      dead_cps2, cps2_2p6b, cps2_state, init_cps2, ROT0, "Razoola", "Street Fighter Alpha: Warriors' Dreams (950727U, Phoenix Edition)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, sfaru,     sfa,      cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Street Fighter Alpha: Warriors' Dreams (950727U, English Restoration, 2026-10-13)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, sfaru,     sfa,      cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Street Fighter Alpha: Warriors' Dreams (950727U, English Restoration, 2026-12-01)", MACHINE_SUPPORTS_SAVE )
 // Street Fighter Zero
 GAME( 2007, sfz01,      sfa,      cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "Pipi899", "Street Fighter Zero (950727J, Command Change, 2007-12-22)", MACHINE_SUPPORTS_SAVE )
 GAME( 1995, sfz02,      sfa,      cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "Pipi899", "Street Fighter Zero (950727J, Enhanced Power)", MACHINE_SUPPORTS_SAVE )
@@ -8741,8 +8741,8 @@ GAME( 2008, sfz05,      sfa,      cps2,      cps2_2p6b, cps2_state, init_cps2, R
 GAME( 1995, sfz06,      sfa,      cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "Yumeji", "Street Fighter Zero (950727J, Enable hidden characters V2)", MACHINE_SUPPORTS_SAVE )
 GAME( 1995, sfz07,      sfa,      cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "Yumeji", "Street Fighter Zero (950727J, Enable hidden characters V1)", MACHINE_SUPPORTS_SAVE )
 GAME( 1995, sfz08,      sfa,      cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "hack", "Street Fighter Zero (950727, Korea)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, sfzrj,     sfa,      cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Street Fighter Zero (950727J, English Restoration, 2026-10-13)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, sfzra,     sfa,      cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Street Fighter Zero (950727A, English Restoration, 2026-10-13)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, sfzrj,     sfa,      cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Street Fighter Zero (950727J, English Restoration, 2026-12-01)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, sfzra,     sfa,      cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Street Fighter Zero (950727A, English Restoration, 2026-12-01)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, sfaexu, sfa, cps2, cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Street Fighter Alpha EX (950727U, Enhanced, 2026-11-14)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, sfzexj, sfa, cps2, cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Street Fighter Zero EX (950727J, Enhanced, 2026-11-14)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, sfzexa, sfa, cps2, cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Street Fighter Zero EX (950727A, Enhanced, 2026-11-14)", MACHINE_SUPPORTS_SAVE )
