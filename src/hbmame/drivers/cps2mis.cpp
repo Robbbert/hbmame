@@ -112,7 +112,7 @@ ROM_END
 
 ROM_START( ssf2re )
 	ROM_REGION( CODE_SIZE, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "ssf2re.03b", 0x000000, 0x80000, CRC(39b4f1db) SHA1(8be4d530d7de8c057f924ff36fe76c81796cac24) )
+	ROM_LOAD16_WORD_SWAP( "ssf2re.03b", 0x000000, 0x80000, CRC(545d369f) SHA1(45f84f841e89cebd54f5fb5fb56ffc4feac9d314) )
 	ROM_LOAD16_WORD_SWAP( "ssf2re.04a", 0x080000, 0x80000, CRC(3591f644) SHA1(2572dfbc340c09aa1cdfba2755055639a5e4744e) )
 	ROM_LOAD16_WORD_SWAP( "ssfj.05", 0x100000, 0x80000, CRC(0918d19a) SHA1(c23be61dd193058eb1391d39fbc22fbcf0640ee0) )
 	ROM_LOAD16_WORD_SWAP( "ssfj.06b", 0x180000, 0x80000, CRC(014e0c6d) SHA1(4a5689a05900564c2544c95741cd450ce55da0a7) )
@@ -148,7 +148,7 @@ ROM_END
 
 ROM_START( ssf2tbre )
 	ROM_REGION( CODE_SIZE, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "ssf2tbre.03b", 0x000000, 0x80000, CRC(eb09c07f) SHA1(53bbda39ab89d0e5d915358ba01e49f80eab7a6b) )
+	ROM_LOAD16_WORD_SWAP( "ssf2tbre.03b", 0x000000, 0x80000, CRC(c792848a) SHA1(eb1234eae1e119eb5a04add4418f065679461902) )
 	ROM_LOAD16_WORD_SWAP( "ssf2tbre.04t", 0x080000, 0x80000, CRC(5c135e1d) SHA1(836b7ed27f4da6de4e668d9d01259093562b7ee0) )
 	ROM_LOAD16_WORD_SWAP( "ssftj.05", 0x100000, 0x80000, CRC(a7e35fbc) SHA1(c59737f4dbd9ccde30b0a1e2f151a78f162ceafc) )
 	ROM_LOAD16_WORD_SWAP( "ssfj.06tb", 0x180000, 0x80000, CRC(0737c30d) SHA1(8ecc492f9e638d4a2c1a9c473c0746936eb5553a) )
@@ -8849,8 +8849,8 @@ GAME( 2016, progear02,  progear,  dead_cps2, cps2_2p3b, cps2_state, init_cps2, R
 GAME( 1993, ssf2s01,    ssf2,     cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "hack", "Super Street Fighter II: The New Challengers (931005J, Unknown Hack, 2012-09-12)", MACHINE_SUPPORTS_SAVE )
 GAME( 1993, ssf2s02,    ssf2,     dead_cps2, cps2_2p6b, cps2_state, init_cps2, ROT0, "Razoola", "Super Street Fighter II: The New Challengers (930911ETC, Phoenix Edition)", MACHINE_SUPPORTS_SAVE )
 GAME( 1993, ssf2s03,    ssf2,     cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "Pipi899", "Super Street Fighter II: The New Challengers (930911ETC, Zangief instruction simplification, 2009-01-05)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, ssf2re,     ssf2,     cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Super Street Fighter II: The New Challengers (931005J, English Restoration, 2026-12-01)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, ssf2tbre,   ssf2,     cps2,      cps2_2p6b, cps2_state, init_ssf2tb, ROT0, "strygo", "Super Street Fighter II: The Tournament Battle (931005J, English Restoration, 2026-12-01)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, ssf2re,     ssf2,     cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Super Street Fighter II: The New Challengers (931005J, English Restoration, 2026-12-02)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, ssf2tbre,   ssf2,     cps2,      cps2_2p6b, cps2_state, init_ssf2tb, ROT0, "strygo", "Super Street Fighter II: The Tournament Battle (931005J, English Restoration, 2026-12-02)", MACHINE_SUPPORTS_SAVE )
 // Super Street Fighter II Turbo
 GAME( 2014, ssf2t01,    ssf2t,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "KrysoFun", "Super Street Fighter II Turbo (940223ETC, Accelerated Plus V0.9 Beta, 2014-12-16)", MACHINE_SUPPORTS_SAVE )
 GAME( 2009, ssf2t02,    ssf2t,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "Pipi899", "Super Street Fighter II Turbo (940223ETC, Instruction Is Simplified, 2009-05-28)", MACHINE_SUPPORTS_SAVE )
