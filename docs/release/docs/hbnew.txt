@@ -10,6 +10,8 @@ New Games
 - [cninjan]             Caveman Ninja (Neo-Geo port, v1.0.1)
 - [cybotsex]            Cyberbots EX (950420U, 2026-12-02)
 - [cybotsexj]           Cyberbots EX (950420J, 2026-12-02)
+- [dstlkex]             Darkstalkers: The Night Warriors EX (940705U, 2026-12-04)
+- [dstlkexj]            Vampire: The Night Warriors EX (940705J, 2026-12-04)
 - [goldnmame]           Golden Poker (MAME tribute edition)
 - [kof2001s54]          Kof2001 (All Rugal, 2026-11-19)
 - [mshexj]              Marvel Super Heroes EX (951117J, 2026-11-29)
