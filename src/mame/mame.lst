@@ -21811,6 +21811,7 @@ fl7_500_gs20
 fl7_500_gs21
 fl7_500_gs22
 fl7_500_gs23
+fl7_500_gs24
 fl7_1000
 fl7_2000
 fl7_2k16
@@ -32185,6 +32186,7 @@ icproul
 jkrbonus
 jokercar
 jokerush
+jumboch2
 kmhpan
 lespendu
 lespenduj
@@ -36738,6 +36740,9 @@ noki8210
 noki8250
 noki8850
 noki8890
+
+@source:northstar/advantage.cpp
+nsadvant
 
 @source:northstar/horizon.cpp
 nshrz
