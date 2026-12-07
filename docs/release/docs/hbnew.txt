@@ -8,6 +8,7 @@
 New Games
 ---------------------------------
 - [cninjan]             Caveman Ninja (Neo-Geo port, v1.0.1)
+- [dkong27]             Donkey Kong (Popeye)
 - [goldnmame]           Golden Poker (MAME tribute edition)
 - [kof2001s54]          Kof2001 (All Rugal, 2026-11-19)
 - [mshexj]              Marvel Super Heroes EX (951117J, 2026-11-29)
@@ -25,6 +26,7 @@ New Games
 Updated Games
 ---------------------------------
 - [csw2s02]             Crossed Swords 2 (Reconstructed Cartridge Music, v2)
+- [jetpac]              Jetpac (v1.1, 2026-12-07)
 - [knightsn]            Knights of the Round (Neo-Geo port, v1.1.2)
 - [lhpb]                Last Hope (Pink Bullets, hack, v1.4)
 - [mysticrin]           Mystic Riders (Neo-Geo port, v2.0.0)

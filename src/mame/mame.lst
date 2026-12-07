@@ -15961,6 +15961,7 @@ sstar97
 sstar97a
 sstar97b
 sstar97jb
+sstr3in1
 superb2k
 tigerslt
 zuanshi2
@@ -21220,6 +21221,7 @@ smondial2
 @source:hitachi/b16.cpp
 b16
 b16ex2
+b16zh
 
 @source:hitachi/bmjr.cpp
 bmjr
@@ -21807,6 +21809,8 @@ fl7_500_gs18
 fl7_500_gs19
 fl7_500_gs20
 fl7_500_gs21
+fl7_500_gs22
+fl7_500_gs23
 fl7_1000
 fl7_2000
 fl7_2k16
@@ -30397,6 +30401,9 @@ stonebal2o
 ultennis
 ultennisj
 westerns
+
+@source:misc/asahi_z80.cpp
+asset
 
 @source:misc/astrafr.cpp
 as_acp
@@ -44906,9 +44913,11 @@ vectrix
 venteta
 
 @source:skeleton/vgame.cpp
+bsl
 cjdn
 cjlddz
 cjsjh
+cmx
 hilice
 mjxy2
 

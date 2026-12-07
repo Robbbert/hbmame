@@ -60,7 +60,7 @@ INPUT_PORTS_END
 *****************/
 /* same as mame 'dkongf' except 4th rom is different */
 ROM_START( dkongex )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "dk_f.5et",       0x0000, 0x1000, CRC(00b7efaf) SHA1(97ed5930eb5d0cb98a9008b1d329ba7f3b8b8dbf) )
 	ROM_LOAD( "dk_f.5ct",       0x1000, 0x1000, CRC(88af9b69) SHA1(c5621dd8198c333b3fa32fdece60ee5a3d8b2276) )
 	ROM_LOAD( "dk_f.5bt",       0x2000, 0x1000, CRC(de74ad91) SHA1(c80227361bdbc565e9f5764e6364b52d40ca778a) )
@@ -89,7 +89,7 @@ ROM_END
 
 
 ROM_START( dkongp ) // Don Hodges - fixes the level 22 killscreen
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "dkongp_c_5et",   0x0000, 0x1000, CRC(2066139d) SHA1(2eaf4cd6eb18eacb210892a85147e70db58bee48) )
 	ROM_LOAD( "c_5ct_g.bin",    0x1000, 0x1000, CRC(5ec461ec) SHA1(acb11a8fbdbb3ab46068385fe465f681e3c824bd) )
 	ROM_LOAD( "c_5bt_g.bin",    0x2000, 0x1000, CRC(1c97d324) SHA1(c7966261f3a1d3296927e0b6ee1c58039fc53c1f) )
@@ -118,7 +118,7 @@ ROM_END
 
 
 ROM_START( dkong01 )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "s01.5et",      0x0000, 0x1000, CRC(13d328c1) SHA1(7d8e19ea301fe36a97514da1e29dd27871103b8b) )
 	ROM_LOAD( "s01.5ct",      0x1000, 0x1000, CRC(5f9f85b7) SHA1(211211c4f1b8b0bb23f4bd0a515129fa1fe5be7a) )
 	ROM_LOAD( "c_5bt_g.bin",  0x2000, 0x1000, CRC(1c97d324) SHA1(c7966261f3a1d3296927e0b6ee1c58039fc53c1f) )
@@ -147,7 +147,7 @@ ROM_END
 
 
 ROM_START( dkong02 )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "s02.5et",      0x0000, 0x1000, CRC(167da4a2) SHA1(6bac9c7438e3372f9d805a657526da49bd00a9f0) )
 	ROM_LOAD( "s01.5ct",      0x1000, 0x1000, CRC(5f9f85b7) SHA1(211211c4f1b8b0bb23f4bd0a515129fa1fe5be7a) )
 	ROM_LOAD( "c_5bt_g.bin",  0x2000, 0x1000, CRC(1c97d324) SHA1(c7966261f3a1d3296927e0b6ee1c58039fc53c1f) )
@@ -176,7 +176,7 @@ ROM_END
 
 
 ROM_START( dkong03 )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "s03.5et",      0x0000, 0x1000, CRC(8ab9cd48) SHA1(291b716dd73e186cbde8e73f077ef6a4bd4016b0) )
 	ROM_LOAD( "s01.5ct",      0x1000, 0x1000, CRC(5f9f85b7) SHA1(211211c4f1b8b0bb23f4bd0a515129fa1fe5be7a) )
 	ROM_LOAD( "c_5bt_g.bin",  0x2000, 0x1000, CRC(1c97d324) SHA1(c7966261f3a1d3296927e0b6ee1c58039fc53c1f) )
@@ -205,7 +205,7 @@ ROM_END
 
 
 ROM_START( dkong04 )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "c_5et_g.bin",  0x0000, 0x1000, CRC(ba70b88b) SHA1(d76ebecfea1af098d843ee7e578e480cd658ac1a) )
 	ROM_LOAD( "c_5ct_g.bin",  0x1000, 0x1000, CRC(5ec461ec) SHA1(acb11a8fbdbb3ab46068385fe465f681e3c824bd) )
 	ROM_LOAD( "c_5bt_g.bin",  0x2000, 0x1000, CRC(1c97d324) SHA1(c7966261f3a1d3296927e0b6ee1c58039fc53c1f) )
@@ -234,7 +234,7 @@ ROM_END
 
 
 ROM_START( dkong05 ) // from dkafe
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "c_5et_g.bin",  0x0000, 0x1000, CRC(ba70b88b) SHA1(d76ebecfea1af098d843ee7e578e480cd658ac1a) )
 	ROM_LOAD( "s05.5ct",      0x1000, 0x1000, CRC(bcf79636) SHA1(eac1b8c80c10cbc58dc2cf205084b0cb05ea6f5a) )
 	ROM_LOAD( "c_5bt_g.bin",  0x2000, 0x1000, CRC(1c97d324) SHA1(c7966261f3a1d3296927e0b6ee1c58039fc53c1f) )
@@ -263,7 +263,7 @@ ROM_END
 
 
 ROM_START( dkong06 ) // from dkafe
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "s06.5et",  0x0000, 0x1000, CRC(da0c3028) SHA1(5a2d8d9c05906eb891757917dab61757e1c6dc5a) )
 	ROM_LOAD( "c_5ct_g.bin",  0x1000, 0x1000, CRC(5ec461ec) SHA1(acb11a8fbdbb3ab46068385fe465f681e3c824bd) )
 	ROM_LOAD( "c_5bt_g.bin",  0x2000, 0x1000, CRC(1c97d324) SHA1(c7966261f3a1d3296927e0b6ee1c58039fc53c1f) )
@@ -292,7 +292,7 @@ ROM_END
 
 
 ROM_START( dkong07 ) // from dkafe
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "c_5et_g.bin",  0x0000, 0x1000, CRC(ba70b88b) SHA1(d76ebecfea1af098d843ee7e578e480cd658ac1a) )
 	ROM_LOAD( "c_5ct_g.bin",  0x1000, 0x1000, CRC(5ec461ec) SHA1(acb11a8fbdbb3ab46068385fe465f681e3c824bd) )
 	ROM_LOAD( "c_5bt_g.bin",  0x2000, 0x1000, CRC(1c97d324) SHA1(c7966261f3a1d3296927e0b6ee1c58039fc53c1f) )
@@ -321,7 +321,7 @@ ROM_END
 
 
 ROM_START( dkong08 ) // from dkafe
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "c_5et_g.bin",  0x0000, 0x1000, CRC(ba70b88b) SHA1(d76ebecfea1af098d843ee7e578e480cd658ac1a) )
 	ROM_LOAD( "c_5ct_g.bin",  0x1000, 0x1000, CRC(5ec461ec) SHA1(acb11a8fbdbb3ab46068385fe465f681e3c824bd) )
 	ROM_LOAD( "s08.5bt",  0x2000, 0x1000, CRC(ca1e5693) SHA1(422f14bef6d80903d950298f97242fbd0b69f32b) )
@@ -350,7 +350,7 @@ ROM_END
 
 
 ROM_START( dkong09 ) // from dkafe  - supposed to say PANIC! and have red lava rising, but none of that happens.
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "c_5et_g.bin",  0x0000, 0x1000, CRC(ba70b88b) SHA1(d76ebecfea1af098d843ee7e578e480cd658ac1a) )
 	ROM_LOAD( "c_5ct_g.bin",  0x1000, 0x1000, CRC(5ec461ec) SHA1(acb11a8fbdbb3ab46068385fe465f681e3c824bd) )
 	ROM_LOAD( "c_5bt_g.bin",  0x2000, 0x1000, CRC(1c97d324) SHA1(c7966261f3a1d3296927e0b6ee1c58039fc53c1f) )
@@ -379,7 +379,7 @@ ROM_END
 
 
 ROM_START( dkong10 ) // from dkafe
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "s10.5et",  0x0000, 0x1000, CRC(b653104f) SHA1(8bf17b6695b4593ba46aba909aeea2a56cf6e489) )
 	ROM_LOAD( "s10.5ct",  0x1000, 0x1000, CRC(89363e27) SHA1(fa5493c30d1be98ca1c6facb99d1e4e1ecc5e4c0) )
 	ROM_LOAD( "s10.5bt",  0x2000, 0x1000, CRC(11e0a7a2) SHA1(4af6ab490ffc297a31631184e903b5206486ed9a) )
@@ -408,7 +408,7 @@ ROM_END
 
 
 ROM_START( dkong11 ) // from dkafe
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "s11.5et",  0x0000, 0x1000, CRC(264d83c7) SHA1(9270264ecd8a9c8598196ef244efd87507cdeeae) )
 	ROM_LOAD( "c_5ct_g.bin",  0x1000, 0x1000, CRC(5ec461ec) SHA1(acb11a8fbdbb3ab46068385fe465f681e3c824bd) )
 	ROM_LOAD( "c_5bt_g.bin",    0x2000, 0x1000, CRC(1c97d324) SHA1(c7966261f3a1d3296927e0b6ee1c58039fc53c1f) )
@@ -437,7 +437,7 @@ ROM_END
 
 
 ROM_START( dkong12 ) // from dkafe
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "s12.5et",  0x0000, 0x1000, CRC(fa9b1242) SHA1(4c139e31a040844f3a61089da2614000c7104f48) )
 	ROM_LOAD( "s05.5ct",  0x1000, 0x1000, CRC(bcf79636) SHA1(eac1b8c80c10cbc58dc2cf205084b0cb05ea6f5a) )
 	ROM_LOAD( "c_5bt_g.bin",    0x2000, 0x1000, CRC(1c97d324) SHA1(c7966261f3a1d3296927e0b6ee1c58039fc53c1f) )
@@ -466,7 +466,7 @@ ROM_END
 
 
 ROM_START( dkong13 ) // from dkafe
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "s13.5et",  0x0000, 0x1000, CRC(7bb6a069) SHA1(860e5e3c85fcdf932dc5df3b7c3e98e0495a062d) )
 	ROM_LOAD( "c_5ct_g.bin",  0x1000, 0x1000, CRC(5ec461ec) SHA1(acb11a8fbdbb3ab46068385fe465f681e3c824bd) )
 	ROM_LOAD( "c_5bt_g.bin",    0x2000, 0x1000, CRC(1c97d324) SHA1(c7966261f3a1d3296927e0b6ee1c58039fc53c1f) )
@@ -495,7 +495,7 @@ ROM_END
 
 
 ROM_START( dkong14 ) // from dkafe
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "s14.5et",  0x0000, 0x1000, CRC(7b4c47d0) SHA1(ad95cb487a6598fef7d4610d5ab88846cf64285a) )
 	ROM_LOAD( "c_5ct_g.bin",  0x1000, 0x1000, CRC(5ec461ec) SHA1(acb11a8fbdbb3ab46068385fe465f681e3c824bd) )
 	ROM_LOAD( "c_5bt_g.bin",    0x2000, 0x1000, CRC(1c97d324) SHA1(c7966261f3a1d3296927e0b6ee1c58039fc53c1f) )
@@ -524,7 +524,7 @@ ROM_END
 
 
 ROM_START( dkong15 ) // from dkafe
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "s15.5et",  0x0000, 0x1000, CRC(73ed763a) SHA1(d9db48fe1478fd0b6e8ef05cb21429d02dde5cff) )
 	ROM_LOAD( "s05.5ct",  0x1000, 0x1000, CRC(bcf79636) SHA1(eac1b8c80c10cbc58dc2cf205084b0cb05ea6f5a) )
 	ROM_LOAD( "c_5bt_g.bin",    0x2000, 0x1000, CRC(1c97d324) SHA1(c7966261f3a1d3296927e0b6ee1c58039fc53c1f) )
@@ -553,7 +553,7 @@ ROM_END
 
 
 ROM_START( dkong16 ) // from dkafe
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "s16.5et",    0x0000, 0x1000, CRC(df6f3ad0) SHA1(a87c1262c8f0ccf6a906a88ddcfe1d147504ff53) )
 	ROM_LOAD( "c_5ct_g.bin",    0x1000, 0x1000, CRC(5ec461ec) SHA1(acb11a8fbdbb3ab46068385fe465f681e3c824bd) )
 	ROM_LOAD( "s16.5bt",    0x2000, 0x1000, CRC(c34b67aa) SHA1(84ef5e509f32eb544179e5a186cbe3f1193d1ee3) )
@@ -582,7 +582,7 @@ ROM_END
 
 
 ROM_START( dkong17 ) // from dkafe
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "c_5et_g.bin",    0x0000, 0x1000, CRC(ba70b88b) SHA1(d76ebecfea1af098d843ee7e578e480cd658ac1a) )
 	ROM_LOAD( "c_5ct_g.bin",    0x1000, 0x1000, CRC(5ec461ec) SHA1(acb11a8fbdbb3ab46068385fe465f681e3c824bd) )
 	ROM_LOAD( "c_5bt_g.bin",    0x2000, 0x1000, CRC(1c97d324) SHA1(c7966261f3a1d3296927e0b6ee1c58039fc53c1f) )
@@ -611,7 +611,7 @@ ROM_END
 
 
 ROM_START( dkong19 ) // kong2600, gorilla graphics are original, not 2600
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "c_5et_g.bin",    0x0000, 0x1000, CRC(ba70b88b) SHA1(d76ebecfea1af098d843ee7e578e480cd658ac1a) )
 	ROM_LOAD( "c_5ct_g.bin",    0x1000, 0x1000, CRC(5ec461ec) SHA1(acb11a8fbdbb3ab46068385fe465f681e3c824bd) )
 	ROM_LOAD( "c_5bt_g.bin",    0x2000, 0x1000, CRC(1c97d324) SHA1(c7966261f3a1d3296927e0b6ee1c58039fc53c1f) )
@@ -640,7 +640,7 @@ ROM_END
 
 
 ROM_START( dkong20 ) // from dkafe, the gorilla graphics are missing
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "c_5et_g.bin",    0x0000, 0x1000, CRC(ba70b88b) SHA1(d76ebecfea1af098d843ee7e578e480cd658ac1a) )
 	ROM_LOAD( "c_5ct_g.bin",    0x1000, 0x1000, CRC(5ec461ec) SHA1(acb11a8fbdbb3ab46068385fe465f681e3c824bd) )
 	ROM_LOAD( "c_5bt_g.bin",    0x2000, 0x1000, CRC(1c97d324) SHA1(c7966261f3a1d3296927e0b6ee1c58039fc53c1f) )
@@ -669,7 +669,7 @@ ROM_END
 
 
 ROM_START( dkong21 )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "s21.5et",        0x0000, 0x1000, CRC(a7a913d5) SHA1(163f851b0517a84d54d6612f8bbe52d214a0f846) )
 	ROM_LOAD( "s21.5ct",        0x1000, 0x1000, CRC(03ce5531) SHA1(9d8c1df41dfb04f3b9498109fad7d9288f4a00fe) )
 	ROM_LOAD( "s21.5bt",        0x2000, 0x1000, CRC(abaf3fa1) SHA1(d05ae561800b8386b932aae4921c4b197bf8f9c4) )
@@ -698,7 +698,7 @@ ROM_END
 
 
 ROM_START( dkong22 )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "s22.5et",        0x0000, 0x1000, CRC(866487b7) SHA1(25f3000c9925a8c2b54b507d72020007ad99fbe9) )
 	ROM_LOAD( "c_5ct_g.bin",    0x1000, 0x1000, CRC(5ec461ec) SHA1(acb11a8fbdbb3ab46068385fe465f681e3c824bd) )
 	ROM_LOAD( "dkongchm.5bt",   0x2000, 0x1000, CRC(fce41e06) SHA1(fdab4f37f914d56a28092592f9cbb3d2502c925e) )
@@ -727,7 +727,7 @@ ROM_END
 
 
 ROM_START( dkong23 )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "s22.5et",        0x0000, 0x1000, CRC(866487b7) SHA1(25f3000c9925a8c2b54b507d72020007ad99fbe9) )
 	ROM_LOAD( "c_5ct_g.bin",    0x1000, 0x1000, CRC(5ec461ec) SHA1(acb11a8fbdbb3ab46068385fe465f681e3c824bd) )
 	ROM_LOAD( "dkongchm.5bt",   0x2000, 0x1000, CRC(fce41e06) SHA1(fdab4f37f914d56a28092592f9cbb3d2502c925e) )
@@ -756,7 +756,7 @@ ROM_END
 
 
 ROM_START( dkong24 ) // longtime hack from 10yard
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "s24.5et",        0x0000, 0x1000, CRC(4dab7562) SHA1(cdec96323207f35c61521c7586ac4d574794237d) )
 	ROM_LOAD( "s05.5ct",        0x1000, 0x1000, CRC(bcf79636) SHA1(eac1b8c80c10cbc58dc2cf205084b0cb05ea6f5a) )
 	ROM_LOAD( "s24.5bt",        0x2000, 0x1000, CRC(b0b5c859) SHA1(71e6fb2af3706b05fd4ec8fc46a12d475d9b7628) )
@@ -785,7 +785,7 @@ ROM_END
 
 
 ROM_START( dkong25 ) // Bowser's Takeover
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "s25.5et",        0x0000, 0x1000, CRC(2680ae9e) SHA1(5239366465edc95979ff1e4b575b1dc4f690086c) )
 	ROM_LOAD( "s25.5ct",        0x1000, 0x1000, CRC(5cc230f1) SHA1(ae35ae204e6b6ebaa053540af7f7252fbc2d09fc) )
 	ROM_LOAD( "s25.5bt",        0x2000, 0x1000, CRC(c1918928) SHA1(6868c23e5f024fc2edfa570f227f7dce3c2a9365) )
@@ -814,16 +814,16 @@ ROM_END
 
 
 ROM_START( dkong26 ) // rev_john, blue barrels
-	ROM_REGION( 0x10000, "maincpu", 0 )
-	ROM_LOAD( "s26.5et",    0x0000, 0x1000, CRC(80bb4baf) SHA1(f5b52729e6f7ec0ba2907b123f57c0cc73d97b9a) )
+	ROM_REGION( 0x5000, "maincpu", 0 )
+	ROM_LOAD( "s26.5et",        0x0000, 0x1000, CRC(80bb4baf) SHA1(f5b52729e6f7ec0ba2907b123f57c0cc73d97b9a) )
 	ROM_LOAD( "c_5ct_g.bin",    0x1000, 0x1000, CRC(5ec461ec) SHA1(acb11a8fbdbb3ab46068385fe465f681e3c824bd) )
-	ROM_LOAD( "s26.5bt",    0x2000, 0x1000, CRC(f0288499) SHA1(8c2ee5039b7d3f10f1a0c6920ac0a45366c873d7) )
-	ROM_LOAD( "s26.5at",    0x3000, 0x1000, CRC(dbfc6a05) SHA1(370ae26608d6c5e45a945295ab43c6bb99ea79b9) )
+	ROM_LOAD( "s26.5bt",        0x2000, 0x1000, CRC(f0288499) SHA1(8c2ee5039b7d3f10f1a0c6920ac0a45366c873d7) )
+	ROM_LOAD( "s26.5at",        0x3000, 0x1000, CRC(dbfc6a05) SHA1(370ae26608d6c5e45a945295ab43c6bb99ea79b9) )
 
 	ROM_REGION( 0x1800, "soundcpu", 0 )
-	ROM_LOAD( "s_3i_b.bin",   0x0000, 0x0800, CRC(45a4ed06) SHA1(144d24464c1f9f01894eb12f846952290e6e32ef) )
-	ROM_RELOAD(               0x0800, 0x0800 )
-	ROM_LOAD( "s_3j_b.bin",   0x1000, 0x0800, CRC(4743fe92) SHA1(6c82b57637c0212a580591397e6a5a1718f19fd2) )
+	ROM_LOAD( "s_3i_b.bin",     0x0000, 0x0800, CRC(45a4ed06) SHA1(144d24464c1f9f01894eb12f846952290e6e32ef) )
+	ROM_RELOAD(                 0x0800, 0x0800 )
+	ROM_LOAD( "s_3j_b.bin",     0x1000, 0x0800, CRC(4743fe92) SHA1(6c82b57637c0212a580591397e6a5a1718f19fd2) )
 
 	ROM_REGION( 0x1000, "gfx1", 0 )
 	ROM_LOAD( "v_5h_b.bin",     0x0000, 0x0800, CRC(12c8c95d) SHA1(a57ff5a231c45252a63b354137c920a1379b70a3) )
@@ -836,14 +836,43 @@ ROM_START( dkong26 ) // rev_john, blue barrels
 	ROM_LOAD( "l_4s_b.bin",     0x1800, 0x0800, CRC(20f2ef7e) SHA1(3bc482a38bf579033f50082748ee95205b0f673d) )
 
 	ROM_REGION( 0x0300, "proms", 0 )
-	ROM_LOAD( "c-2k.bpr",     0x0000, 0x0100, CRC(e273ede5) SHA1(b50ec9e1837c00c20fb2a4369ec7dd0358321127) )
-	ROM_LOAD( "c-2j.bpr",     0x0100, 0x0100, CRC(d6412358) SHA1(f9c872da2fe8e800574ae3bf483fb3ccacc92eb3) )
-	ROM_LOAD( "v-5e.bpr",     0x0200, 0x0100, CRC(b869b8f5) SHA1(c2bdccbf2654b64ea55cd589fd21323a9178a660) )
+	ROM_LOAD( "c-2k.bpr",       0x0000, 0x0100, CRC(e273ede5) SHA1(b50ec9e1837c00c20fb2a4369ec7dd0358321127) )
+	ROM_LOAD( "c-2j.bpr",       0x0100, 0x0100, CRC(d6412358) SHA1(f9c872da2fe8e800574ae3bf483fb3ccacc92eb3) )
+	ROM_LOAD( "v-5e.bpr",       0x0200, 0x0100, CRC(b869b8f5) SHA1(c2bdccbf2654b64ea55cd589fd21323a9178a660) )
+ROM_END
+
+
+ROM_START( dkong27 ) // popeyep
+	ROM_REGION( 0x5000, "maincpu", 0 )
+	ROM_LOAD( "s27.5et",        0x0000, 0x1000, CRC(0b08292a) SHA1(7ee7218931b991dd57477d22555406a978bee7ae) )
+	ROM_LOAD( "s27.5ct",        0x1000, 0x1000, CRC(d326599b) SHA1(94c7382604d0a123a442d53f9641f366dfbb7631) )
+	ROM_LOAD( "s27.5bt",        0x2000, 0x1000, CRC(d071e536) SHA1(a14871119d708710f34d2d599090839b720c8525) )
+	ROM_LOAD( "s27.5at",        0x3000, 0x1000, CRC(327cb4de) SHA1(190bd781d85304c55b3808afbdf30c0999f8a23a) )
+
+	ROM_REGION( 0x1800, "soundcpu", 0 )
+	ROM_LOAD( "s_3i_b.bin",     0x0000, 0x0800, CRC(45a4ed06) SHA1(144d24464c1f9f01894eb12f846952290e6e32ef) )
+	ROM_RELOAD(                 0x0800, 0x0800 )
+	ROM_LOAD( "s_3j_b.bin",     0x1000, 0x0800, CRC(4743fe92) SHA1(6c82b57637c0212a580591397e6a5a1718f19fd2) )
+
+	ROM_REGION( 0x1000, "gfx1", 0 )
+	ROM_LOAD( "s27.5h",         0x0000, 0x0800, CRC(186d3b47) SHA1(5c0e420bdd2299e716912e907f05d0996e098c17) )
+	ROM_LOAD( "s27.3pt",        0x0800, 0x0800, CRC(ac1a3e65) SHA1(5c4af62a57d03cadb1ac60b9a81d765cabbfa684) )
+
+	ROM_REGION( 0x2000, "gfx2", 0 )
+	ROM_LOAD( "s27.4m",         0x0000, 0x0800, CRC(18e1e8a1) SHA1(52c196e6c11be98dc44d2c6b027d9d9c671761f0) )
+	ROM_LOAD( "s27.4n",         0x0800, 0x0800, CRC(cf201ef5) SHA1(433ed8bc9ab8bd3b50c019287ac19d501c18d588) )
+	ROM_LOAD( "s27.4r",         0x1000, 0x0800, CRC(887e7596) SHA1(00ed49bfc3f55e30bd2f0fa4d04e5d2472db223c) )
+	ROM_LOAD( "s27.4s",         0x1800, 0x0800, CRC(b7de1eff) SHA1(1f067ad7e143925058d5b3cd4d712d9838da98b9) )
+
+	ROM_REGION( 0x0300, "proms", 0 )
+	ROM_LOAD( "s27.2k",         0x0000, 0x0100, CRC(102b7710) SHA1(6bf1f416fe44c1b6f272ac63fb24e78869b5396f) )
+	ROM_LOAD( "s27.2j",         0x0100, 0x0100, CRC(0d2309ee) SHA1(5b6f9ad4128943653f9addcbc49aadc972853211) )
+	ROM_LOAD( "v-5e.bpr",       0x0200, 0x0100, CRC(b869b8f5) SHA1(c2bdccbf2654b64ea55cd589fd21323a9178a660) )
 ROM_END
 
 
 ROM_START( dkrdemo )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "dkrdemo.5et",    0x0000, 0x1000, CRC(f9fdff29) SHA1(c2eb8f0ede8384369e17d8616f4ce063ae12b6c2) )
 	ROM_LOAD( "dkrdemo.5ct",    0x1000, 0x1000, CRC(f48cb898) SHA1(470b8bee7f55e1d828abc0b1ec4b423392c83a78) )
 	ROM_LOAD( "dkrdemo.5bt",    0x2000, 0x1000, CRC(660d43ec) SHA1(8bba334cec022ea851c4a82f6ecbc91c0708daea) )
@@ -872,7 +901,7 @@ ROM_END
 
 
 ROM_START( nadkong )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "c_5et_g.bin",    0x0000, 0x1000, CRC(ba70b88b) SHA1(d76ebecfea1af098d843ee7e578e480cd658ac1a) )
 	ROM_LOAD( "c_5ct_g.bin",    0x1000, 0x1000, CRC(5ec461ec) SHA1(acb11a8fbdbb3ab46068385fe465f681e3c824bd) )
 	ROM_LOAD( "c_5bt_g.bin",    0x2000, 0x1000, CRC(1c97d324) SHA1(c7966261f3a1d3296927e0b6ee1c58039fc53c1f) )
@@ -901,7 +930,7 @@ ROM_END
 
 
 ROM_START( dkong2m )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "c_5et_g.bin",    0x0000, 0x1000, CRC(ba70b88b) SHA1(d76ebecfea1af098d843ee7e578e480cd658ac1a) )
 	ROM_LOAD( "c_5ct_g.bin",    0x1000, 0x1000, CRC(5ec461ec) SHA1(acb11a8fbdbb3ab46068385fe465f681e3c824bd) )
 	ROM_LOAD( "c_5bt_g.bin",    0x2000, 0x1000, CRC(1c97d324) SHA1(c7966261f3a1d3296927e0b6ee1c58039fc53c1f) )
@@ -930,7 +959,7 @@ ROM_END
 
 
 ROM_START( dkongpac )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "c_5et_g.bin",    0x0000, 0x1000, CRC(ba70b88b) SHA1(d76ebecfea1af098d843ee7e578e480cd658ac1a) )
 	ROM_LOAD( "c_5ct_g.bin",    0x1000, 0x1000, CRC(5ec461ec) SHA1(acb11a8fbdbb3ab46068385fe465f681e3c824bd) )
 	ROM_LOAD( "c_5bt_g.bin",    0x2000, 0x1000, CRC(1c97d324) SHA1(c7966261f3a1d3296927e0b6ee1c58039fc53c1f) )
@@ -959,7 +988,7 @@ ROM_END
 
 
 ROM_START( dkrainbow )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "c_5et_g.bin",    0x0000, 0x1000, CRC(ba70b88b) SHA1(d76ebecfea1af098d843ee7e578e480cd658ac1a) )
 	ROM_LOAD( "c_5ct_g.bin",    0x1000, 0x1000, CRC(5ec461ec) SHA1(acb11a8fbdbb3ab46068385fe465f681e3c824bd) )
 	ROM_LOAD( "c_5bt_g.bin",    0x2000, 0x1000, CRC(1c97d324) SHA1(c7966261f3a1d3296927e0b6ee1c58039fc53c1f) )
@@ -1180,7 +1209,7 @@ ROM_END
 
 
 ROM_START( dktrain )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "dkt.5et",        0x0000, 0x1000, CRC(7ed5a945) SHA1(27ea2b9ca8e03a660943b043a2880c95a4f92de8) )
 	ROM_LOAD( "dkt.5ct",        0x1000, 0x1000, CRC(98e2caa8) SHA1(5289f2268bac39bd04da8b9b94e25e55e4ea8e04) )
 	ROM_LOAD( "dkt.5bt",        0x2000, 0x1000, CRC(098a840a) SHA1(05ea657be2de863fb8a42bf1e173a6a80fb16cc7) )
@@ -1209,7 +1238,7 @@ ROM_END
 
 
 ROM_START( dktrain2 )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "dkt2.5et",       0x0000, 0x1000, CRC(c7dc68c4) SHA1(5cc76f41e09132143620230ed9f63cc7621203c9) )
 	ROM_LOAD( "dkt2.5ct",       0x1000, 0x1000, CRC(1a7c2bb8) SHA1(e6b6d17331e3fc74d83285b74563955f8e97ee66) )
 	ROM_LOAD( "dkt2.5bt",       0x2000, 0x1000, CRC(dc4cbd2f) SHA1(eaf87adb9252b6bbdceaee9f7c5e791e939cc25f) )
@@ -1238,7 +1267,7 @@ ROM_END
 
 
 ROM_START( dkpace )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "dkp.5et",        0x0000, 0x1000, CRC(e05563d5) SHA1(db17bf866e223a5b57e3fdd23f79f1f8ca67f697) )
 	ROM_LOAD( "dkp.5ct",        0x1000, 0x1000, CRC(88aa1ddf) SHA1(d1582ba10cf15b24286524fa494279a4d25adfbb) )
 	ROM_LOAD( "dkp.5bt",        0x2000, 0x1000, CRC(8ee0b1d2) SHA1(7cae6b1b3143fbf1c2ad0cbfa7855eb1c9519fde) )
@@ -1267,7 +1296,7 @@ ROM_END
 
 
 ROM_START( dkongbcc )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "dkbcc.5et",      0x0000, 0x1000, CRC(eec71586) SHA1(8c9c05c919265d6b930e5088e869c4b44264ded4) )
 	ROM_LOAD( "dkbcc.5ct",      0x1000, 0x1000, CRC(49200edb) SHA1(e40a19700196dc7b2ae766cbef51867856c986aa) )
 	ROM_LOAD( "dkbcc.5bt",      0x2000, 0x1000, CRC(56f7c409) SHA1(265817ce17951d49b95a2361c5cc3032620aae96) )
@@ -1296,7 +1325,7 @@ ROM_END
 
 
 ROM_START( dkcbarrel )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "dkcbarrel.5et",  0x0000, 0x1000, CRC(78e37c41) SHA1(1a30f11d6c49f168da9ccb7bda44e2d001544177) )
 	ROM_LOAD( "dkcbarrel.5ct",  0x1000, 0x1000, CRC(a46cbb85) SHA1(f19a397b0556676dbc854b3072a0f48660759d8a) )
 	ROM_LOAD( "dkcbarrel.5bt",  0x2000, 0x1000, CRC(07da5b15) SHA1(14f0a510783ce618c1acdcef35837f0dc3fbd370) )
@@ -1325,7 +1354,7 @@ ROM_END
 
 
 ROM_START( dkfreerun )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "dkfreerun.5et",  0x0000, 0x1000, CRC(2b85ddf0) SHA1(61a0cb413e4ec794ee5997f7b67f36645f9af03b) )
 	ROM_LOAD( "dkfreerun.5ct",  0x1000, 0x1000, CRC(ef7e15d7) SHA1(22a8c25eed51b7fc4bbcc09ae87fc24baf688983) )
 	ROM_LOAD( "dkfreerun.5bt",  0x2000, 0x1000, CRC(cb390d7c) SHA1(13dc382a543d216772858451be749534337c5163) )
@@ -1354,7 +1383,7 @@ ROM_END
 
 
 ROM_START( dkongrev )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "dkongrev.5et",   0x0000, 0x1000, CRC(ee02057e) SHA1(4d035ed48d8ff6f602cc8892033c28a784242787) )
 	ROM_LOAD( "dkongrev.5ct",   0x1000, 0x1000, CRC(e6fabd0f) SHA1(53782655b5cbdeb78abff9a5194467c82ff8f48e) )
 	ROM_LOAD( "dkongrev.5bt",   0x2000, 0x1000, CRC(31c5bea3) SHA1(d92c86ef55c09d9e038551f8c69c7777fd71c11a) )
@@ -1383,7 +1412,7 @@ ROM_END
 
 
 ROM_START( dkongrnd0 )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "dkongrnd0.5at",  0x3000, 0x1000, CRC(71356cfe) SHA1(8f426c8d80523e3dcd4cdf3dec544e09eda5d980) )
 	ROM_LOAD( "dkongchm.5bt",   0x2000, 0x1000, CRC(fce41e06) SHA1(fdab4f37f914d56a28092592f9cbb3d2502c925e) )
 	ROM_LOAD( "dkongrnd0.5ct",  0x1000, 0x1000, CRC(e25eccf8) SHA1(9fe57daf894d78f07092262682a78b22360d8b57) )
@@ -1412,7 +1441,7 @@ ROM_END
 
 
 ROM_START( dkongrnd ) // some sound issues
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "dkongrnd.5et",   0x0000, 0x1000, CRC(fc29f234) SHA1(6e55ca043699ed12b08cd0658bdd98a195c89380) )
 	ROM_LOAD( "dkongrnd.5ct",   0x1000, 0x1000, CRC(49e16508) SHA1(b67d5b94685a7193ae674f2a78f69bf7d678d707) )
 	ROM_LOAD( "dkongchm.5bt",   0x2000, 0x1000, CRC(fce41e06) SHA1(fdab4f37f914d56a28092592f9cbb3d2502c925e) )
@@ -1441,7 +1470,7 @@ ROM_END
 
 
 ROM_START( dkrndmzr )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "dkrndmzr.5et",   0x0000, 0x1000, CRC(281b9bb6) SHA1(b8602325070ace94928c0431c5ecb55e22c55c97) )
 	ROM_LOAD( "dkrndmzr.5ct",   0x1000, 0x1000, CRC(7fa1be23) SHA1(3c79c2a5df44b60ccf9c46ffdef65d1f02f738bc) )
 	ROM_LOAD( "dkrndmzr.5bt",   0x2000, 0x1000, CRC(50ad6d22) SHA1(b3187bc24245740e0c617d35b968fe5371492cf8) )
@@ -1470,7 +1499,7 @@ ROM_END
 
 
 ROM_START( dkongklc )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "dkongchm.5et",   0x0000, 0x1000, CRC(26890d72) SHA1(3d32d8d892ea7256882528f07236db4c0c225220) )
 	ROM_LOAD( "dkongchm.5ct",   0x1000, 0x1000, CRC(d5965c23) SHA1(266f8864b3e27cb4327e17eaf122e21b3b8909b8) )
 	ROM_LOAD( "dkongchm.5bt",   0x2000, 0x1000, CRC(fce41e06) SHA1(fdab4f37f914d56a28092592f9cbb3d2502c925e) )
@@ -1499,7 +1528,7 @@ ROM_END
 
 
 ROM_START( dkongce )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "dkongchm.5et",   0x0000, 0x1000, CRC(26890d72) SHA1(3d32d8d892ea7256882528f07236db4c0c225220) )
 	ROM_LOAD( "dkongchm.5ct",   0x1000, 0x1000, CRC(d5965c23) SHA1(266f8864b3e27cb4327e17eaf122e21b3b8909b8) )
 	ROM_LOAD( "dkongchm.5bt",   0x2000, 0x1000, CRC(fce41e06) SHA1(fdab4f37f914d56a28092592f9cbb3d2502c925e) )
@@ -1528,7 +1557,7 @@ ROM_END
 
 
 ROM_START( dkongst )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "dkongst.5et",    0x0000, 0x1000, CRC(8fb6e908) SHA1(f361699ef3ba76e3734dfe31dedeb4363ac7f837) )
 	ROM_LOAD( "dkongst.5ct",    0x1000, 0x1000, CRC(c9d766ea) SHA1(0e4d6fc04e88c4622a63fccf49cdfa2e008210cf) )
 	ROM_LOAD( "dkongst.5bt",    0x2000, 0x1000, CRC(aef88ff5) SHA1(621300c9a43c000958aa8a11e7ff0cf2d14a2d32) )
@@ -1557,7 +1586,7 @@ ROM_END
 
 
 ROM_START( dkongst2 )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "dkongst2.5et",   0x0000, 0x1000, CRC(21ddc6cc) SHA1(4473f7656462bc3bc319d0f01c1742003d27cbb0) )
 	ROM_LOAD( "dkongst2.5ct",   0x1000, 0x1000, CRC(fa14da2c) SHA1(3011062ee771f621f359f0fa68bf85ccb76e2989) )
 	ROM_LOAD( "dkongst2.5bt",   0x2000, 0x1000, CRC(32a8f924) SHA1(540de355eab7ca7068e655de72dfbdb4015098ee) )
@@ -1586,7 +1615,7 @@ ROM_END
 
 
 ROM_START( dkongss )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "dkongss.5et",    0x0000, 0x1000, CRC(87c65c59) SHA1(51f3d6160f58449ff9a8a5374ced4fe5b5af86b4) )
 	ROM_LOAD( "c_5ct_g.bin",    0x1000, 0x1000, CRC(5ec461ec) SHA1(acb11a8fbdbb3ab46068385fe465f681e3c824bd) )
 	ROM_LOAD( "dkongss.5bt",    0x2000, 0x1000, CRC(f31c0c47) SHA1(1cd546e4e1924fedcb44894c43345fe2680d6f8a) )
@@ -1615,7 +1644,7 @@ ROM_END
 
 
 ROM_START( dkongotr6 )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "dkongotr6.5at",  0x3000, 0x1000, CRC(6d9b3599) SHA1(2858e01ee7d5625a4b62a72a3d375e033a297e81) )
 	ROM_LOAD( "dkongotr6.5bt",  0x2000, 0x1000, CRC(942efe0d) SHA1(0bc648452c1f9845a527d457a78aa5b8b9218c9c) )
 	ROM_LOAD( "dkongotr6.5ct",  0x1000, 0x1000, CRC(1f669217) SHA1(e9efcbf407a98ed2be44f4a35cc24fff2fbd12e9) )
@@ -1644,7 +1673,7 @@ ROM_END
 
 
 ROM_START( dkongotr7 )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "dkongotr7.5at",  0x3000, 0x1000, CRC(ec18bc3c) SHA1(b0ad1f15ec4b07718e20f022030878446cb5ce4a) )
 	ROM_LOAD( "dkongotr7.5bt",  0x2000, 0x1000, CRC(482f4a98) SHA1(24520e5462be8f4e603dad2446c219ce2fbee805) )
 	ROM_LOAD( "dkongotr6.5ct",  0x1000, 0x1000, CRC(1f669217) SHA1(e9efcbf407a98ed2be44f4a35cc24fff2fbd12e9) )
@@ -1673,7 +1702,7 @@ ROM_END
 
 
 ROM_START( dkongotr8 )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "dkongotr8.5at",  0x3000, 0x1000, CRC(83f713d8) SHA1(f9e4e14b64e0c7f851b72e9b8ac8600429a13548) )
 	ROM_LOAD( "dkongotr8.5bt",  0x2000, 0x1000, CRC(d029c495) SHA1(3fc4a883ff7028a399a3452dcacee74fa50cc3db) )
 	ROM_LOAD( "dkongotr8.5ct",  0x1000, 0x1000, CRC(6d692d1b) SHA1(d6eff5b4718301ee425384a5ad9f286b3683c892) )
@@ -1702,7 +1731,7 @@ ROM_END
 
 
 ROM_START( dkongotr9 )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "dkongotr9.5at",  0x3000, 0x1000, CRC(e380a2fb) SHA1(7b40d9ff32c22cb4209469d039ce89e399bf3a7e) )
 	ROM_LOAD( "dkongotr8.5bt",  0x2000, 0x1000, CRC(d029c495) SHA1(3fc4a883ff7028a399a3452dcacee74fa50cc3db) )
 	ROM_LOAD( "dkongotr8.5ct",  0x1000, 0x1000, CRC(6d692d1b) SHA1(d6eff5b4718301ee425384a5ad9f286b3683c892) )
@@ -1731,7 +1760,7 @@ ROM_END
 
 
 ROM_START( dkongotr )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "dkongotr.5et",   0x0000, 0x1000, CRC(fd64526a) SHA1(73e0cd21eb6befd5f370267811e83b4326dd4046) )
 	ROM_LOAD( "dkongotr8.5ct",  0x1000, 0x1000, CRC(6d692d1b) SHA1(d6eff5b4718301ee425384a5ad9f286b3683c892) )
 	ROM_LOAD( "dkongotr8.5bt",  0x2000, 0x1000, CRC(d029c495) SHA1(3fc4a883ff7028a399a3452dcacee74fa50cc3db) )
@@ -1760,7 +1789,7 @@ ROM_END
 
 
 ROM_START( dkongitd )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "dkongitd.5et",   0x0000, 0x1000, CRC(abddd83e) SHA1(37b4926f5bde6aba40c638884b3aa0e0a866d16a) )
 	ROM_LOAD( "dkongitd.5ct",   0x1000, 0x1000, CRC(ee146d99) SHA1(67f1e176d5b189b25f3a99c9072752cb0b7122b9) )
 	ROM_LOAD( "dkongchm.5bt",   0x2000, 0x1000, CRC(fce41e06) SHA1(fdab4f37f914d56a28092592f9cbb3d2502c925e) )
@@ -1789,7 +1818,7 @@ ROM_END
 
 
 ROM_START( dktwist0 )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "dktwist0.5at",   0x3000, 0x1000, CRC(efa40f57) SHA1(61899f16af335158c08bd847c692496e252c85b2) )
 	ROM_LOAD( "dktwist0.5bt",   0x2000, 0x1000, CRC(efbe0c5e) SHA1(6961f773556fdc115b86e28c484feed5ce024f7d) )
 	ROM_LOAD( "dktwist0.5ct",   0x1000, 0x1000, CRC(e8a247f7) SHA1(f96d50e6306c6cfc8fe05e77936f90ac1f5d2f85) )
@@ -1818,7 +1847,7 @@ ROM_END
 
 
 ROM_START( dktwist )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "dktwist.5at",    0x3000, 0x1000, CRC(a5eaceee) SHA1(ad936386642118afb40b1175c8830a3ed43612f3) )
 	ROM_LOAD( "dktwist.5bt",    0x2000, 0x1000, CRC(1cbdd0a6) SHA1(cb0bde4db4dcfce5ba386061f1449b3647b36c76) )
 	ROM_LOAD( "dktwist0.5ct",   0x1000, 0x1000, CRC(e8a247f7) SHA1(f96d50e6306c6cfc8fe05e77936f90ac1f5d2f85) )
@@ -1847,7 +1876,7 @@ ROM_END
 
 
 ROM_START( dkjungle0 )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "dkjungle0.5at",  0x3000, 0x1000, CRC(6e120e2b) SHA1(4d1dd8a653afbde974ad72c06f64cd1a783b0d26) )
 	ROM_LOAD( "dkjungle0.5bt",  0x2000, 0x1000, CRC(6f7158a3) SHA1(450925dfb2238b891c8b0693eb3fa38d5353eaff) )
 	ROM_LOAD( "dktwist0.5ct",   0x1000, 0x1000, CRC(e8a247f7) SHA1(f96d50e6306c6cfc8fe05e77936f90ac1f5d2f85) )
@@ -1876,7 +1905,7 @@ ROM_END
 
 
 ROM_START( dkjungle )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "dkjungle.5at",   0x3000, 0x1000, CRC(6d1ea836) SHA1(2f59ce4b522b9c5aa1966b904a6089dfb9f9a89e) )
 	ROM_LOAD( "dkjungle.5bt",   0x2000, 0x1000, CRC(b1990430) SHA1(7a99f07b95f1fb2f7ef0f443f74737153ec446ba) )
 	ROM_LOAD( "dkjungle.5ct",   0x1000, 0x1000, CRC(ed5c7b13) SHA1(5c3865d50750eb4fd0fc36cccd1fbe3d7e59b29b) )
@@ -1905,7 +1934,7 @@ ROM_END
 
 
 ROM_START( dkongtj )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "dkongtj.5et",    0x0000, 0x1000, CRC(63e2a483) SHA1(1e07674b77c51e5a50b5d7bd3bc7a77933e31d94) )
 	ROM_LOAD( "dkjungle.5ct",   0x1000, 0x1000, CRC(ed5c7b13) SHA1(5c3865d50750eb4fd0fc36cccd1fbe3d7e59b29b) )
 	ROM_LOAD( "dkjungle.5bt",   0x2000, 0x1000, CRC(b1990430) SHA1(7a99f07b95f1fb2f7ef0f443f74737153ec446ba) )
@@ -1934,7 +1963,7 @@ ROM_END
 
 
 ROM_START( dkbarpal2 )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "dkbarpal2.5at",  0x3000, 0x1000, CRC(c216f65b) SHA1(96910744a61b5dd85814af56673cc7ffa3443b15) )
 	ROM_LOAD( "dkbarpal2.5bt",  0x2000, 0x1000, CRC(ae1057f2) SHA1(2665c1a5ba2a85832ebbf06ab0893192eb858473) )
 	ROM_LOAD( "dkbarpal2.5ct",  0x1000, 0x1000, CRC(bb94a16b) SHA1(433d6f3a42c766cbf478c297c7d6025c738ffda6) )
@@ -1963,7 +1992,7 @@ ROM_END
 
 
 ROM_START( dkbarpal3 )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "dkbarpal3.5at",  0x3000, 0x1000, CRC(d6d14fc3) SHA1(9e901825ed1c8dae40f5a9b6db804675b6c5ec70) )
 	ROM_LOAD( "dkbarpal3.5bt",  0x2000, 0x1000, CRC(b526e924) SHA1(280c54d212f0d1c86a351277540570420ad73bff) )
 	ROM_LOAD( "dkbarpal2.5ct",  0x1000, 0x1000, CRC(bb94a16b) SHA1(433d6f3a42c766cbf478c297c7d6025c738ffda6) )
@@ -1992,7 +2021,7 @@ ROM_END
 
 
 ROM_START( dkbarpal4 )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "dkbarpal4.5at",  0x3000, 0x1000, CRC(f162e9ef) SHA1(674a005139255c454a09df7701eda2e29868f97a) )
 	ROM_LOAD( "dkbarpal4.5bt",  0x2000, 0x1000, CRC(dbf5b518) SHA1(fe4f1fe9baeb588941fe991541f3a5197a0ca860) )
 	ROM_LOAD( "dkbarpal2.5ct",  0x1000, 0x1000, CRC(bb94a16b) SHA1(433d6f3a42c766cbf478c297c7d6025c738ffda6) )
@@ -2021,7 +2050,7 @@ ROM_END
 
 
 ROM_START( dkbarpal5 )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "dkbarpal5.5at",  0x3000, 0x1000, CRC(0791b6e1) SHA1(6feeb6cd3b2b498e9ab3d2f9e548b54b2578af81) )
 	ROM_LOAD( "dkbarpal4.5bt",  0x2000, 0x1000, CRC(dbf5b518) SHA1(fe4f1fe9baeb588941fe991541f3a5197a0ca860) )
 	ROM_LOAD( "dkbarpal5.5ct",  0x1000, 0x1000, CRC(b543574d) SHA1(dd8b260c8671cf560fa1348075f535aedfd8b418) )
@@ -2050,7 +2079,7 @@ ROM_END
 
 
 ROM_START( dkbarpal6 )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "dkbarpal4.5et",  0x0000, 0x1000, CRC(bb5c7dca) SHA1(f4bab16cb33ecca302fa6dd39b718a292958c691) )
 	ROM_LOAD( "dkbarpal6.5ct",  0x1000, 0x1000, CRC(c742739c) SHA1(a143af813f7c23b6bab483ad2610e686ebc568da) )
 	ROM_LOAD( "dkbarpal6.5bt",  0x2000, 0x1000, CRC(a46859ec) SHA1(bbe8a32b7396f6347ce8b4a77b760277fb965551) )
@@ -2079,7 +2108,7 @@ ROM_END
 
 
 ROM_START( dkbarpal )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "dkbarpal.5et",   0x0000, 0x1000, CRC(c80c0431) SHA1(446e897150d027f797edbe30d0502f5f5a652ba7) )
 	ROM_LOAD( "dkbarpal6.5ct",  0x1000, 0x1000, CRC(c742739c) SHA1(a143af813f7c23b6bab483ad2610e686ebc568da) )
 	ROM_LOAD( "dkbarpal6.5bt",  0x2000, 0x1000, CRC(a46859ec) SHA1(bbe8a32b7396f6347ce8b4a77b760277fb965551) )
@@ -2108,7 +2137,7 @@ ROM_END
 
 
 ROM_START( dkongan0 )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "dkongan0.5at",   0x3000, 0x1000, CRC(56ef8519) SHA1(6dab077e190da06d79496cb6b92cbd34ea36e935) )
 	ROM_LOAD( "dkongan0.5bt",   0x2000, 0x1000, CRC(6c5614e5) SHA1(cf8a31c303eb18260cc328593f365ebd9d81fb5c) )
 	ROM_LOAD( "dkongan0.5ct",   0x1000, 0x1000, CRC(34238a95) SHA1(a997989a33d5ad8dc77483781de12fd161e57f39) )
@@ -2137,7 +2166,7 @@ ROM_END
 
 
 ROM_START( dkongan )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "dkongan.5et",    0x0000, 0x1000, CRC(cf44c2dd) SHA1(26776fa00250fbffdc1cb2ef012f851cffd67b3d) )
 	ROM_LOAD( "dkongan0.5ct",   0x1000, 0x1000, CRC(34238a95) SHA1(a997989a33d5ad8dc77483781de12fd161e57f39) )
 	ROM_LOAD( "dkongan0.5bt",   0x2000, 0x1000, CRC(6c5614e5) SHA1(cf8a31c303eb18260cc328593f365ebd9d81fb5c) )
@@ -2166,7 +2195,7 @@ ROM_END
 
 
 ROM_START( dkongdu0 )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "dkongdu0.5at",   0x3000, 0x1000, CRC(5e7fff6a) SHA1(6538160a1ed8c583dc5e0525ed85da7e144dc887) )
 	ROM_LOAD( "dkongchm.5bt",   0x2000, 0x1000, CRC(fce41e06) SHA1(fdab4f37f914d56a28092592f9cbb3d2502c925e) )
 	ROM_LOAD( "dkongdu0.5ct",   0x1000, 0x1000, CRC(fc9cdaa0) SHA1(964ac1d908c5abfaa4aa459f52f4ead133d41346) )
@@ -2195,7 +2224,7 @@ ROM_END
 
 
 ROM_START( dkongdu1 )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "dkongdu0.5et",   0x0000, 0x1000, CRC(87a4912f) SHA1(bca9f1c489c193f4cd15a108dd4dd2d99aa89c35) )
 	ROM_LOAD( "dkongdu1.5ct",   0x1000, 0x1000, CRC(1f574afa) SHA1(5fe8291bc14539cf25db245e05d90f35e96674dc) )
 	ROM_LOAD( "dkongchm.5bt",   0x2000, 0x1000, CRC(fce41e06) SHA1(fdab4f37f914d56a28092592f9cbb3d2502c925e) )
@@ -2224,7 +2253,7 @@ ROM_END
 
 
 ROM_START( dkongdu )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "dkongdu0.5et",   0x0000, 0x1000, CRC(87a4912f) SHA1(bca9f1c489c193f4cd15a108dd4dd2d99aa89c35) )
 	ROM_LOAD( "dkongdu.5ct",    0x1000, 0x1000, CRC(1c547c2b) SHA1(d5373bae4e3a067821253ec6e0e5169a2bfd9dfe) )
 	ROM_LOAD( "dkongchm.5bt",   0x2000, 0x1000, CRC(fce41e06) SHA1(fdab4f37f914d56a28092592f9cbb3d2502c925e) )
@@ -2253,7 +2282,7 @@ ROM_END
 
 
 ROM_START( dkwizard0 )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "dkwizard0.5at",  0x3000, 0x1000, CRC(934e1f36) SHA1(7f1116f0f7b459578931e69cd88bdc78986bcf73) )
 	ROM_LOAD( "dkwizard0.5bt",  0x2000, 0x1000, CRC(8d5bda23) SHA1(ca2d1f9a7d8abc56c583cb510075fd2e4cee2d85) )
 	ROM_LOAD( "dkwizard0.5ct",  0x1000, 0x1000, CRC(9d276435) SHA1(8ef89c3bb10a01c4a438918a4f777eb4ea5b08bb) )
@@ -2282,7 +2311,7 @@ ROM_END
 
 
 ROM_START( dkwizard1 )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "dkwizard1.5at",  0x3000, 0x1000, CRC(277e3f4b) SHA1(66db4fe02ef7d6860b45f4222793f0d8e1a3e1f8) )
 	ROM_LOAD( "dkwizard0.5bt",  0x2000, 0x1000, CRC(8d5bda23) SHA1(ca2d1f9a7d8abc56c583cb510075fd2e4cee2d85) )
 	ROM_LOAD( "dkwizard1.5ct",  0x1000, 0x1000, CRC(1ba39916) SHA1(9c0b7d178134fbf2b6a55dc4e1e40011d9464c45) )
@@ -2311,7 +2340,7 @@ ROM_END
 
 
 ROM_START( dkwizard2 )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "dkwizard2.5et",  0x0000, 0x1000, CRC(f42bb2e5) SHA1(2bd74d51d9ce43207f2ec879746ec44bdd13aef1) )
 	ROM_LOAD( "dkwizard2.5ct",  0x1000, 0x1000, CRC(85cf6e4c) SHA1(4140865b1dabee98346f4217e9b7b355d177ebc7) )
 	ROM_LOAD( "dkwizard0.5bt",  0x2000, 0x1000, CRC(8d5bda23) SHA1(ca2d1f9a7d8abc56c583cb510075fd2e4cee2d85) )
@@ -2340,7 +2369,7 @@ ROM_END
 
 
 ROM_START( dkwizard )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "dkwizard2.5et",  0x0000, 0x1000, CRC(f42bb2e5) SHA1(2bd74d51d9ce43207f2ec879746ec44bdd13aef1) )
 	ROM_LOAD( "dkwizard2.5ct",  0x1000, 0x1000, CRC(85cf6e4c) SHA1(4140865b1dabee98346f4217e9b7b355d177ebc7) )
 	ROM_LOAD( "dkwizard.5bt",   0x2000, 0x1000, CRC(6e888d7b) SHA1(58d164193d95a9a93238a06ab1338e14b448f3f7) )
@@ -2369,7 +2398,7 @@ ROM_END
 
 
 ROM_START( dksprfin ) // v1.01
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "dksprfin.5et",   0x0000, 0x1000, CRC(fd23db80) SHA1(2188bf0c8943e9c4771c3f9ff3bd1cfcc14a5ba4) )
 	ROM_LOAD( "dksprfin.5ct",   0x1000, 0x1000, CRC(3ee5db14) SHA1(ff984eb269064f10305bbeeaa68a1d3160e0b1fa) )
 	ROM_LOAD( "dksprfin.5bt",   0x2000, 0x1000, CRC(50772c6c) SHA1(4368d4501e3d971929015c545aef88d9c06e0604) )
@@ -2398,7 +2427,7 @@ ROM_END
 
 
 ROM_START( dksprfin2 ) // v1.02
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "dksprfin.5et",   0x0000, 0x1000, CRC(fd23db80) SHA1(2188bf0c8943e9c4771c3f9ff3bd1cfcc14a5ba4) )
 	ROM_LOAD( "dksprfin2.5ct",  0x1000, 0x1000, CRC(257fee24) SHA1(284c7b73c1f08b5161582807d218e901da61aeda) )
 	ROM_LOAD( "dksprfin2.5bt",  0x2000, 0x1000, CRC(5237ac87) SHA1(19f7563315311b88d4fed80fff886a0b585c351e) )
@@ -2426,7 +2455,7 @@ ROM_START( dksprfin2 ) // v1.02
 ROM_END
 
 ROM_START( dksprfin3 ) // v1.03
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "dksprfin.5et",   0x0000, 0x1000, CRC(fd23db80) SHA1(2188bf0c8943e9c4771c3f9ff3bd1cfcc14a5ba4) )
 	ROM_LOAD( "dksprfin2.5ct",  0x1000, 0x1000, CRC(257fee24) SHA1(284c7b73c1f08b5161582807d218e901da61aeda) )
 	ROM_LOAD( "dksprfin3.5bt",  0x2000, 0x1000, CRC(0af06019) SHA1(b270b0994a8b8f7513c854a7fa154663c73bfef0) )
@@ -2455,7 +2484,7 @@ ROM_END
 
 
 ROM_START( dkbrlbss )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "dkbrlbss.5et",   0x0000, 0x1000, CRC(1b7fcbdb) SHA1(4a00b135bc0cef9424a093ad92573aa29e50d08d) )
 	ROM_LOAD( "dkbrlbss.5ct",   0x1000, 0x1000, CRC(27a23476) SHA1(78b97b56c8a3971b81d637b1d5e06f2303252775) )
 	ROM_LOAD( "dkbrlbss.5bt",   0x2000, 0x1000, CRC(146e3c1b) SHA1(6d9248a1cf016dea8cb2b1f02ffd5ac973f5f0e0) )
@@ -2484,7 +2513,7 @@ ROM_END
 
 
 ROM_START( dkonghh )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "dkonghh.5et",  0x0000, 0x1000, CRC(c9a84bae) SHA1(209263a6cb4191151d93f6461df1b8ffc7b4818b) )
 	ROM_LOAD( "dkonghh.5ct",  0x1000, 0x1000, CRC(e55daf9e) SHA1(847fce74dace325e83c625c2ebae71e8b67ba576) )
 	ROM_LOAD( "dkonghh.5bt",  0x2000, 0x1000, CRC(34466de4) SHA1(46a097614b31e470791d5acb73eec3efd0d1551f) )
@@ -2513,7 +2542,7 @@ ROM_END
 
 
 ROM_START( dkongacc )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "dkongacc.5et",  0x0000, 0x1000, CRC(cfb3a3be) SHA1(a5cfcdc4c2a66cf0c48adad4a15ce74cfd6de2d7) )
 	ROM_LOAD( "dkongacc.5ct",  0x1000, 0x1000, CRC(9a527b63) SHA1(b0a4680887539b81e1c2cee23b42303b6adcf182) )
 	ROM_LOAD( "dkongacc.5bt",  0x2000, 0x1000, CRC(107b677c) SHA1(d9519a7a8617528ded4addb65ad419fb1e552e1f) )
@@ -2541,7 +2570,7 @@ ROM_START( dkongacc )
 ROM_END
 
 ROM_START( dkongt )
-	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_REGION( 0x5000, "maincpu", 0 )
 	ROM_LOAD( "dkongt.5et",  0x0000, 0x1000, CRC(773ed80c) SHA1(9e0cbc30835b28671517020e6fa01ae23ea19bdf) )
 
 	ROM_REGION( 0x1800, "soundcpu", 0 )
@@ -2653,6 +2682,7 @@ GAME( 2024, dkong23,   dkong, dkong2b,   dkong,   dkong_state,  empty_init,  ROT
 GAME( 2025, dkong24,   dkong, dkong2b,   dkong,   dkong_state,  empty_init,  ROT270, "Jon Wilson", "Donkey Kong (longtime hack)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, dkong25,   dkong, dkong2b,   dkong,   dkong_state,  empty_init,  ROT270, "Paul Goes", "Donkey Kong (Bowser's Takeover v1.00)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, dkong26,   dkong, dkong2b,   dkong,   dkong_state,  empty_init,  ROT270, "Rev_John", "Donkey Kong (Blue Barrels)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, dkong27,   dkong, dkong2b,   dkong,   dkong_state,  empty_init,  ROT270, "Stuey", "Donkey Kong (Popeye)", MACHINE_SUPPORTS_SAVE )
 GAME( 2001, dkongpac,  dkong, dkong2b,   dkong,   dkong_state,  empty_init,  ROT270, "Tim Appleton", "Donkey Kong (Pac-man graphics)", MACHINE_SUPPORTS_SAVE )
 GAME( 2004, nadkong,   dkong, dkong2b,   dkong,   dkong_state,  empty_init,  ROT270, "hack", "Naked Donkey Kong", MACHINE_SUPPORTS_SAVE )
 GAME( 2005, dkongex,   dkong, dkong2b,   dkongex, dkong_state,  empty_init,  ROT270, "Jeff Kulczycki", "Donkey Kong Foundry", MACHINE_SUPPORTS_SAVE )
