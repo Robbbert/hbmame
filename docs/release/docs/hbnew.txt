@@ -13,6 +13,7 @@ New Games
 - [dkong27]             Donkey Kong (Popeye)
 - [dstlkex]             Darkstalkers: The Night Warriors EX (940705U, 2026-12-04)
 - [dstlkexj]            Vampire: The Night Warriors EX (940705J, 2026-12-04)
+- [gaunt2s04]           Gauntlet II (Bugfix)
 - [goldnmame]           Golden Poker (MAME tribute edition)
 - [kof2001s54]          Kof2001 (All Rugal, 2026-11-19)
 - [mshexj]              Marvel Super Heroes EX (951117J, 2026-11-29)

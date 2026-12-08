@@ -2063,9 +2063,10 @@ smulti                                 // skeleton
 
 @source:gauntlet.cpp
 gaunt2                                 //parent
-gaunt2ls                               // Orange Elf - new levels
-gaunt2s                                // Speed Hack
-gaunt2f                                // graphics hack
+gaunt2s01                                // Speed Hack
+gaunt2s02                               // Orange Elf - new levels
+gaunt2s03                                // graphics hack
+gaunt2s04
 
 @source:ginganin.cpp
 ginganin                               //parent
