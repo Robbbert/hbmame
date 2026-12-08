@@ -83,36 +83,53 @@ ROM_END
 **************/
 ROM_START( androdun01 )
 	ROM_REGION( 0x100000, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "049s01.p1", 0x000000, 0x080000, CRC(c2e938fb) SHA1(4c4d9a18b8c1e65ec86f2d4964b3ecc869ceb2b7) )
-	ROM_LOAD16_WORD_SWAP( "049.p2", 0x080000, 0x080000, CRC(2f062209) SHA1(991cf3e3677929b2cc0b2787b0c7b6ad3700f618) )
+	ROM_LOAD16_WORD_SWAP( "049s01.p1", 0x00000, 0x80000, CRC(c2e938fb) SHA1(4c4d9a18b8c1e65ec86f2d4964b3ecc869ceb2b7) )
+	ROM_LOAD16_WORD_SWAP( "049.p2",    0x80000, 0x80000, CRC(2f062209) SHA1(991cf3e3677929b2cc0b2787b0c7b6ad3700f618) )
 
 	NEO_SFIX_128K( "049.s1", CRC(6349de5d) SHA1(bcc44b9576d7bedd9a39294530bb66f707690c72) )
 
 	NEO_BIOS_AUDIO_128K( "049.m1", CRC(edd2acf4) SHA1(c4ee6ba834d54b9fc5a854dbc41a05877e090371) )
 
 	ROM_REGION( 0x100000, "ymsnd:adpcma", 0 )
-	ROM_LOAD( "049.v1", 0x000000, 0x100000, CRC(ce43cb89) SHA1(47f82e077abb6efc6b1b0490412ae147d5d2acef) )
+	ROM_LOAD( "049.v1", 0, 0x100000, CRC(ce43cb89) SHA1(47f82e077abb6efc6b1b0490412ae147d5d2acef) )
 
 	ROM_REGION( 0x200000, "sprites", 0 )
-	ROM_LOAD16_BYTE( "049.c1", 0x000000, 0x100000, CRC(7ace6db3) SHA1(c41cc9de8c0788dcc49ca494fd3bb3124062d9dd) )
-	ROM_LOAD16_BYTE( "049.c2", 0x000001, 0x100000, CRC(b17024f7) SHA1(fcf7efae48fcdccaf5255c145de414fb246128f0) )
+	ROM_LOAD16_BYTE( "049.c1", 0, 0x100000, CRC(7ace6db3) SHA1(c41cc9de8c0788dcc49ca494fd3bb3124062d9dd) )
+	ROM_LOAD16_BYTE( "049.c2", 1, 0x100000, CRC(b17024f7) SHA1(fcf7efae48fcdccaf5255c145de414fb246128f0) )
 ROM_END
 
 ROM_START( androdun02 ) // androdunpx
 	ROM_REGION( 0x100000, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "049s02.p1", 0x000000, 0x080000, CRC(5f63193e) SHA1(7ba7bb8f9382ddd7b35601b8171a0e532c9dfe55) )
-	ROM_LOAD16_WORD_SWAP( "049.p2", 0x080000, 0x080000, CRC(2f062209) SHA1(991cf3e3677929b2cc0b2787b0c7b6ad3700f618) )
+	ROM_LOAD16_WORD_SWAP( "049s02.p1", 0x00000, 0x80000, CRC(5f63193e) SHA1(7ba7bb8f9382ddd7b35601b8171a0e532c9dfe55) )
+	ROM_LOAD16_WORD_SWAP( "049.p2",    0x80000, 0x80000, CRC(2f062209) SHA1(991cf3e3677929b2cc0b2787b0c7b6ad3700f618) )
 
 	NEO_SFIX_128K( "049.s1", CRC(6349de5d) SHA1(bcc44b9576d7bedd9a39294530bb66f707690c72) )
 
 	NEO_BIOS_AUDIO_128K( "049.m1", CRC(edd2acf4) SHA1(c4ee6ba834d54b9fc5a854dbc41a05877e090371) )
 
 	ROM_REGION( 0x100000, "ymsnd:adpcma", 0 )
-	ROM_LOAD( "049.v1", 0x000000, 0x100000, CRC(ce43cb89) SHA1(47f82e077abb6efc6b1b0490412ae147d5d2acef) )
+	ROM_LOAD( "049.v1", 0, 0x100000, CRC(ce43cb89) SHA1(47f82e077abb6efc6b1b0490412ae147d5d2acef) )
 
 	ROM_REGION( 0x200000, "sprites", 0 )
-	ROM_LOAD16_BYTE( "049.c1", 0x000000, 0x100000, CRC(7ace6db3) SHA1(c41cc9de8c0788dcc49ca494fd3bb3124062d9dd) )
-	ROM_LOAD16_BYTE( "049.c2", 0x000001, 0x100000, CRC(b17024f7) SHA1(fcf7efae48fcdccaf5255c145de414fb246128f0) )
+	ROM_LOAD16_BYTE( "049.c1", 0, 0x100000, CRC(7ace6db3) SHA1(c41cc9de8c0788dcc49ca494fd3bb3124062d9dd) )
+	ROM_LOAD16_BYTE( "049.c2", 1, 0x100000, CRC(b17024f7) SHA1(fcf7efae48fcdccaf5255c145de414fb246128f0) )
+ROM_END
+
+ROM_START( androdun03 ) // androdun dev menu
+	ROM_REGION( 0x100000, "maincpu", 0 )
+	ROM_LOAD16_WORD_SWAP( "049s03.p1", 0x00000, 0x80000, CRC(1ef732a9) SHA1(29acd61a3bf178657c1efe336f5180460b67c10d) )
+	ROM_LOAD16_WORD_SWAP( "049.p2",    0x80000, 0x80000, CRC(2f062209) SHA1(991cf3e3677929b2cc0b2787b0c7b6ad3700f618) )
+
+	NEO_SFIX_128K( "049.s1", CRC(6349de5d) SHA1(bcc44b9576d7bedd9a39294530bb66f707690c72) )
+
+	NEO_BIOS_AUDIO_128K( "049.m1", CRC(edd2acf4) SHA1(c4ee6ba834d54b9fc5a854dbc41a05877e090371) )
+
+	ROM_REGION( 0x100000, "ymsnd:adpcma", 0 )
+	ROM_LOAD( "049.v1", 0, 0x100000, CRC(ce43cb89) SHA1(47f82e077abb6efc6b1b0490412ae147d5d2acef) )
+
+	ROM_REGION( 0x200000, "sprites", 0 )
+	ROM_LOAD16_BYTE( "049.c1", 0, 0x100000, CRC(7ace6db3) SHA1(c41cc9de8c0788dcc49ca494fd3bb3124062d9dd) )
+	ROM_LOAD16_BYTE( "049.c2", 1, 0x100000, CRC(b17024f7) SHA1(fcf7efae48fcdccaf5255c145de414fb246128f0) )
 ROM_END
 
 
@@ -1435,42 +1452,60 @@ ROM_END
 *******************/
 ROM_START( joyjoy01 ) // joyjoycd
 	ROM_REGION( 0x100000, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "021s01.p1", 0x000000, 0x080000, CRC(a483fde0) SHA1(c42a04f5fec60678cbe20bc77675e0128aadf31c) )
+	ROM_LOAD16_WORD_SWAP( "021s01.p1", 0, 0x80000, CRC(a483fde0) SHA1(c42a04f5fec60678cbe20bc77675e0128aadf31c) )
 
 	NEO_SFIX_128K( "021.s1", CRC(6956d778) SHA1(e3757776d60dc07d8e07c9ca61b223b14732f860) )
 
 	NEO_BIOS_AUDIO_64K( "021s01.m1", CRC(e93556ad) SHA1(616fac84ec2fa80ef8f43fcf993a3186d43a96eb) )
 
-	ROM_REGION( 0x080000, "ymsnd:adpcma", 0 )
-	ROM_LOAD( "021s01.v1", 0x000000, 0x080000, CRC(241235cd) SHA1(bc4992dde75134c934f6374f370d1831c8160633) )
+	ROM_REGION( 0x80000, "ymsnd:adpcma", 0 )
+	ROM_LOAD( "021s01.v1", 0, 0x80000, CRC(241235cd) SHA1(bc4992dde75134c934f6374f370d1831c8160633) )
 
-	ROM_REGION( 0x080000, "ymsnd:adpcmb", 0 )
-	ROM_LOAD( "021.v21", 0x000000, 0x080000, CRC(8ed20a86) SHA1(d15cba5eac19ea56fdd4877541f1bb3eb755ebba) )
+	ROM_REGION( 0x80000, "ymsnd:adpcmb", 0 )
+	ROM_LOAD( "021.v21", 0, 0x80000, CRC(8ed20a86) SHA1(d15cba5eac19ea56fdd4877541f1bb3eb755ebba) )
 
 	ROM_REGION( 0x100000, "sprites", 0 )
-	ROM_LOAD16_BYTE( "021.c1", 0x000000, 0x080000, CRC(509250ec) SHA1(d6ddb16d8222088f153a85a905bcb99541a5f2cf) )
-	ROM_LOAD16_BYTE( "021.c2", 0x000001, 0x080000, CRC(09ed5258) SHA1(6bf50cd10236e29146b49e714a0e0ebcfe30a682) )
+	ROM_LOAD16_BYTE( "021.c1", 0, 0x80000, CRC(509250ec) SHA1(d6ddb16d8222088f153a85a905bcb99541a5f2cf) )
+	ROM_LOAD16_BYTE( "021.c2", 1, 0x80000, CRC(09ed5258) SHA1(6bf50cd10236e29146b49e714a0e0ebcfe30a682) )
 ROM_END
 
 ROM_START( joyjoy02 ) // joyjoycd1
 	ROM_REGION( 0x100000, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "021s01.p1", 0x000000, 0x080000, CRC(a483fde0) SHA1(c42a04f5fec60678cbe20bc77675e0128aadf31c) )
+	ROM_LOAD16_WORD_SWAP( "021s01.p1", 0, 0x80000, CRC(a483fde0) SHA1(c42a04f5fec60678cbe20bc77675e0128aadf31c) )
 
 	NEO_SFIX_128K( "021.s1", CRC(6956d778) SHA1(e3757776d60dc07d8e07c9ca61b223b14732f860) )
 
 	NEO_BIOS_AUDIO_64K( "021s02.m1", CRC(72072960) SHA1(83c70714fc458e78f39836b3a86a9b07a553bcdd) )
 
-	ROM_REGION( 0x080000, "ymsnd:adpcma", 0 )
-	ROM_LOAD( "021s02.v11", 0x000000, 0x080000, CRC(4fb2fbcc) SHA1(b1defbfd68eb824468c352c91e98d2fc4fba539d) )
+	ROM_REGION( 0x80000, "ymsnd:adpcma", 0 )
+	ROM_LOAD( "021s02.v1", 0, 0x80000, CRC(4fb2fbcc) SHA1(b1defbfd68eb824468c352c91e98d2fc4fba539d) )
 
-	ROM_REGION( 0x080000, "ymsnd:adpcmb", 0 )
-	ROM_LOAD( "021.v21", 0x000000, 0x080000, CRC(8ed20a86) SHA1(d15cba5eac19ea56fdd4877541f1bb3eb755ebba) )
+	ROM_REGION( 0x80000, "ymsnd:adpcmb", 0 )
+	ROM_LOAD( "021.v21", 0, 0x80000, CRC(8ed20a86) SHA1(d15cba5eac19ea56fdd4877541f1bb3eb755ebba) )
 
 	ROM_REGION( 0x100000, "sprites", 0 )
-	ROM_LOAD16_BYTE( "021.c1", 0x000000, 0x080000, CRC(509250ec) SHA1(d6ddb16d8222088f153a85a905bcb99541a5f2cf) )
-	ROM_LOAD16_BYTE( "021.c2", 0x000001, 0x080000, CRC(09ed5258) SHA1(6bf50cd10236e29146b49e714a0e0ebcfe30a682) )
+	ROM_LOAD16_BYTE( "021.c1", 0, 0x80000, CRC(509250ec) SHA1(d6ddb16d8222088f153a85a905bcb99541a5f2cf) )
+	ROM_LOAD16_BYTE( "021.c2", 1, 0x80000, CRC(09ed5258) SHA1(6bf50cd10236e29146b49e714a0e0ebcfe30a682) )
 ROM_END
 
+ROM_START( joyjoy03 ) // joyjoyplus
+	ROM_REGION( 0x100000, "maincpu", 0 )
+	ROM_LOAD16_WORD_SWAP( "021s03.p1", 0, 0x80000, CRC(3e127190) SHA1(150e5e2288b46b822e772a06cf5fdc8c12f6e748) )
+
+	NEO_SFIX_128K( "021s03.s1", CRC(855dd77b) SHA1(5f2ec59c91a26ed38e7f2050dc72f7ade9c6e0bd) )
+
+	NEO_BIOS_AUDIO_256K( "021s03.m1", CRC(0db2e12a) SHA1(659276ba0f3aeb659b03cce5af6893cd3ab1f66c) )
+
+	ROM_REGION( 0x80000, "ymsnd:adpcma", 0 )
+	ROM_LOAD( "021.v1", 0, 0x80000, CRC(66c1e5c4) SHA1(7e85420021d4c39c36ed75a1cec567c5610ffce0) )
+
+	ROM_REGION( 0x80000, "ymsnd:adpcmb", 0 )
+	ROM_LOAD( "021.v21", 0, 0x80000, CRC(8ed20a86) SHA1(d15cba5eac19ea56fdd4877541f1bb3eb755ebba) )
+
+	ROM_REGION( 0x200000, "sprites", 0 )
+	ROM_LOAD16_BYTE( "021s03.c1", 0, 0x100000, CRC(3828d1da) SHA1(b102610a93ae4a21ea47873189d98b3245125ef3) )
+	ROM_LOAD16_BYTE( "021s03.c2", 1, 0x100000, CRC(670ad09b) SHA1(940368406f0200ec78208174db657bf70daccd52) )
+ROM_END
 
  /****************
  Far East of Eden
@@ -5118,6 +5153,7 @@ GAME( 1991, 2020bb01,       2020bb,   neogeo,        neogeo,   neogeo_state, ini
 // Andro Dunos
 GAME( 2009, androdun01,     androdun, neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "pipi899", "Andro Dunos (Ex Super version, 2009-02-10)", MACHINE_SUPPORTS_SAVE )
 GAME( 1992, androdun02,     androdun, neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "Xyahzhs", "Andro Dunos (Plus Max)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, androdun03,     androdun, neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "Loren Vanderbilt", "Andro Dunos (Developer Menu Unlocked)", MACHINE_SUPPORTS_SAVE )
 // Art of Fighting
 GAME( 1992, aof01,          aof,      neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "Yumeji", "Art of Fighting (Enable hidden characters)", MACHINE_SUPPORTS_SAVE )
 GAME( 1992, aof02,          aof,      neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "hack", "Art of Fighting (Korean Voice)", MACHINE_SUPPORTS_SAVE )
@@ -5198,6 +5234,7 @@ GAME( 2001, jockeygp01,     jockeygp, neogeo,        jockeygp, neogeo_state, ini
 // Joy Joy / Puzzled
 GAME( 2007, joyjoy01,       joyjoy,   neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "SNK", "Puzzled (CD conversion)", MACHINE_SUPPORTS_SAVE )
 GAME( 1990, joyjoy02,       joyjoy,   neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "CD_conv", "Puzzled (CD conversion)(Set 2)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, joyjoy03,       joyjoy,   neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "Loren Vanderbilt", "Joy Joy Kid Plus", MACHINE_SUPPORTS_SAVE )
 // Far East of Eden
 GAME( 1995, kabukikl01,     kabukikl, neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "Eddids", "Far East of Eden (Hidden Characters Ex-Add Boss Color)", MACHINE_SUPPORTS_SAVE )
 GAME( 1995, kabukikl02,     kabukikl, neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "Eddids", "Far East of Eden (Hidden Characters-Add Boss Color)", MACHINE_SUPPORTS_SAVE )

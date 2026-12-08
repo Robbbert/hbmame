@@ -276,6 +276,7 @@ NUM GAME YEAR COMPANY                 TITLE
 566 0873 2026 Saebaryo                Thunder Cross (port) (https://saebaryo.github.io/thundercross-neogeo)
 567 0938 2026 Bendk97                 Rastan (port) (https://bendk97.itch.io/)
 568 0934 2026 Bendk97                 Psycho Soldier (port) (https://bendk97.itch.io/)
+569 1986 2026 Halebop17               Fantasy Zone (port) (https://halebop17.itch.io/)
 
 
 ********************** Non-playable demos (600-699) ************************
@@ -3417,6 +3418,24 @@ ROM_START( psychosn )
 ROM_END
 
 
+// 569:  Fantasy Zone (beta-3) port by Halebop17
+ROM_START( fantzonen )
+	ROM_REGION( 0x100000, "maincpu", 0 )
+	ROM_LOAD( "569.p1", 0, 0x100000, CRC(05f0d7b5) SHA1(ef297fcd23429061f1660b545585618e96b26f06) )
+
+	NEO_SFIX_128K( "569.s1", CRC(2b6d672e) SHA1(2e778082974d1100da53420bfe8b70ea6c177c40) )
+
+	NEO_BIOS_AUDIO_128K( "569.m1", CRC(9472e9ce) SHA1(a58a023636449c0500c8230fdba30136276b0665) )
+
+	ROM_REGION( 0x1000000, "ymsnd:adpcma", 0 )
+	ROM_LOAD( "569.v1", 0, 0x1000000, CRC(b73546fc) SHA1(c94bbc85c25317a87c6e89ef0750daa701740581) )
+
+	ROM_REGION( 0x400000, "sprites", 0 )
+	ROM_LOAD16_BYTE( "569.c1", 0, 0x200000, CRC(8de1ae57) SHA1(3840b444dfab6da249db659ec12145e950d78327) )
+	ROM_LOAD16_BYTE( "569.c2", 1, 0x200000, CRC(148e7b4d) SHA1(9b08dd0bafb07412fba06835a736ef9836bd4a73) )
+ROM_END
+
+
 // 600 : 240p Test Suite by Artemio Urbina
 ROM_START( 240ptest ) // 0.95
 	ROM_REGION( 0x100000, "maincpu", 0 )
@@ -4681,6 +4700,7 @@ GAME( 2000, columnsn,     neogeo,   neogeo,          neogeo,  neogeo_state, init
 GAME( 2000, columnsncd,   columnsn, neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Jeff Kurtz", "Columns (CD conversion)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, cosmogngn,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Cosmo Gang the video (Neo-Geo port, v1.1.5)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, dinon,        neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Teo Tormo", "Cadillacs and Dinosaurs (Neo-Geo port, test-47)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, fantzonen,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Halebop17", "Fantasy Zone (Neo-Geo port, beta-3)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, ffightn,      neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Vendza", "Final Fight Neo (beta-1.0.9)", MACHINE_SUPPORTS_SAVE )
 GAME( 2025, foodfn,       neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "iq_132", "Food Fight (Neo-Geo port)", MACHINE_SUPPORTS_SAVE )
 GAME( 2023, galaxiann,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT270, "tcdev", "Galaxians (beta 1, 2023-05-31)", MACHINE_SUPPORTS_SAVE )

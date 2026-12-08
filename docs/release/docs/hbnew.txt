@@ -7,14 +7,18 @@
 
 New Games
 ---------------------------------
+- [androdun03]          Andro Dunos (Developer Menu Unlocked)
+- [bucky01]             Bucky O'Hare (Portuguese)
 - [cninjan]             Caveman Ninja (Neo-Geo port, v1.0.3)
 - [cybotsex]            Cyberbots EX (950420U, 2026-12-02)
 - [cybotsexj]           Cyberbots EX (950420J, 2026-12-02)
 - [dkong27]             Donkey Kong (Popeye)
 - [dstlkex]             Darkstalkers: The Night Warriors EX (940705U, 2026-12-04)
 - [dstlkexj]            Vampire: The Night Warriors EX (940705J, 2026-12-04)
+- [fantzonen]           Fantasy Zone (Neo-Geo port, beta-3)
 - [gaunt2s04]           Gauntlet II (Bugfix)
 - [goldnmame]           Golden Poker (MAME tribute edition)
+- [joyjoy03]            Joy Joy Kid Plus
 - [kof2001s54]          Kof2001 (All Rugal, 2026-11-19)
 - [mshexj]              Marvel Super Heroes EX (951117J, 2026-11-29)
 - [mshexu]              Marvel Super Heroes EX (951117U, 2026-11-29)

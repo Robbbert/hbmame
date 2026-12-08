@@ -4743,6 +4743,10 @@ srallyp                                // Kyle Hodgetts Sega Rally Pro Drivin
 @source:monaco.cpp
 monaco
 
+@source:moo.cpp
+bucky                                  //parent
+bucky01
+
 @source:mrdo.cpp
 mrdo                                   //parent
 mrdigdo				/* Justin Clark hack of Mr. Do! */
@@ -6430,6 +6434,7 @@ dti			// Duck Tales Intro
 dtia		// Duck Tales Intro
 dwi			/* DarkWing Duck Intro */
 dwia
+fantzonen
 ffeast		// Frog Feast
 ffeastd		// Frog Feast demo
 ffightn
@@ -6597,6 +6602,7 @@ sd_kodn
 2020bb01
 androdun01
 androdun02
+androdun03
 aof01
 aof02
 aof03
@@ -6655,6 +6661,7 @@ irrmaze02
 jockeygp01
 joyjoy01
 joyjoy02
+joyjoy03
 kabukikl01
 kabukikl02
 kabukikl03

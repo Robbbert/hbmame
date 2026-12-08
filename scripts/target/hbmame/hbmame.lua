@@ -510,6 +510,7 @@ files {
 	MAME_DIR .. "src/hbmame/drivers/gyruss.cpp",
 	MAME_DIR .. "src/hbmame/drivers/hyperspt.cpp",
 	MAME_DIR .. "src/mame/konami/hyprolyb.cpp",
+	MAME_DIR .. "src/hbmame/drivers/moo.cpp",
 	MAME_DIR .. "src/hbmame/drivers/mystwarr.cpp",
 	MAME_DIR .. "src/mame/konami/mystwarr_v.cpp",
 	MAME_DIR .. "src/hbmame/drivers/nemesis.cpp",
