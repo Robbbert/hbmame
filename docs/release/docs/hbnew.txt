@@ -30,6 +30,7 @@ New Games
 - [thunderxn]           Thunder Cross (Neo-Geo port, 2026-11-14)
 - [tumblepn]            Tumble Pop (Neo-Geo port, v1.0.1)
 - [vendettan]           Vendetta (Neo-Geo port, v1.0)
+- [whp15]               World Heroes Perfect R
 
 
 Updated Games
