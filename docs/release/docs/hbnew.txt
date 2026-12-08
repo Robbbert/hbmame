@@ -7,7 +7,7 @@
 
 New Games
 ---------------------------------
-- [cninjan]             Caveman Ninja (Neo-Geo port, v1.0.1)
+- [cninjan]             Caveman Ninja (Neo-Geo port, v1.0.3)
 - [cybotsex]            Cyberbots EX (950420U, 2026-12-02)
 - [cybotsexj]           Cyberbots EX (950420J, 2026-12-02)
 - [dkong27]             Donkey Kong (Popeye)
@@ -19,26 +19,31 @@ New Games
 - [mshexu]              Marvel Super Heroes EX (951117U, 2026-11-29)
 - [nbajam08]            NBA Jam Tournament Edition 2027
 - [nbajam09]            NBA Jam Tournament Edition Legends
-- [pulirulan]           PuLiRuLa (Neo-Geo port, v0.2.1)
+- [psychosn]            Psycho Soldier (Neo-Geo port, v0.1.1)
+- [pulirulan]           PuLiRuLa (Neo-Geo port, v0.2.4)
+- [rastann]             Rastan (Neo-Geo port, v1.0.4)
 - [sfa3max]             Street Fighter Alpha 3 MAX (060207U, Backport, 2026-11-28)
 - [sfz3dup]             Street Fighter Zero 3 Double Upper (060119J, Backport, 2026-11-28)
 - [ssf2re]              Super Street Fighter II: The New Challengers (931005J, English Restoration, 2026-12-02)
 - [ssf2tbre]            Super Street Fighter II: The Tournament Battle (931005J, English Restoration, 2026-12-02)
 - [thunderxn]           Thunder Cross (Neo-Geo port, 2026-11-14)
-- [tumblepn]            Tumble Pop (Neo-Geo port, v1.0.0)
+- [tumblepn]            Tumble Pop (Neo-Geo port, v1.0.1)
 - [vendettan]           Vendetta (Neo-Geo port, v1.0)
 
 
 Updated Games
 ---------------------------------
+- [cosmogngn]           Cosmo Gang the video (Neo-Geo port, v1.1.5)
 - [csw2s02]             Crossed Swords 2 (Reconstructed Cartridge Music, v2)
 - [jetpac]              Jetpac (v1.1, 2026-12-07)
-- [knightsn]            Knights of the Round (Neo-Geo port, v1.1.2)
+- [knightsn]            Knights of the Round (Neo-Geo port, v1.1.4)
 - [lhpb]                Last Hope (Pink Bullets, hack, v1.4)
-- [mysticrin]           Mystic Riders (Neo-Geo port, v2.0.0)
+- [mysticrin]           Mystic Riders (Neo-Geo port, v2.0.5)
 - [nwarrru]             Night Warriors: Darkstalkers' Revenge (950316U, English Restoration, 2026-12-01)
-- [perfectf]            Perfect Fighter, the (demo v6)
-- [rtypen]              R-Type (Neo-Geo port, v1.3.2)
+- [outrunn]             Out Run (Neo-Geo port, v1.0.4)
+- [perfectf]            Perfect Fighter, the (demo v7)
+- [polepos2n]           Pole Position II (Neo-Geo port, v1.0.2)
+- [rtypen]              R-Type (Neo-Geo port, v1.3.4)
 - [sd_kodn]             King of Dragons, the (Neo-Geo port, v1.5)
 - [sfa3ru]              Street Fighter Alpha 3 (980904J, English Restoration, 2026-11-28)
 - [sfa3up]              Street Fighter Alpha 3 Upper (060613U, Backport, 2026-11-28)
@@ -47,8 +52,9 @@ Updated Games
 - [sfz3up]              Street Fighter Zero 3 Upper (060525J, Backport, 2026-11-28)
 - [sfzra]               Street Fighter Zero (950727A, English Restoration, 2026-12-01)
 - [sfzrj]               Street Fighter Zero (950727J, English Restoration, 2026-12-01)
-- [ssridersn]           Sunset Riders (Neo-Geo port, v1.1.3)
-- [sotbn]               Shadow of the Beast (Neo-Geo port, v1.0.0)
+- [snowbrosn]           Snow Bros (Neo-Geo port, v1.4.3)
+- [sotbn]               Shadow of the Beast (Neo-Geo port, v1.0.4)
+- [ssridersn]           Sunset Riders (Neo-Geo port, v1.5.2)
 - [tmntn]               Teenage Mutant Ninja Turtles (Neo-Geo port, v1.2)
 - [vamprest]            Darkstalkers: The Night Warriors (940705U, English Restoration, 2026-12-01)
 - [xmvsfex]             X-Men Vs. Street Fighter EX (USA, 2026-11-29)

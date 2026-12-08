@@ -274,6 +274,8 @@ NUM GAME YEAR COMPANY                 TITLE
 564 1991 2026 Arcade Perfect Ports    Vendetta (port) (https://arcadeperfectports.itch.io/)
 565 0936 2026 Bendk97                 PuLiRuLa (port) (https://bendk97.itch.io/)
 566 0873 2026 Saebaryo                Thunder Cross (port) (https://saebaryo.github.io/thundercross-neogeo)
+567 0938 2026 Bendk97                 Rastan (port) (https://bendk97.itch.io/)
+568 0934 2026 Bendk97                 Psycho Soldier (port) (https://bendk97.itch.io/)
 
 
 ********************** Non-playable demos (600-699) ************************
@@ -2572,10 +2574,10 @@ ROM_START( seraph )
 ROM_END
 
 
-// 527: The Perfect Fighter (demo v6)
+// 527: The Perfect Fighter (demo v7)
 ROM_START( perfectf )
 	ROM_REGION( 0x200000, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "527.p1", 0, 0x200000, CRC(7c63924e) SHA1(450bbfd5cf1a4523da600bde890ca2416c29bf9c) )
+	ROM_LOAD16_WORD_SWAP( "527.p1", 0, 0x200000, CRC(a3bc0fa7) SHA1(922fb476e4488f9f1e6803e432f96a3b943f078e) )
 
 	NEO_SFIX_128K( "527.s1", CRC(d491d5a3) SHA1(e5d274c383208efa89c46db33042ad5afa1c7631) )
 
@@ -2585,16 +2587,16 @@ ROM_START( perfectf )
 	ROM_LOAD( "527.v1", 0, 0x1000000, CRC(04dabe84) SHA1(ca3ed811434fb974ac32b3ef65a5570e754e1eaf) )
 
 	ROM_REGION( 0x2000000, "sprites", ROMREGION_ERASE00 )
-	ROM_LOAD16_BYTE( "527.c1", 0, 0x1000000, CRC(089e9620) SHA1(df675e5ecdf4ded43ca15ab0ba36dc7407a55345) )
-	ROM_LOAD16_BYTE( "527.c2", 1, 0x1000000, CRC(7e8cb89b) SHA1(047b347da4fe8be0079af37ad2de986f7af504d9) )
+	ROM_LOAD16_BYTE( "527.c1", 0, 0x1000000, CRC(ef0461cb) SHA1(63f491720b7e7c1177066823869653371096c8c0) )
+	ROM_LOAD16_BYTE( "527.c2", 1, 0x1000000, CRC(77eb34ff) SHA1(1fb43effe6990363d7e5c0a3cb89936e7e4defe4) )
 ROM_END
 
 
-// 528: Snow Bros (v1.4.1) port by Bendk97
+// 528: Snow Bros (v1.4.3) port by Bendk97
 ROM_START( snowbrosn )
 	ROM_REGION( 0x200000, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "528.p1", 0x000000, 0x100000, CRC(d906e59b) SHA1(6715a2c02f389a605bacc0113568ba2dbac53f44) )
-	ROM_LOAD16_WORD_SWAP( "528.p2", 0x100000, 0x100000, CRC(a5738f53) SHA1(330c5c840b3973d1d690188acfbd9f72e2ed7b13) )
+	ROM_LOAD16_WORD_SWAP( "528.p1", 0x000000, 0x100000, CRC(c5c8480f) SHA1(3309c797fa03734aca18878b7786b0cffd30a5cc) )
+	ROM_LOAD16_WORD_SWAP( "528.p2", 0x100000, 0x100000, CRC(70ea4c80) SHA1(c40266a2202a7e20b7f46c3a3cc8c3684cf913cf) )
 
 	NEO_SFIX_128K( "528.s1", CRC(68f063f5) SHA1(9ade55f13424db36d525e1f6c2bcffbb6cb3b0f6) )
 
@@ -2846,11 +2848,11 @@ ROM_START( sgz ) // demo
 ROM_END
 
 
-// 540: Shadow of the Beast (v1.0.0) port by Bendk97
+// 540: Shadow of the Beast (v1.0.4) port by Bendk97
 // Cheat menu: At the title screen press one at a time: B C D C B
 ROM_START( sotbn )
 	ROM_REGION( 0x500000, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "540.p1", 0x000000, 0x100000, CRC(19ae6102) SHA1(ee6b8420cb44593c55b910cdfb59d362a92d1e29) )
+	ROM_LOAD16_WORD_SWAP( "540.p1", 0x000000, 0x100000, CRC(2bb21ec3) SHA1(01b4e09d01ff089996fc8806c79f2580d7fddbb1) )
 	ROM_LOAD16_WORD_SWAP( "540.p2", 0x100000, 0x400000, CRC(2e7a9d52) SHA1(65fdf1545f2d0f6a13dd33299754831957251235) )
 
 	NEO_SFIX_128K( "540.s1", CRC(195de445) SHA1(e56db25d0d8367d64db949585a513f48f97dd6e7) )
@@ -2861,22 +2863,22 @@ ROM_START( sotbn )
 	ROM_LOAD( "540.v1", 0, 0x1000000, CRC(92292c8f) SHA1(167c707d1ddd249facada278865d157f0baaa188) )
 
 	ROM_REGION( 0x400000, "sprites", 0 )
-	ROM_LOAD16_BYTE( "540.c1", 0, 0x200000, CRC(fc5116a4) SHA1(b557cbcc257768cb9879932a8c3786e4b8dae1a3) )
-	ROM_LOAD16_BYTE( "540.c2", 1, 0x200000, CRC(b976ca99) SHA1(de9791fe6a08c7670a03ca31942ec2f3e97fc173) )
+	ROM_LOAD16_BYTE( "540.c1", 0, 0x200000, CRC(0bfd1c12) SHA1(ada59dbfef1253f8ec7353541fe671ef3cdf04f6) )
+	ROM_LOAD16_BYTE( "540.c2", 1, 0x200000, CRC(10b58c2f) SHA1(4564495b06a0f5fee1ee8f9b2e708cc760e7dd9f) )
 ROM_END
 
 
-// 541: Out Run (v1.0.1) port by Bendk97
+// 541: Out Run (v1.0.4) port by Bendk97
 ROM_START( outrunn )
 	ROM_REGION( 0x800000, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "541.p1", 0, 0x800000, CRC(60186e29) SHA1(a9b479eb48aa499253174211298404679944ed1a) )
+	ROM_LOAD16_WORD_SWAP( "541.p1", 0, 0x800000, CRC(f573fa43) SHA1(4cea52879a61a175b043f4ad3452440b13cd342e) )
 
-	NEO_SFIX_128K( "541.s1", CRC(1f21c37f) SHA1(36bc8732f73fe93fd1b8655a57cdf078ce00b78d) )
+	NEO_SFIX_128K( "541.s1", CRC(2971c0df) SHA1(c22a07266d334d7b16e685739b16b70c9dae8035) )
 
-	NEO_BIOS_AUDIO_128K( "541.m1", CRC(f4309dd8) SHA1(06ec1fd208bdd701f6cdc03e791afd846885d9b1) )
+	NEO_BIOS_AUDIO_128K( "541.m1", CRC(08d861cf) SHA1(3cf123513a8ef8953a97702e456f818bc30277ec) )
 
 	ROM_REGION( 0x1000000, "ymsnd:adpcma", 0 )
-	ROM_LOAD( "541.v1", 0, 0x1000000, CRC(c7f9348d) SHA1(11c5a404886ecbc645d6186bc8fd2214f1545f6f) )
+	ROM_LOAD( "541.v1", 0, 0x1000000, CRC(f3aee52a) SHA1(e03bf55fcc2a00d5fca527896df83e1a3f1ded16) )
 
 	ROM_REGION( 0x4000000, "sprites", 0 )
 	ROM_LOAD16_BYTE( "541.c1", 0, 0x2000000, CRC(4a01f4bd) SHA1(3ab362b53270be049ea9413a9e8ae20c8116469f) )
@@ -2884,10 +2886,10 @@ ROM_START( outrunn )
 ROM_END
 
 
-// 542: Cosmo Gang the video (v1.1.3/v1.1.4) port by Bendk97
+// 542: Cosmo Gang the video (v1.1.5) port by Bendk97
 ROM_START( cosmogngn )
 	ROM_REGION( 0x300000, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "542.p1", 0x000000, 0x100000, CRC(78adba0a) SHA1(6220dd96fab1e6a3059a7d5b0acef051f410a80e) )
+	ROM_LOAD16_WORD_SWAP( "542.p1", 0x000000, 0x100000, CRC(9b68e810) SHA1(002767fb2a2327358206b3743857ee0a975ccff4) )
 	ROM_LOAD16_WORD_SWAP( "542.p2", 0x100000, 0x200000, CRC(d24a1af5) SHA1(b6f06f76e5d46c6a5646a1ce17ecf2b2070c643f) )
 
 	NEO_SFIX_128K( "542.s1", CRC(03f56b5b) SHA1(387931fe9a2c9830698cfe3e6338d8adbdb861be) )
@@ -2906,11 +2908,11 @@ ROM_START( cosmogngn )
 ROM_END
 
 
-// 543: Knights of the Round (v1.1.2) port by Bendk97
+// 543: Knights of the Round (v1.1.4) port by Bendk97
 ROM_START( knightsn )
 	ROM_REGION( 0x200000, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "543.p1", 0x000000, 0x100000, CRC(399009aa) SHA1(cb76d35e3c4ff0cd676ef50cc727fecb93c451a1) )
-	ROM_LOAD16_WORD_SWAP( "543.p2", 0x100000, 0x100000, CRC(9efc7376) SHA1(264db10b108724cb549a395b0aec424886165bf2) )
+	ROM_LOAD16_WORD_SWAP( "543.p1", 0x000000, 0x100000, CRC(b4bd6ca8) SHA1(30c035697cf509bfecca3ad848494b00cc0f6e53) )
+	ROM_LOAD16_WORD_SWAP( "543.p2", 0x100000, 0x100000, CRC(c20ede6a) SHA1(6c0109c7b4355cf9dd15a73c54bd419628af90ec) )
 
 	NEO_SFIX_128K( "543.s1", CRC(aa4726a4) SHA1(11e927f7b8ae3d2da0e94b78772d2705cbca3335) )
 
@@ -2983,31 +2985,31 @@ ROM_START( dinon )
 ROM_END
 
 
-// 547: R-Type (v1.3.2) port by Bendk97
+// 547: R-Type (v1.3.4) port by Bendk97
 ROM_START( rtypen )
 	ROM_REGION( 0x200000, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "547.p1", 0x000000, 0x100000, CRC(125bf4e7) SHA1(25e802f3bc8d8e8ec30573b850205d7f2419fb4c) )
-	ROM_LOAD16_WORD_SWAP( "547.p2", 0x100000, 0x100000, CRC(eb53d24e) SHA1(7453ac1ba9afc7437cc1f06c8d8c704db2b06b21) )
+	ROM_LOAD16_WORD_SWAP( "547.p1", 0x000000, 0x100000, CRC(31d0bd54) SHA1(4a685e96258c67031d25d94fdfa313eee3510540) )
+	ROM_LOAD16_WORD_SWAP( "547.p2", 0x100000, 0x100000, CRC(562a0075) SHA1(f881cec80062b9078ee105f58c5c46c7e184edda) )
 
-	NEO_SFIX_128K( "547.s1", CRC(8338dc1e) SHA1(7bdc2dac1f4945a865a992e4968f2f468d82e261) )
+	NEO_SFIX_128K( "547.s1", CRC(5b485ce9) SHA1(f986f3d9c6878716548701bc81e4bcfe2fe67306) )
 
-	NEO_BIOS_AUDIO_128K( "547.m1", CRC(4db45ee4) SHA1(ecfb4b1061195b1cef5086c76412f21686039e9c) )
+	NEO_BIOS_AUDIO_128K( "547.m1", CRC(789c0bcf) SHA1(601c1765b71b2918c6b1d2ab466f7e9fc07fabe7) )
 
 	ROM_REGION( 0x1000000, "ymsnd:adpcma", 0 )
 	ROM_LOAD( "547.v1", 0, 0x1000000, CRC(861c0f49) SHA1(b4c2b28e858be8b654c8ac30d773e12ccc962a4d) )
 
 	ROM_REGION( 0x800000, "sprites", 0 )
-	ROM_LOAD16_BYTE( "547.c1", 0, 0x400000, CRC(204b348c) SHA1(41b16560f153ece9839c1f61fed6caf5b8769987) )
-	ROM_LOAD16_BYTE( "547.c2", 1, 0x400000, CRC(ee2e7cf4) SHA1(d4e5e4f73cd214dbf8e834138dd2a63e725742e0) )
+	ROM_LOAD16_BYTE( "547.c1", 0, 0x400000, CRC(8e058ce9) SHA1(a47e7a7d3ecaffc897e8df5a0b6fc2fea392c69e) )
+	ROM_LOAD16_BYTE( "547.c2", 1, 0x400000, CRC(660ab6f3) SHA1(d6047df913c7e63cc224510a3748a46254eead72) )
 ROM_END
 
 
-// 548: Pole Position II (v1.0.0) port by Bendk97
+// 548: Pole Position II (v1.0.2) port by Bendk97
 ROM_START( polepos2n )
 	ROM_REGION( 0x200000, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "548.p1", 0, 0x100000, CRC(aa71bcdc) SHA1(725202a9cf11a2af63cc92c7ef3711390e646843) )
+	ROM_LOAD16_WORD_SWAP( "548.p1", 0, 0x100000, CRC(38252d99) SHA1(c8899c016f6d9880b52f4ce229e934fc602ae060) )
 
-	NEO_SFIX_128K( "548.s1", CRC(7436043e) SHA1(a5721298471a5f2dd687f150af142e65cdc959e7) )
+	NEO_SFIX_128K( "548.s1", CRC(7248cedc) SHA1(811d98a5cf78354d2993b87f34472f48c8550c11) )
 
 	NEO_BIOS_AUDIO_64K( "548.m1", CRC(17af0611) SHA1(f67b54a06aa95c21f5d868219afb8af192948a85) )
 
@@ -3039,21 +3041,21 @@ ROM_START( shdancern )
 ROM_END
 
 
-// 550: Sunset Riders (v1.1.3) port by Bendk97
+// 550: Sunset Riders (v1.5.2) port by Bendk97
 ROM_START( ssridersn )
 	ROM_REGION( 0x200000, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "550.p1", 0, 0x100000, CRC(cfb3f919) SHA1(eb1f927e80290aa3a038c3b8133adfc1e42f2427) )
+	ROM_LOAD16_WORD_SWAP( "550.p1", 0, 0x100000, CRC(92377872) SHA1(3624967bf5dabc5265a0269cb6409e13a0f38f0c) )
 
 	NEO_SFIX_128K( "550.s1", CRC(305c75a8) SHA1(b3a6c3af6a53664b62a3afce6736b62a5e181496) )
 
-	NEO_BIOS_AUDIO_128K( "550.m1", CRC(40b8da88) SHA1(3f2d598899795d4af569423493dd8674b0a95860) )
+	NEO_BIOS_AUDIO_128K( "550.m1", CRC(f688123f) SHA1(6814a9a53d23c2a9bc4735b7f77bc26f19ed2da7) )
 
 	ROM_REGION( 0xe00000, "ymsnd:adpcma", 0 )
 	ROM_LOAD( "550.v1", 0, 0xe00000, CRC(2fcc9c3e) SHA1(b82c3c960702c30bb5769e3ca912f41057c665d6) )
 
 	ROM_REGION( 0x2000000, "sprites", 0 )
-	ROM_LOAD16_BYTE( "550.c1", 0, 0x1000000, CRC(7f38f2af) SHA1(8fa2e9ef320427cb80ab3fce7e0a56c0afe7b9ea) )
-	ROM_LOAD16_BYTE( "550.c2", 1, 0x1000000, CRC(adf2ffb4) SHA1(3f700f50110523d54dc1fafba812279d66d400e3) )
+	ROM_LOAD16_BYTE( "550.c1", 0, 0x1000000, CRC(16f04f13) SHA1(f21881c8af88c2c2ba05183a24c7ed63355c9eaa) )
+	ROM_LOAD16_BYTE( "550.c2", 1, 0x1000000, CRC(ac04d0e5) SHA1(58dbfc77505b9329ee54627d2ec14cd33d51ac15) )
 ROM_END
 
 
@@ -3178,12 +3180,12 @@ ROM_START( asteborg )
 ROM_END
 
 
-// 557: Mystic Riders (v2.0.0) port by Bendk97
+// 557: Mystic Riders (v2.0.5) port by Bendk97
 ROM_START( mysticrin )
 	ROM_REGION( 0x400000, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "557.p1", 0, 0x400000, CRC(d6d455c7) SHA1(375ee46d9867d3e9c24c9f5be164d1a302627d05) )
+	ROM_LOAD16_WORD_SWAP( "557.p1", 0, 0x400000, CRC(542144bc) SHA1(7d4e047e9948214839321b3759ea0585e6e99be7) )
 
-	NEO_SFIX_128K( "557.s1", CRC(66d286db) SHA1(4444065968165adfc5fdfacc899d1a923ba474a8) )
+	NEO_SFIX_128K( "557.s1", CRC(3f58a6af) SHA1(cecf667c5d8bf13de633add82d35cd2101c84e71) )
 
 	NEO_BIOS_AUDIO_128K( "557.m1", CRC(aebdef47) SHA1(9bcb5b7b6baefefcd96abc1547a575d036f01510) )
 
@@ -3281,12 +3283,12 @@ ROM_START( tmntn )
 ROM_END
 
 
-// 562: Caveman Ninja (v1.0.1) port by Bendk97
+// 562: Caveman Ninja (v1.0.3) port by Bendk97
 ROM_START( cninjan )
 	ROM_REGION( 0x200000, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "562.p1", 0, 0x200000, CRC(5c9bbfa1) SHA1(013c7aff18f338a5346f20bf9c317be2628ba3e5) )
+	ROM_LOAD16_WORD_SWAP( "562.p1", 0, 0x200000, CRC(7af9a0d6) SHA1(7eb7b5cd3f2b032333918252840bc8a95434ab32) )
 
-	NEO_SFIX_128K( "562.s1", CRC(6295cc2d) SHA1(84776f9b42cbb5004df0d433bd2c3afc6ad4ddbe) )
+	NEO_SFIX_128K( "562.s1", CRC(fbeee113) SHA1(0bd727f92b25ccbb1e3354ef49266741533ceb90) )
 
 	NEO_BIOS_AUDIO_128K( "562.m1", CRC(1259e2bb) SHA1(dc08bf6ad8523e15964739af95099e3da3cb4f01) )
 
@@ -3301,10 +3303,10 @@ ROM_START( cninjan )
 ROM_END
 
 
-// 563: Tumble Pop (v1.0.0) port by Bendk97
+// 563: Tumble Pop (v1.0.1) port by Bendk97
 ROM_START( tumblepn )
 	ROM_REGION( 0x100000, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "563.p1", 0, 0x100000, CRC(26b84055) SHA1(b461a90593772c4dc504eb7b134ce89d14571ea8) )
+	ROM_LOAD16_WORD_SWAP( "563.p1", 0, 0x100000, CRC(ed45b6b6) SHA1(7a74c82bb0d9e1a6d27f6e6369638399f8d5a10b) )
 
 	NEO_SFIX_128K( "563.s1", CRC(734125e0) SHA1(a51758b1403e3caa8d630e4f46de80ae2491b6d1) )
 
@@ -3338,10 +3340,10 @@ ROM_START( vendettan )
 ROM_END
 
 
-// 565: PuLiRuLa (v0.2.1) port by Bendk97
+// 565: PuLiRuLa (v0.2.4) port by Bendk97
 ROM_START( pulirulan )
 	ROM_REGION( 0x300000, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "565.p1", 0x000000, 0x100000, CRC(905bc9ed) SHA1(53876aeaaa3c696bed1508fe4b27200595db7216) )
+	ROM_LOAD16_WORD_SWAP( "565.p1", 0x000000, 0x100000, CRC(97f3a77b) SHA1(9c76729b4631305116736d39e653cde1322c5987) )
 	ROM_LOAD16_WORD_SWAP( "565.p2", 0x100000, 0x200000, CRC(be592de5) SHA1(323487830fcc0911393869e1e87c5ead873f56b5) )
 
 	NEO_SFIX_128K( "565.s1", CRC(62f7d631) SHA1(b5d2b1d18d108f4913ddfc819dae25ee7a679618) )
@@ -3352,7 +3354,7 @@ ROM_START( pulirulan )
 	ROM_LOAD( "565.v1", 0, 0x200000, CRC(59e8b958) SHA1(e819278e3cf07f596d0394bf0e9bd3634473f753) )
 
 	ROM_REGION( 0x1800000, "sprites", ROMREGION_ERASE00 )
-	ROM_LOAD16_BYTE( "565.c1", 0x0000000, 0x800000, CRC(01655436) SHA1(6ff9cda38ee0f54c2cf55d12bb2bda568b3bc676) )
+	ROM_LOAD16_BYTE( "565.c1", 0x0000000, 0x800000, CRC(a1442e8b) SHA1(a9133042f0a40010cce32a00e9f72dd96ab0bb1a) )
 	ROM_LOAD16_BYTE( "565.c2", 0x0000001, 0x800000, CRC(8482d443) SHA1(4497988f7869b766c86472be007d14600b034f55) )
 	ROM_LOAD16_BYTE( "565.c3", 0x1000000, 0x400000, CRC(29c0be67) SHA1(4ad0f251a474dd8d86cd89abf6d6d0b92ce02765) )
 	ROM_LOAD16_BYTE( "565.c4", 0x1000001, 0x400000, CRC(d1d8b162) SHA1(05d7acb8e934245a19efe24c94e9bcad002ca679) )
@@ -3374,6 +3376,44 @@ ROM_START( thunderxn )
 	ROM_REGION( 0x200000, "sprites", 0 )
 	ROM_LOAD16_BYTE( "566.c1", 0, 0x100000, CRC(92ff12f6) SHA1(4a6973d6d980dd371fbf787223a6d303d4988a4f) )
 	ROM_LOAD16_BYTE( "566.c2", 1, 0x100000, CRC(31690887) SHA1(29656104df8f21bd2d64e1176ef522e2cbd302a5) )
+ROM_END
+
+
+// 567: Rastan (1.0.4) port by Bendk97
+ROM_START( rastann )
+	ROM_REGION( 0x200000, "maincpu", 0 )
+	ROM_LOAD16_WORD_SWAP( "567.p1", 0x000000, 0x100000, CRC(c6948e6d) SHA1(44bc3bf827a16f3c966deccda67e55e7feb6cf10) )
+	ROM_LOAD16_WORD_SWAP( "567.p2", 0x100000, 0x100000, CRC(62ae8d1f) SHA1(b26667627dae93d092e666f6c978b9aec792001e) )
+
+	NEO_SFIX_128K( "567.s1", CRC(fd86bc0c) SHA1(2408485f9fc84e0e12424fc2f0cb2f70eb77bb5c) )
+
+	NEO_BIOS_AUDIO_64K( "567.m1", CRC(fa0415a0) SHA1(9ddf9fea59ea6211968bdcb34ec2b49aea1119a5) )
+
+	ROM_REGION( 0x1000000, "ymsnd:adpcma", 0 )
+	ROM_LOAD( "567.v1", 0x000000, 0x800000, CRC(aef8080d) SHA1(4ee26aaf5d2fb0824eeb8f23447642f93e4f0d17) )
+	ROM_LOAD( "567.v2", 0x800000, 0x800000, CRC(5c9e86d5) SHA1(253795d1d4370c909c584f2277dccd2322d3a0f3) )
+
+	ROM_REGION( 0x800000, "sprites", 0 )
+	ROM_LOAD16_BYTE( "567.c1", 0, 0x400000, CRC(456b178f) SHA1(7146ac159d8486376749d13bd60aa758d63994a2) )
+	ROM_LOAD16_BYTE( "567.c2", 1, 0x400000, CRC(40e7dc9c) SHA1(2bae42288c53945028baf40c212dcf1e5b3635bb) )
+ROM_END
+
+
+// 568: Psycho Soldier (0.1.1) port by Bendk97
+ROM_START( psychosn )
+	ROM_REGION( 0x100000, "maincpu", 0 )
+	ROM_LOAD16_WORD_SWAP( "568.p1", 0, 0x100000, CRC(e348ba92) SHA1(88a87713fdd94d36587c112571fe35ae2f2bfa15) )
+
+	NEO_SFIX_128K( "568.s1", CRC(c522cdfd) SHA1(11fb2cd3279753724779573e9ac2593e369f64ab) )
+
+	NEO_BIOS_AUDIO_64K( "568.m1", CRC(d5a68dbe) SHA1(888d0ac8a55f712837f6a8b9fc91f067b08163b2) )
+
+	ROM_REGION( 0x1000000, "ymsnd:adpcma", 0 )
+	ROM_LOAD( "568.v1", 0, 0x1000000, CRC(640f5c95) SHA1(943b21039dbe1c85b2aac096f493abc4ce5f4f94) )
+
+	ROM_REGION( 0x800000, "sprites", 0 )
+	ROM_LOAD16_BYTE( "568.c1", 0, 0x400000, CRC(5e50bb71) SHA1(e1d4abea863a62cc708bc8e9e8f9cfd1b25c1f80) )
+	ROM_LOAD16_BYTE( "568.c2", 1, 0x400000, CRC(31daf1a2) SHA1(b2f008590860708dcb3fb3faf41b91120826b614) )
 ROM_END
 
 
@@ -4636,10 +4676,10 @@ GAME( 2023, amazonn,      neogeo,   neogeo,          neogeo,  neogeo_state, init
 GAME( 2021, cabaln,       neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "iq_132", "Cabal (Neo-Geo port)", MACHINE_SUPPORTS_SAVE )
 GAME( 2021, cabaln01,     cabaln,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "iq_132", "Cabal (Neo-Geo port, sprite fix)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, cabaln02,     cabaln,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "pierpa86", "Cabal (Neo-Geo port, more sprite fixes)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, cninjan,      neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Caveman Ninja (Neo-Geo port, v1.0.1)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, cninjan,      neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Caveman Ninja (Neo-Geo port, v1.0.3)", MACHINE_SUPPORTS_SAVE )
 GAME( 2000, columnsn,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Jeff Kurtz", "Columns (Neo-Geo port)", MACHINE_SUPPORTS_SAVE )
 GAME( 2000, columnsncd,   columnsn, neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Jeff Kurtz", "Columns (CD conversion)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, cosmogngn,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Cosmo Gang the video (Neo-Geo port, v1.1.4)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, cosmogngn,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Cosmo Gang the video (Neo-Geo port, v1.1.5)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, dinon,        neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Teo Tormo", "Cadillacs and Dinosaurs (Neo-Geo port, test-47)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, ffightn,      neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Vendza", "Final Fight Neo (beta-1.0.9)", MACHINE_SUPPORTS_SAVE )
 GAME( 2025, foodfn,       neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "iq_132", "Food Fight (Neo-Geo port)", MACHINE_SUPPORTS_SAVE )
@@ -4651,26 +4691,28 @@ GAME( 2026, hangonn,      neogeo,   neogeo,          neogeo,  neogeo_state, init
 GAME( 2022, horekidb3,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT270, "iq_132", "Kid no Hore Hore Daisakusen (Neo-Geo port)", MACHINE_SUPPORTS_SAVE )
 GAME( 2025, inthuntn,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Balek Corp / Neo Byte Force", "In the Hunt demo (2025-05-18)", MACHINE_SUPPORTS_SAVE )
 GAME( 2025, karnovn,      neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "iq_132", "Karnov (Neo-Geo port)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, knightsn,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Knights of the Round (Neo-Geo port, v1.1.2)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, knightsn,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Knights of the Round (Neo-Geo port, v1.1.4)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, kodn,         neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Teo Tormo", "King of Dragons, the (Neo-Geo port, beta 16)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, mysticrin,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Mystic Riders (Neo-Geo port, v2.0.0)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, mysticrin,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Mystic Riders (Neo-Geo port, v2.0.5)", MACHINE_SUPPORTS_SAVE )
 GAME( 2020, nblktiger,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "OzzyOuzo", "Neo Black Tiger", MACHINE_IS_INCOMPLETE | MACHINE_SUPPORTS_SAVE )
-GAME( 2026, outrunn,      neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Out Run (Neo-Geo port, v1.0.1)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, outrunn,      neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Out Run (Neo-Geo port, v1.0.4)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, paprium,      neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Happy-Ferret", "Paprium Vertical Slice (Neo-Geo port)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, polepos2n,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Pole Position II (Neo-Geo port, v1.0.0)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, polepos2n,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Pole Position II (Neo-Geo port, v1.0.2)", MACHINE_SUPPORTS_SAVE )
 //GAME( 2026, prehislen,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "F.C Team", "Prehistoric Isle in 1930 (Neo-Geo port, demo-v2)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, pulirulan,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "PuLiRuLa (Neo-Geo port, v0.2.1)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, psychosn,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Psycho Soldier (Neo-Geo port, v0.1.1)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, pulirulan,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "PuLiRuLa (Neo-Geo port, v0.2.4)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, rastann,      neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Rastan (Neo-Geo port, v1.0.4)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, robocopn,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Teo Tormo", "Robocop (Neo-Geo port, v13)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, rtypen,       neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "R-Type (Neo-Geo port, v1.3.2)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, rtypen,       neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "R-Type (Neo-Geo port, v1.3.4)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, shdancern,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "ShinobiZ", "Shadow Dancer (Neo-Geo port)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, smbn,         neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Sabino", "Super Mario Bros.", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, snowbrosn,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Snow Bros (Neo-Geo port, v1.4.1)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, sotbn,        neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Shadow of the Beast (Neo-Geo port, v1.0.0)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, snowbrosn,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Snow Bros (Neo-Geo port, v1.4.3)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, sotbn,        neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Shadow of the Beast (Neo-Geo port, v1.0.4)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, ssodan,       neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Sword of Sodan (Neo-Geo port, beta-0.5)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, ssridersn,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Sunset Riders (Neo-Geo port, v1.1.3)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, ssridersn,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Sunset Riders (Neo-Geo port, v1.5.2)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, thunderxn,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Saebaryo", "Thunder Cross (Neo-Geo port, 2026-11-14)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, tmntn,        neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Arcade Perfect Ports", "Teenage Mutant Ninja Turtles (Neo-Geo port, v1.2)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, tumblepn,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Tumble Pop (Neo-Geo port, v1.0.0)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, tumblepn,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Tumble Pop (Neo-Geo port, v1.0.1)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, vendettan,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Arcade Perfect Ports", "Vendetta (Neo-Geo port, v1.0)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, vssmbn,       smbn,     neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Sabino", "VS. Super Mario Bros.", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, wboyn,        neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "ShinobiZ", "Wonder Boy (Neo-Geo port, v1.0)", MACHINE_SUPPORTS_SAVE )
@@ -4789,7 +4831,7 @@ GAME( 2011, nyan,         neogeo,   neogeo,          neogeo,  neogeo_state, init
 GAME( 2011, nyana,        nyan,     neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Furrtek", "Nyan Cat demo (v2)", MACHINE_SUPPORTS_SAVE )
 GAME( 2015, pcmademo,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Freem", "ADPCM-A Playback Demo", MACHINE_SUPPORTS_SAVE )
 GAME( 2015, pcmbdemo,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Freem", "ADPCM-B Playback Demo", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, perfectf,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Towea Studio", "Perfect Fighter, the (demo v6)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, perfectf,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Towea Studio", "Perfect Fighter, the (demo v7)", MACHINE_SUPPORTS_SAVE )
 GAME( 2003, poknight,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Jeff Kurtz", "Poker Night", MACHINE_SUPPORTS_SAVE )
 GAME( 2003, poknightcd,   poknight, neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Jeff Kurtz", "Poker Night (CD)", MACHINE_SUPPORTS_SAVE )
 GAME( 2003, poknightfr,   poknight, neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Jeff Kurtz", "Poker Night (French)", MACHINE_SUPPORTS_SAVE )
