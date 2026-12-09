@@ -5738,14 +5738,14 @@ ROM_END
 *************************************/
 ROM_START( vsavru )
 	ROM_REGION( CODE_SIZE, "maincpu", 0 ) // 68000 code
-	ROM_LOAD16_WORD_SWAP( "vm3j.03d", 0x000000, 0x80000, CRC(87184d16) SHA1(2336e291fb87e4edb19cdab99f338d7d8f5521dd) )
-	ROM_LOAD16_WORD_SWAP( "vm3j.04d", 0x080000, 0x80000, CRC(c623f797) SHA1(b10a80e7d3483cfa2af4b46617a58ab34a6caaac) )
+	ROM_LOAD16_WORD_SWAP( "vm3j.03d", 0x000000, 0x80000, CRC(c772cfba) SHA1(898634e74c10c57b94c6c9e174261fd52c57ff19) )
+	ROM_LOAD16_WORD_SWAP( "vm3j.04d", 0x080000, 0x80000, CRC(5d6ee266) SHA1(03d21de9fdfbcb68fc356e95cf2f2ad25d938070) )
 	ROM_LOAD16_WORD_SWAP( "vm3j.05a", 0x100000, 0x80000, CRC(95ce88d5) SHA1(ba5e64c2551d97a71d2f4d7a78663aede4b722e8) )
 	ROM_LOAD16_WORD_SWAP( "vm3j.06b", 0x180000, 0x80000, CRC(2c4297e0) SHA1(3a7103456ba3937f63c28dd42020cac1955b5741) )
 	ROM_LOAD16_WORD_SWAP( "vm3j.07b", 0x200000, 0x80000, CRC(b3cbf9a8) SHA1(d5b8d6938456b345000f905813588230d1a5511a) )
 	ROM_LOAD16_WORD_SWAP( "vm3j.08a", 0x280000, 0x80000, CRC(5773e5c9) SHA1(551afc5d921f9ef1fe928ca83d072b6a6105ab0e) )
 	ROM_LOAD16_WORD_SWAP( "vm3j.09b", 0x300000, 0x80000, CRC(d064f8b9) SHA1(09f77f7b466c147a5d894a4ec3b40bd068dfab26) )
-	ROM_LOAD16_WORD_SWAP( "vm3j.10b", 0x380000, 0x80000, CRC(434518e9) SHA1(ce1c8557a9e6c5451ab41a96f01b0cd4ba02ea3e) )
+	ROM_LOAD16_WORD_SWAP( "vm3j.10b", 0x380000, 0x80000, CRC(4532db22) SHA1(455eab479acad40d6790203c6bbe91d41068ee9e) )
 
 	ROM_REGION( 0x2000000, "gfx", 0 )
 	ROM_LOAD64_WORD( "vm3.13m",   0x0000000, 0x400000, CRC(25b89bee) SHA1(3c49ae8814b631930f0ef0d3ac84196ee37bc126) )
@@ -9014,7 +9014,7 @@ GAME( 2026, vhunt2s01,  vhunt2,   cps2,      cps2_2p6b, cps2_state, init_cps2, R
 GAME( 2026, vhunt2s02,  vhunt2,   cps2plus_16, cps2_2p6b, cps2plus_state, init_cps2plus, ROT0, "strygo", "Night Warriors 2 Arrange (970929J, English, 2026-11-14)", 0 )
 GAME( 2026, vhunt2s03,  vhunt2,   cps2plus_16, cps2_2p6b, cps2plus_state, init_cps2plus, ROT0, "strygo", "Vampire Hunter 2 Arrange (970929J, 2026-11-14)", 0 )
 // Vampire Savior The Lord of Vampire
-GAME( 2026, vsavru,     vsav,     cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Vampire Savior: The Lord of Vampire (970519U, English Restoration, 2026-10-11)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, vsavru,     vsav,     cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Vampire Savior: The Lord of Vampire (970519U, English Restoration, 2026-12-07)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, vsavs01,    vsav,     cps2plus_16, cps2_2p6b, cps2plus_state, init_cps2plus, ROT0, "strygo", "Vampire Savior Arrange (970519J, English, 2026-11-14)", 0 )
 GAME( 2026, vsavs02,    vsav,     cps2plus_16, cps2_2p6b, cps2plus_state, init_cps2plus, ROT0, "strygo", "Vampire Savior Arrange (970519J, 2026-11-14)", 0 )
 // Vampire Savior 2 The Lord of Vampire

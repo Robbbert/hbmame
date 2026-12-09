@@ -68,6 +68,7 @@ Updated Games
 - [ssridersn]           Sunset Riders (Neo-Geo port, v1.5.2)
 - [tmntn]               Teenage Mutant Ninja Turtles (Neo-Geo port, v1.2)
 - [vamprest]            Darkstalkers: The Night Warriors (940705U, English Restoration, 2026-12-01)
+- [vsavru]              Vampire Savior: The Lord of Vampire (970519U, English Restoration, 2026-12-07)
 - [xmvsfex]             X-Men Vs. Street Fighter EX (USA, 2026-11-29)
 - [xmvsfexj]            X-Men Vs. Street Fighter EX (Japan, 2026-11-29)
 - [yosaku]              Yosaku
