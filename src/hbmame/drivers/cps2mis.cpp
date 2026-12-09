@@ -5961,8 +5961,8 @@ ROM_END
 
 ROM_START( vsav2s04 )
 	ROM_REGION( CODE_SIZE, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "c76s04.p1", 0x000000, 0x80000, CRC(5181d5a3) SHA1(257d909eadfb3b108f02f18d8d6fd766b2605f56) )
-	ROM_LOAD16_WORD_SWAP( "c76s04.p2", 0x080000, 0x80000, CRC(5ef14412) SHA1(9d3f31bcd5ca09f7b80a5fee2d3dd1a94d3915fd) )
+	ROM_LOAD16_WORD_SWAP( "c76s04.p1", 0x000000, 0x80000, CRC(44d0aadf) SHA1(3683622d5ab4f3fb9895931369b751b9c80f1b8e) )
+	ROM_LOAD16_WORD_SWAP( "c76s04.p2", 0x080000, 0x80000, CRC(b34fe51b) SHA1(60da0a215fc60a9a0097e2685cfe1a65c8dd791e) )
 	ROM_LOAD16_WORD_SWAP( "c76.p3", 0x100000, 0x80000, CRC(61979638) SHA1(4d5625a9a06926c1a42c8f6e3a4c943f17750ec2) )
 	ROM_LOAD16_WORD_SWAP( "c76.p4", 0x180000, 0x80000, CRC(f37c5bc2) SHA1(d8c1040a6ee6b9fc677a6a32b99bf02b6a707812) )
 	ROM_LOAD16_WORD_SWAP( "c76.p5", 0x200000, 0x80000, CRC(8f885809) SHA1(69dac07e1f483b6478f792d20a137d6a081fbea3) )
@@ -9021,7 +9021,7 @@ GAME( 2026, vsavs02,    vsav,     cps2plus_16, cps2_2p6b, cps2plus_state, init_c
 GAME( 2008, vsav2s01,   vsav2,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "Pipi899", "Vampire Savior 2: The Lord of Vampire (970913J, Command Change, 2008-04-19)", MACHINE_SUPPORTS_SAVE )
 GAME( 2008, vsav2s02,   vsav2,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "Pipi899", "Vampire Savior 2: The Lord of Vampire (970913J, Infinite Power, 2008-07-28)", MACHINE_SUPPORTS_SAVE )
 GAME( 2009, vsav2s03,   vsav2,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "Blackheart", "Vampire Savior 2: The Lord of Vampire (970913J, Vampire Kingdom Study Order Simplification, 2009-04-30)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, vsav2s04,   vsav2,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Vampire Savior 2: The Lord of Vampire (970913J, English, 2026-10-11)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, vsav2s04,   vsav2,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Vampire Savior 2: The Lord of Vampire (970913J, English, 2026-12-07)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, vsav2s05,   vsav2,    cps2plus_16, cps2_2p6b, cps2plus_state, init_cps2plus, ROT0, "strygo", "Vampire Savior 2 Arrange (970913J, English, 2026-11-14)", 0 )
 GAME( 2026, vsav2s06,   vsav2,    cps2plus_16, cps2_2p6b, cps2plus_state, init_cps2plus, ROT0, "strygo", "Vampire Savior 2 Arrange (970913J, 2026-11-14)", 0 )
 // X-Men Children of the Atom
