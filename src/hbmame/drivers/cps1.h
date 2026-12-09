@@ -9,17 +9,25 @@
 #ifndef _CPS1_H_
 #define _CPS1_H_
 
-#include "sound/msm5205.h"
-#include "sound/qsound.h"
-#include "sound/okim6295.h"
+#include "emu.h"
+#include "cpu/m68000/m68000.h"
+#include "cpu/z80/z80.h"
+#include "cpu/pic16c5x/pic16c5x.h"
+#include "machine/eepromser.h"
 #include "machine/gen_latch.h"
 #include "machine/74157.h"
 #include "machine/timekpr.h"
 #include "machine/timer.h"
-#include "cpu/m68000/m68000.h"
+#include "machine/upd4701.h"
+#include "../mame/capcom/kabuki.h"
+#include "sound/msm5205.h"
+#include "sound/qsound.h"
+#include "sound/okim6295.h"
+#include "sound/ymopm.h"
 #include "tilemap.h"
 #include "emupal.h"
 #include "screen.h"
+#include "speaker.h"
 
 // Video raw params
 // measured clocks:
@@ -473,18 +481,116 @@ public:
 // HBMAME end
 };
 
-/*----------- defined in drivers/cps1.c -----------*/
+/*----------- defined in cps1.cpp -----------*/
 
 extern gfx_decode_entry const gfx_cps1[];
 
-INPUT_PORTS_EXTERN( dino );
-INPUT_PORTS_EXTERN( knights );
-INPUT_PORTS_EXTERN( mtwins );
-INPUT_PORTS_EXTERN( punisher );
-INPUT_PORTS_EXTERN( sf2 );
-INPUT_PORTS_EXTERN( slammast );
-INPUT_PORTS_EXTERN( varth );
+#define CPS1_COINAGE_1(diploc) \
+	PORT_DIPNAME( 0x07, 0x07, DEF_STR( Coin_A ) ) PORT_DIPLOCATION(diploc ":1,2,3") \
+	PORT_DIPSETTING(    0x00, DEF_STR( 4C_1C ) ) \
+	PORT_DIPSETTING(    0x01, DEF_STR( 3C_1C ) ) \
+	PORT_DIPSETTING(    0x02, DEF_STR( 2C_1C ) ) \
+	PORT_DIPSETTING(    0x07, DEF_STR( 1C_1C ) ) \
+	PORT_DIPSETTING(    0x06, DEF_STR( 1C_2C ) ) \
+	PORT_DIPSETTING(    0x05, DEF_STR( 1C_3C ) ) \
+	PORT_DIPSETTING(    0x04, DEF_STR( 1C_4C ) ) \
+	PORT_DIPSETTING(    0x03, DEF_STR( 1C_6C ) ) \
+	PORT_DIPNAME( 0x38, 0x38, DEF_STR( Coin_B ) ) PORT_DIPLOCATION(diploc ":4,5,6") \
+	PORT_DIPSETTING(    0x00, DEF_STR( 4C_1C ) ) \
+	PORT_DIPSETTING(    0x08, DEF_STR( 3C_1C ) ) \
+	PORT_DIPSETTING(    0x10, DEF_STR( 2C_1C ) ) \
+	PORT_DIPSETTING(    0x38, DEF_STR( 1C_1C ) ) \
+	PORT_DIPSETTING(    0x30, DEF_STR( 1C_2C ) ) \
+	PORT_DIPSETTING(    0x28, DEF_STR( 1C_3C ) ) \
+	PORT_DIPSETTING(    0x20, DEF_STR( 1C_4C ) ) \
+	PORT_DIPSETTING(    0x18, DEF_STR( 1C_6C ) )
+
+#define CPS1_COINAGE_2(diploc) \
+	PORT_DIPNAME( 0x07, 0x07, DEF_STR( Coinage ) ) PORT_DIPLOCATION(diploc ":1,2,3") \
+	PORT_DIPSETTING(    0x00, DEF_STR( 4C_1C ) ) \
+	PORT_DIPSETTING(    0x01, DEF_STR( 3C_1C ) ) \
+	PORT_DIPSETTING(    0x02, DEF_STR( 2C_1C ) ) \
+	PORT_DIPSETTING(    0x07, DEF_STR( 1C_1C ) ) \
+	PORT_DIPSETTING(    0x06, DEF_STR( 1C_2C ) ) \
+	PORT_DIPSETTING(    0x05, DEF_STR( 1C_3C ) ) \
+	PORT_DIPSETTING(    0x04, DEF_STR( 1C_4C ) ) \
+	PORT_DIPSETTING(    0x03, DEF_STR( 1C_6C ) )
+
+#define CPS1_COINAGE_3(diploc) \
+	PORT_DIPNAME( 0x07, 0x07, DEF_STR( Coin_A ) ) PORT_DIPLOCATION(diploc ":1,2,3") \
+	PORT_DIPSETTING(    0x01, DEF_STR( 4C_1C ) ) \
+	PORT_DIPSETTING(    0x02, DEF_STR( 3C_1C ) ) \
+	PORT_DIPSETTING(    0x03, DEF_STR( 2C_1C ) ) \
+	PORT_DIPSETTING(    0x00, "2 Coins/1 Credit (1 to continue)" ) \
+	PORT_DIPSETTING(    0x07, DEF_STR( 1C_1C ) ) \
+	PORT_DIPSETTING(    0x06, DEF_STR( 1C_2C ) ) \
+	PORT_DIPSETTING(    0x05, DEF_STR( 1C_3C ) ) \
+	PORT_DIPSETTING(    0x04, DEF_STR( 1C_4C ) ) \
+	PORT_DIPNAME( 0x38, 0x38, DEF_STR( Coin_B ) ) PORT_DIPLOCATION(diploc ":4,5,6") \
+	PORT_DIPSETTING(    0x08, DEF_STR( 4C_1C ) ) \
+	PORT_DIPSETTING(    0x10, DEF_STR( 3C_1C ) ) \
+	PORT_DIPSETTING(    0x18, DEF_STR( 2C_1C ) ) \
+	PORT_DIPSETTING(    0x00, "2 Coins/1 Credit (1 to continue)" ) \
+	PORT_DIPSETTING(    0x38, DEF_STR( 1C_1C ) ) \
+	PORT_DIPSETTING(    0x30, DEF_STR( 1C_2C ) ) \
+	PORT_DIPSETTING(    0x28, DEF_STR( 1C_3C ) ) \
+	PORT_DIPSETTING(    0x20, DEF_STR( 1C_4C ) )
+
+#define CPS1_DIFFICULTY_1(diploc) \
+	PORT_DIPNAME( 0x07, 0x04, DEF_STR( Difficulty ) ) PORT_DIPLOCATION(diploc ":1,2,3") \
+	PORT_DIPSETTING(    0x07, "0 (Easiest)" ) \
+	PORT_DIPSETTING(    0x06, "1" ) \
+	PORT_DIPSETTING(    0x05, "2" ) \
+	PORT_DIPSETTING(    0x04, "3 (Normal)" ) \
+	PORT_DIPSETTING(    0x03, "4" ) \
+	PORT_DIPSETTING(    0x02, "5" ) \
+	PORT_DIPSETTING(    0x01, "6" ) \
+	PORT_DIPSETTING(    0x00, "7 (Hardest)" )
+
+#define CPS1_DIFFICULTY_2(diploc) \
+	PORT_DIPNAME( 0x07, 0x07, DEF_STR( Difficulty ) ) PORT_DIPLOCATION(diploc ":1,2,3") \
+	PORT_DIPSETTING(    0x04, "1 (Easiest)" ) \
+	PORT_DIPSETTING(    0x05, "2" ) \
+	PORT_DIPSETTING(    0x06, "3" ) \
+	PORT_DIPSETTING(    0x07, "4 (Normal)" ) \
+	PORT_DIPSETTING(    0x03, "5" ) \
+	PORT_DIPSETTING(    0x02, "6" ) \
+	PORT_DIPSETTING(    0x01, "7" ) \
+	PORT_DIPSETTING(    0x00, "8 (Hardest)" )
+
+INPUT_PORTS_EXTERN( 3wonders );
 INPUT_PORTS_EXTERN( captcomm );
+INPUT_PORTS_EXTERN( cawing );
+INPUT_PORTS_EXTERN( cps1_3players );
+INPUT_PORTS_EXTERN( daimakai );
+INPUT_PORTS_EXTERN( dino );
+INPUT_PORTS_EXTERN( forgottn );
+INPUT_PORTS_EXTERN( ffight );
+INPUT_PORTS_EXTERN( ffightae );
+INPUT_PORTS_EXTERN( ghouls );
+INPUT_PORTS_EXTERN( ghoulsu );
+INPUT_PORTS_EXTERN( knights );
+INPUT_PORTS_EXTERN( kod );
+INPUT_PORTS_EXTERN( megaman );
+INPUT_PORTS_EXTERN( mercs );
+INPUT_PORTS_EXTERN( mtwins );
+INPUT_PORTS_EXTERN( pnickj );
+INPUT_PORTS_EXTERN( punisher );
+INPUT_PORTS_EXTERN( rockmanj );
+INPUT_PORTS_EXTERN( sf2 );
+INPUT_PORTS_EXTERN( sf2j );
+INPUT_PORTS_EXTERN( sf2rb );
+INPUT_PORTS_EXTERN( sfzch );
+INPUT_PORTS_EXTERN( slammast );
+INPUT_PORTS_EXTERN( strider );
+INPUT_PORTS_EXTERN( stridrua );
+INPUT_PORTS_EXTERN( unsquad );
+INPUT_PORTS_EXTERN( varth );
+INPUT_PORTS_EXTERN( willow );
 INPUT_PORTS_EXTERN( wof );
+INPUT_PORTS_EXTERN( wofch );
+INPUT_PORTS_EXTERN( wofhfh );
+#define CODE_SIZE 0x400000
+
 
 #endif

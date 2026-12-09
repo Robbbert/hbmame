@@ -98,20 +98,9 @@ brightness circuity present on pcb?
 
 #include "emu.h"
 #include "fcrash.h"
-
-#include "cpu/z80/z80.h"
-#include "cpu/m68000/m68000.h"
-#include "sound/msm5205.h"
-#include "sound/okim6295.h"
-#include "sound/ymopm.h"
 #include "sound/ymopn.h"
-#include "machine/eepromser.h"
-#include "speaker.h"
-
 
 #define CPS1_ROWSCROLL_OFFS  (0x20/2)    /* base of row scroll offsets in other RAM */
-#define CODE_SIZE            0x400000
-
 
 void fcrash_state::fcrash_soundlatch_w(offs_t offset, uint16_t data, uint16_t mem_mask)
 {
@@ -1137,7 +1126,7 @@ void fcrash_state::init_wofr1bl()
 }
 
 
-#define CPS1_COINAGE_1 \
+#define FCRASH_COINAGE_1 \
 	PORT_DIPNAME( 0x07, 0x07, DEF_STR( Coin_A ) ) \
 	PORT_DIPSETTING(    0x00, DEF_STR( 4C_1C ) ) \
 	PORT_DIPSETTING(    0x01, DEF_STR( 3C_1C ) ) \
@@ -1157,7 +1146,7 @@ void fcrash_state::init_wofr1bl()
 	PORT_DIPSETTING(    0x20, DEF_STR( 1C_4C ) ) \
 	PORT_DIPSETTING(    0x18, DEF_STR( 1C_6C ) )
 
-#define CPS1_COINAGE_2(diploc) \
+#define FCRASH_COINAGE_2(diploc) \
 	PORT_DIPNAME( 0x07, 0x07, DEF_STR( Coinage ) ) PORT_DIPLOCATION(diploc ":1,2,3") \
 	PORT_DIPSETTING(    0x00, DEF_STR( 4C_1C ) ) \
 	PORT_DIPSETTING(    0x01, DEF_STR( 3C_1C ) ) \
@@ -1168,7 +1157,7 @@ void fcrash_state::init_wofr1bl()
 	PORT_DIPSETTING(    0x04, DEF_STR( 1C_4C ) ) \
 	PORT_DIPSETTING(    0x03, DEF_STR( 1C_6C ) )
 
-#define CPS1_DIFFICULTY_1(diploc) \
+#define FCRASH_DIFFICULTY_1(diploc) \
 	PORT_DIPNAME( 0x07, 0x04, DEF_STR( Difficulty ) ) PORT_DIPLOCATION(diploc ":1,2,3") \
 	PORT_DIPSETTING(    0x07, "1 (Easiest)" ) \
 	PORT_DIPSETTING(    0x06, "2" ) \
@@ -1191,7 +1180,7 @@ static INPUT_PORTS_START( fcrash )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_UNKNOWN )
 
 	PORT_START("DSWA")
-	CPS1_COINAGE_1
+	FCRASH_COINAGE_1
 	PORT_DIPNAME( 0x40, 0x40, "2 Coins to Start, 1 to Continue" )
 	PORT_DIPSETTING(    0x40, DEF_STR( Off ) )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
@@ -1293,7 +1282,7 @@ static INPUT_PORTS_START( cawingbl )
 	PORT_BIT( 0x8000, IP_ACTIVE_LOW, IPT_UNKNOWN )
 
 	PORT_START("DSWA")
-	CPS1_COINAGE_1
+	FCRASH_COINAGE_1
 	PORT_DIPNAME( 0x40, 0x40, "2 Coins to Start, 1 to Continue" )
 	PORT_DIPSETTING(    0x40, DEF_STR( Off ) )  // Overrides all other coinage settings
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )   // according to manual
@@ -1353,7 +1342,7 @@ static INPUT_PORTS_START( kodb )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_UNKNOWN )
 
 	PORT_START("DSWA")
-	CPS1_COINAGE_2( "SW(A)" )
+	FCRASH_COINAGE_2( "SW(A)" )
 	PORT_DIPNAME( 0x08, 0x08, "Coin Slots" ) PORT_DIPLOCATION("SW(A):4")
 	PORT_DIPSETTING(    0x00, "1" )
 	PORT_DIPSETTING(    0x08, "3" )
@@ -1367,7 +1356,7 @@ static INPUT_PORTS_START( kodb )
 	PORT_DIPUNUSED_DIPLOC( 0x80, 0x80, "SW(A):8" )
 
 	PORT_START("DSWB")
-	CPS1_DIFFICULTY_1( "SW(B)" )
+	FCRASH_DIFFICULTY_1( "SW(B)" )
 	PORT_DIPNAME( 0x38, 0x38, DEF_STR( Lives ) ) PORT_DIPLOCATION("SW(B):4,5,6")
 	PORT_DIPSETTING(    0x30, "1" )
 	PORT_DIPSETTING(    0x38, "2" )

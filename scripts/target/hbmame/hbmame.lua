@@ -310,6 +310,7 @@ files {
 	MAME_DIR .. "src/hbmame/drivers/sonson.cpp",
 	MAME_DIR .. "src/hbmame/drivers/cps1.cpp",
 	MAME_DIR .. "src/hbmame/drivers/cps1_v.cpp",
+	MAME_DIR .. "src/hbmame/drivers/cps1mis.cpp",
 	MAME_DIR .. "src/hbmame/drivers/cps2.cpp",
 	MAME_DIR .. "src/hbmame/drivers/cps2_v.cpp",
 	MAME_DIR .. "src/hbmame/drivers/cps3.cpp",

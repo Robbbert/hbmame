@@ -43,7 +43,6 @@ The bank_type occurs 8 times for the 8 possible combinations
 After that, the remainder of the file is binary zeroes.
 
 *****************************************************************************************************************************/
-#include "emu.h"
 #include "cps1.h"
 
 /********************************************************************

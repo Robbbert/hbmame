@@ -105,21 +105,7 @@ CC59      Changer     1995         Street Fighter Alpha / Street Fighter Zero
 
 ***************************************************************************/
 
-#include "emu.h"
 #include "cps1.h"
-
-#include "cpu/z80/z80.h"
-#include "cpu/pic16c5x/pic16c5x.h"
-#include "cpu/m68000/m68000.h"
-#include "machine/eepromser.h"
-#include "machine/upd4701.h"
-#include "sound/ymopm.h"
-#include "sound/okim6295.h"
-#include "sound/qsound.h"
-#include "../mame/capcom/kabuki.h"
-#include "speaker.h"
-
-
 
 u16 cps_state::cps1_dsw_r(offs_t offset)
 {
@@ -454,81 +440,8 @@ void cps_state::varthb3_map(address_map &map) // TODO: check everything
              INPUT PORTS, DIPs
 ***********************************************************/
 
-#define CPS1_COINAGE_1(diploc) \
-	PORT_DIPNAME( 0x07, 0x07, DEF_STR( Coin_A ) ) PORT_DIPLOCATION(diploc ":1,2,3") \
-	PORT_DIPSETTING(    0x00, DEF_STR( 4C_1C ) ) \
-	PORT_DIPSETTING(    0x01, DEF_STR( 3C_1C ) ) \
-	PORT_DIPSETTING(    0x02, DEF_STR( 2C_1C ) ) \
-	PORT_DIPSETTING(    0x07, DEF_STR( 1C_1C ) ) \
-	PORT_DIPSETTING(    0x06, DEF_STR( 1C_2C ) ) \
-	PORT_DIPSETTING(    0x05, DEF_STR( 1C_3C ) ) \
-	PORT_DIPSETTING(    0x04, DEF_STR( 1C_4C ) ) \
-	PORT_DIPSETTING(    0x03, DEF_STR( 1C_6C ) ) \
-	PORT_DIPNAME( 0x38, 0x38, DEF_STR( Coin_B ) ) PORT_DIPLOCATION(diploc ":4,5,6") \
-	PORT_DIPSETTING(    0x00, DEF_STR( 4C_1C ) ) \
-	PORT_DIPSETTING(    0x08, DEF_STR( 3C_1C ) ) \
-	PORT_DIPSETTING(    0x10, DEF_STR( 2C_1C ) ) \
-	PORT_DIPSETTING(    0x38, DEF_STR( 1C_1C ) ) \
-	PORT_DIPSETTING(    0x30, DEF_STR( 1C_2C ) ) \
-	PORT_DIPSETTING(    0x28, DEF_STR( 1C_3C ) ) \
-	PORT_DIPSETTING(    0x20, DEF_STR( 1C_4C ) ) \
-	PORT_DIPSETTING(    0x18, DEF_STR( 1C_6C ) )
-
-#define CPS1_COINAGE_2(diploc) \
-	PORT_DIPNAME( 0x07, 0x07, DEF_STR( Coinage ) ) PORT_DIPLOCATION(diploc ":1,2,3") \
-	PORT_DIPSETTING(    0x00, DEF_STR( 4C_1C ) ) \
-	PORT_DIPSETTING(    0x01, DEF_STR( 3C_1C ) ) \
-	PORT_DIPSETTING(    0x02, DEF_STR( 2C_1C ) ) \
-	PORT_DIPSETTING(    0x07, DEF_STR( 1C_1C ) ) \
-	PORT_DIPSETTING(    0x06, DEF_STR( 1C_2C ) ) \
-	PORT_DIPSETTING(    0x05, DEF_STR( 1C_3C ) ) \
-	PORT_DIPSETTING(    0x04, DEF_STR( 1C_4C ) ) \
-	PORT_DIPSETTING(    0x03, DEF_STR( 1C_6C ) )
-
-#define CPS1_COINAGE_3(diploc) \
-	PORT_DIPNAME( 0x07, 0x07, DEF_STR( Coin_A ) ) PORT_DIPLOCATION(diploc ":1,2,3") \
-	PORT_DIPSETTING(    0x01, DEF_STR( 4C_1C ) ) \
-	PORT_DIPSETTING(    0x02, DEF_STR( 3C_1C ) ) \
-	PORT_DIPSETTING(    0x03, DEF_STR( 2C_1C ) ) \
-	PORT_DIPSETTING(    0x00, "2 Coins/1 Credit (1 to continue)" ) \
-	PORT_DIPSETTING(    0x07, DEF_STR( 1C_1C ) ) \
-	PORT_DIPSETTING(    0x06, DEF_STR( 1C_2C ) ) \
-	PORT_DIPSETTING(    0x05, DEF_STR( 1C_3C ) ) \
-	PORT_DIPSETTING(    0x04, DEF_STR( 1C_4C ) ) \
-	PORT_DIPNAME( 0x38, 0x38, DEF_STR( Coin_B ) ) PORT_DIPLOCATION(diploc ":4,5,6") \
-	PORT_DIPSETTING(    0x08, DEF_STR( 4C_1C ) ) \
-	PORT_DIPSETTING(    0x10, DEF_STR( 3C_1C ) ) \
-	PORT_DIPSETTING(    0x18, DEF_STR( 2C_1C ) ) \
-	PORT_DIPSETTING(    0x00, "2 Coins/1 Credit (1 to continue)" ) \
-	PORT_DIPSETTING(    0x38, DEF_STR( 1C_1C ) ) \
-	PORT_DIPSETTING(    0x30, DEF_STR( 1C_2C ) ) \
-	PORT_DIPSETTING(    0x28, DEF_STR( 1C_3C ) ) \
-	PORT_DIPSETTING(    0x20, DEF_STR( 1C_4C ) )
-
-#define CPS1_DIFFICULTY_1(diploc) \
-	PORT_DIPNAME( 0x07, 0x04, DEF_STR( Difficulty ) ) PORT_DIPLOCATION(diploc ":1,2,3") \
-	PORT_DIPSETTING(    0x07, "0 (Easiest)" ) \
-	PORT_DIPSETTING(    0x06, "1" ) \
-	PORT_DIPSETTING(    0x05, "2" ) \
-	PORT_DIPSETTING(    0x04, "3 (Normal)" ) \
-	PORT_DIPSETTING(    0x03, "4" ) \
-	PORT_DIPSETTING(    0x02, "5" ) \
-	PORT_DIPSETTING(    0x01, "6" ) \
-	PORT_DIPSETTING(    0x00, "7 (Hardest)" )
-
-#define CPS1_DIFFICULTY_2(diploc) \
-	PORT_DIPNAME( 0x07, 0x07, DEF_STR( Difficulty ) ) PORT_DIPLOCATION(diploc ":1,2,3") \
-	PORT_DIPSETTING(    0x04, "1 (Easiest)" ) \
-	PORT_DIPSETTING(    0x05, "2" ) \
-	PORT_DIPSETTING(    0x06, "3" ) \
-	PORT_DIPSETTING(    0x07, "4 (Normal)" ) \
-	PORT_DIPSETTING(    0x03, "5" ) \
-	PORT_DIPSETTING(    0x02, "6" ) \
-	PORT_DIPSETTING(    0x01, "7" ) \
-	PORT_DIPSETTING(    0x00, "8 (Hardest)" )
-
 /* CPS1 games with 2 players and 3 buttons each */
-static INPUT_PORTS_START( cps1_3b )
+INPUT_PORTS_START( cps1_3b )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_COIN1 )
 	PORT_BIT( 0x02, IP_ACTIVE_LOW, IPT_COIN2 )
@@ -559,7 +472,7 @@ static INPUT_PORTS_START( cps1_3b )
 INPUT_PORTS_END
 
 /* CPS1 games with 2 players and 2 buttons each */
-static INPUT_PORTS_START( cps1_2b )
+INPUT_PORTS_START( cps1_2b )
 	PORT_INCLUDE( cps1_3b )
 
 	PORT_MODIFY("IN1")
@@ -568,7 +481,7 @@ static INPUT_PORTS_START( cps1_2b )
 INPUT_PORTS_END
 
 /* CPS1 games with 2 players, 4-way joysticks and 2 buttons each */
-static INPUT_PORTS_START( cps1_2b_4way )
+INPUT_PORTS_START( cps1_2b_4way )
 	PORT_INCLUDE( cps1_2b )
 
 	PORT_MODIFY("IN1")
@@ -583,7 +496,7 @@ static INPUT_PORTS_START( cps1_2b_4way )
 INPUT_PORTS_END
 
 /* CPS1 games with 2 players and 1 button each */
-static INPUT_PORTS_START( cps1_1b )
+INPUT_PORTS_START( cps1_1b )
 	PORT_INCLUDE( cps1_2b )
 
 	PORT_MODIFY("IN1")
@@ -592,7 +505,7 @@ static INPUT_PORTS_START( cps1_1b )
 INPUT_PORTS_END
 
 /* CPS1 games with 3 players and 2 buttons each */
-static INPUT_PORTS_START( cps1_3players )
+INPUT_PORTS_START( cps1_3players )
 	PORT_INCLUDE( cps1_2b )
 
 	PORT_START("IN2")      /* Player 3 */
@@ -607,7 +520,7 @@ static INPUT_PORTS_START( cps1_3players )
 INPUT_PORTS_END
 
 /* CPS1 games with 4 players and 2 buttons each */
-static INPUT_PORTS_START( cps1_4players )
+INPUT_PORTS_START( cps1_4players )
 	PORT_INCLUDE( cps1_3players )
 
 	PORT_START("IN3")      /* Player 4 */
@@ -622,7 +535,7 @@ static INPUT_PORTS_START( cps1_4players )
 INPUT_PORTS_END
 
 /* CPS1 games with 2 players and 6 buttons each */
-static INPUT_PORTS_START( cps1_6b)
+INPUT_PORTS_START( cps1_6b)
 	PORT_INCLUDE( cps1_3b)
 
 	PORT_MODIFY("IN1")
@@ -644,7 +557,7 @@ static INPUT_PORTS_START( cps1_6b)
 INPUT_PORTS_END
 
 /* CPS1 quiz games */
-static INPUT_PORTS_START( cps1_quiz )
+INPUT_PORTS_START( cps1_quiz )
 	PORT_INCLUDE( cps1_3b )
 
 	PORT_MODIFY("IN1")  /* no joystick and 4th button */
@@ -661,7 +574,7 @@ static INPUT_PORTS_START( cps1_quiz )
 INPUT_PORTS_END
 
 
-static INPUT_PORTS_START( forgottn )
+INPUT_PORTS_START( forgottn )
 	PORT_INCLUDE( cps1_1b )
 
 	PORT_MODIFY("IN0")
@@ -703,7 +616,7 @@ static INPUT_PORTS_START( forgottn )
 	PORT_BIT( 0x0fff, 0x0000, IPT_DIAL ) PORT_SENSITIVITY(100) PORT_KEYDELTA(20) PORT_RESET PORT_CODE_DEC(KEYCODE_N) PORT_CODE_INC(KEYCODE_M) PORT_PLAYER(2)
 INPUT_PORTS_END
 
-static INPUT_PORTS_START( forgottnj ) // Where's the Demo Sound????
+INPUT_PORTS_START( forgottnj ) // Where's the Demo Sound????
 	PORT_INCLUDE( cps1_1b )
 
 	PORT_MODIFY("IN0")
@@ -767,7 +680,7 @@ static INPUT_PORTS_START( forgottnj ) // Where's the Demo Sound????
 	PORT_BIT( 0x0fff, 0x0000, IPT_DIAL ) PORT_SENSITIVITY(100) PORT_KEYDELTA(20) PORT_CODE_DEC(KEYCODE_N) PORT_CODE_INC(KEYCODE_M) PORT_PLAYER(2)
 INPUT_PORTS_END
 
-static INPUT_PORTS_START( ghouls )
+INPUT_PORTS_START( ghouls )
 	PORT_INCLUDE( cps1_2b_4way )
 	/* Service1 doesn't give any credit */
 
@@ -822,7 +735,7 @@ INPUT_PORTS_END
 
 /* Same as 'ghouls' but additional "Freeze" Dip Switch, different "Lives" Dip Switch,
    and LOTS of "debug" features (read the notes to know how to activate them) */
-static INPUT_PORTS_START( ghoulsu )
+INPUT_PORTS_START( ghoulsu )
 	PORT_INCLUDE( ghouls )
 
 	PORT_MODIFY("DSWC")
@@ -926,7 +839,7 @@ static INPUT_PORTS_START( ghoulsu )
 INPUT_PORTS_END
 
 /* Same as 'ghouls' but additional "Freeze" Dip Switch */
-static INPUT_PORTS_START( daimakai )
+INPUT_PORTS_START( daimakai )
 	PORT_INCLUDE(ghouls)
 
 	PORT_MODIFY("DSWB")
@@ -936,7 +849,7 @@ static INPUT_PORTS_START( daimakai )
 INPUT_PORTS_END
 
 /* "Debug" features to be implemented */
-static INPUT_PORTS_START( strider )
+INPUT_PORTS_START( strider )
 	PORT_INCLUDE( cps1_3b )
 
 	PORT_START("DSWA")
@@ -1010,7 +923,7 @@ INPUT_PORTS_END
 
 /* Same as 'strider' but additional "2 Coins to Start, 1 to Continue" Dip Switch */
 /* "Debug" features to be implemented */
-static INPUT_PORTS_START( stridrua )
+INPUT_PORTS_START( stridrua )
 	PORT_INCLUDE( strider )
 
 	PORT_MODIFY("DSWB")
@@ -1022,7 +935,7 @@ static INPUT_PORTS_START( stridrua )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
 INPUT_PORTS_END
 
-static INPUT_PORTS_START( dynwar )
+INPUT_PORTS_START( dynwar )
 	PORT_INCLUDE( cps1_3b )
 
 	PORT_START("DSWC")
@@ -1066,7 +979,7 @@ static INPUT_PORTS_START( dynwar )
 INPUT_PORTS_END
 
 /* Read the notes to know how to activate the "debug" features */
-static INPUT_PORTS_START( willow )
+INPUT_PORTS_START( willow )
 	PORT_INCLUDE( cps1_3b )
 
 	PORT_MODIFY("IN0")
@@ -1213,7 +1126,7 @@ static INPUT_PORTS_START( willow )
 INPUT_PORTS_END
 
 /* To enable extra choices in the "test mode", you must press "Coin 1" ('5') AND "Service Mode" ('F2') */
-static INPUT_PORTS_START( unsquad )
+INPUT_PORTS_START( unsquad )
 	PORT_INCLUDE( cps1_3b )
 
 	PORT_MODIFY("IN0")
@@ -1262,7 +1175,7 @@ INPUT_PORTS_END
 
 /* To enable other choices in the "test mode", you must press ("P1 Button 1" ('Ctrl')
    or "P1 Button 2" ('Alt')) when "Service Mode" is ON */
-static INPUT_PORTS_START( ffight )
+INPUT_PORTS_START( ffight )
 	PORT_INCLUDE( cps1_3b )
 
 	PORT_MODIFY("IN1")
@@ -1324,7 +1237,7 @@ static INPUT_PORTS_START( ffight )
 	PORT_DIPSETTING(    0x00, DEF_STR( Test ) )
 INPUT_PORTS_END
 
-static INPUT_PORTS_START( 1941 )
+INPUT_PORTS_START( 1941 )
 	PORT_INCLUDE( cps1_2b )
 
 	PORT_START("DSWA")
@@ -1375,7 +1288,7 @@ static INPUT_PORTS_START( 1941 )
 	PORT_DIPSETTING(    0x00, DEF_STR( Test ) )
 INPUT_PORTS_END
 
-static INPUT_PORTS_START( mercs )
+INPUT_PORTS_START( mercs )
 	PORT_INCLUDE( cps1_3players )
 
 	PORT_MODIFY("IN0")
@@ -1488,7 +1401,7 @@ INPUT_PORTS_END
      - code at 0x019b62 ('msword' and 'mswordr1'), 0x019bde ('mswordu') or 0x019c26 ('mswordj') : unknown effect
      - code at 0x01c322 ('msword' and 'mswordr1'), 0x01c39e ('mswordu') or 0x01c3e0 ('mswordj') : unknown effect
    These features are not available because of the 'bra' instruction after the test of bit 7. */
-static INPUT_PORTS_START( msword )
+INPUT_PORTS_START( msword )
 	PORT_INCLUDE( cps1_3b )
 
 	PORT_MODIFY("IN0")
@@ -1551,7 +1464,7 @@ static INPUT_PORTS_START( msword )
 	PORT_DIPSETTING(    0x00, DEF_STR( Test ) )
 INPUT_PORTS_END
 
-static INPUT_PORTS_START( cawing )
+INPUT_PORTS_START( cawing )
 	PORT_INCLUDE( cps1_3b )
 
 	PORT_MODIFY("IN0")
@@ -1607,7 +1520,7 @@ static INPUT_PORTS_START( cawing )
 INPUT_PORTS_END
 
 /* "Debug" features to be implemented */
-static INPUT_PORTS_START( nemo )
+INPUT_PORTS_START( nemo )
 	PORT_INCLUDE( cps1_3b )
 
 	PORT_MODIFY("IN0")
@@ -1703,7 +1616,7 @@ INPUT_PORTS_START( sf2 )
 INPUT_PORTS_END
 
 /* Needs further checking */
-static INPUT_PORTS_START( sf2j )
+INPUT_PORTS_START( sf2j )
 	PORT_INCLUDE( sf2 )
 
 	PORT_MODIFY("DSWB")
@@ -1713,7 +1626,7 @@ static INPUT_PORTS_START( sf2j )
 INPUT_PORTS_END
 
 /* Same as sf2j but options are inverted. Default position here is 2 Credits for versus play */
-static INPUT_PORTS_START( sf2cej )
+INPUT_PORTS_START( sf2cej )
 	PORT_INCLUDE( sf2 )
 
 	PORT_MODIFY("DSWB")
@@ -1722,7 +1635,7 @@ static INPUT_PORTS_START( sf2cej )
 	PORT_DIPSETTING(    0x00, "1 Credit/No Continue" )  // 1 Credit for versus play, and "Here comes a new challenger" option is disabled
 INPUT_PORTS_END
 
-static INPUT_PORTS_START( sf2rb )
+INPUT_PORTS_START( sf2rb )
 	PORT_INCLUDE( sf2 )
 
 	PORT_MODIFY("DSWB")
@@ -1750,7 +1663,7 @@ static INPUT_PORTS_START( sf2rb )
 	PORT_DIPSETTING(    0x00, "Zigzag" )
 INPUT_PORTS_END
 
-static INPUT_PORTS_START( sf2level )
+INPUT_PORTS_START( sf2level )
 	PORT_INCLUDE( sf2 )
 
 	PORT_MODIFY("DSWB")
@@ -1773,7 +1686,7 @@ static INPUT_PORTS_START( sf2level )
 	PORT_DIPSETTING(    0x00, "15" )
 INPUT_PORTS_END
 
-static INPUT_PORTS_START( sf2m2 )
+INPUT_PORTS_START( sf2m2 )
 	PORT_INCLUDE( sf2 )
 
 	PORT_MODIFY("DSWB")
@@ -1782,7 +1695,7 @@ static INPUT_PORTS_START( sf2m2 )
 	PORT_DIPSETTING(    0x00, DEF_STR ( High ) )
 INPUT_PORTS_END
 
-static INPUT_PORTS_START( sf2m4 )
+INPUT_PORTS_START( sf2m4 )
 	PORT_INCLUDE( sf2 )
 
 	PORT_MODIFY("DSWB")
@@ -1792,7 +1705,7 @@ static INPUT_PORTS_START( sf2m4 )
 INPUT_PORTS_END
 
 /* SWB.4, SWB.5 and SWB.6 need to be enabled simultaneously for turbo mode */
-static INPUT_PORTS_START( sf2amf )
+INPUT_PORTS_START( sf2amf )
 	PORT_INCLUDE( sf2 )
 
 	PORT_MODIFY("DSWB")
@@ -1808,7 +1721,7 @@ static INPUT_PORTS_START( sf2amf )
 INPUT_PORTS_END
 
 /* SWB.6 enables turbo mode, SWB.4 and SWB.5 sets the speed */
-static INPUT_PORTS_START( sf2amfx )
+INPUT_PORTS_START( sf2amfx )
 	PORT_INCLUDE( sf2 )
 
 	PORT_MODIFY("DSWB")
@@ -1822,7 +1735,7 @@ static INPUT_PORTS_START( sf2amfx )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )   // the speed set by SWB.4 and SWB.5
 INPUT_PORTS_END
 
-static INPUT_PORTS_START( sf2accp2 )
+INPUT_PORTS_START( sf2accp2 )
 	PORT_INCLUDE( sf2 )
 
 	PORT_MODIFY("DSWA")
@@ -1867,7 +1780,7 @@ INPUT_PORTS_START( sf2bhh )
 	PORT_DIPSETTING(    0x00, DEF_STR( On ) )
 INPUT_PORTS_END
 
-static INPUT_PORTS_START( 3wonders )
+INPUT_PORTS_START( 3wonders )
 	PORT_INCLUDE( cps1_3b )
 
 	PORT_MODIFY("IN0")
@@ -1933,7 +1846,7 @@ static INPUT_PORTS_START( 3wonders )
 	PORT_DIPSETTING(    0x00, DEF_STR( Test ) )
 INPUT_PORTS_END
 
-static INPUT_PORTS_START( kod )
+INPUT_PORTS_START( kod )
 	PORT_INCLUDE( cps1_3players )
 
 	PORT_MODIFY("IN0")
@@ -1995,7 +1908,7 @@ INPUT_PORTS_END
 
 /* Needs further checking
    Same as kod but different "Bonus_life" values */
-static INPUT_PORTS_START( kodr1 )
+INPUT_PORTS_START( kodr1 )
 	PORT_INCLUDE( kod )
 
 	PORT_MODIFY("DSWB")
@@ -2190,7 +2103,7 @@ INPUT_PORTS_START( varth )
 INPUT_PORTS_END
 
 /* Needs further checking */
-static INPUT_PORTS_START( cworld2j )
+INPUT_PORTS_START( cworld2j )
 	PORT_INCLUDE( cps1_quiz )
 
 	PORT_MODIFY("IN0")
@@ -2314,7 +2227,7 @@ INPUT_PORTS_START( dino )
 INPUT_PORTS_END
 
 
-static INPUT_PORTS_START( dinoh )
+INPUT_PORTS_START( dinoh )
 	PORT_INCLUDE( dino )
 
 	PORT_MODIFY("DSWA")
@@ -2442,7 +2355,7 @@ INPUT_PORTS_START( punisher )
 INPUT_PORTS_END
 
 
-static INPUT_PORTS_START( punisherbz )
+INPUT_PORTS_START( punisherbz )
 	PORT_INCLUDE( punisher )
 
 	PORT_MODIFY("DSWA")
@@ -2542,7 +2455,7 @@ INPUT_PORTS_START( slammast )
 INPUT_PORTS_END
 
 /* Needs further checking */
-static INPUT_PORTS_START( pnickj )
+INPUT_PORTS_START( pnickj )
 	PORT_INCLUDE( cps1_3b )
 
 	PORT_MODIFY("IN0")
@@ -2589,7 +2502,7 @@ static INPUT_PORTS_START( pnickj )
 INPUT_PORTS_END
 
 /* Needs further checking */
-static INPUT_PORTS_START( qad )
+INPUT_PORTS_START( qad )
 	PORT_INCLUDE( cps1_quiz )
 
 	PORT_MODIFY("IN0")
@@ -2657,7 +2570,7 @@ static INPUT_PORTS_START( qad )
 INPUT_PORTS_END
 
 /* Needs further checking */
-static INPUT_PORTS_START( qadjr )
+INPUT_PORTS_START( qadjr )
 	PORT_INCLUDE( qad )
 
 	PORT_MODIFY("DSWB")
@@ -2690,7 +2603,7 @@ static INPUT_PORTS_START( qadjr )
 INPUT_PORTS_END
 
 /* Needs further checking */
-static INPUT_PORTS_START( qtono2j )
+INPUT_PORTS_START( qtono2j )
 	PORT_INCLUDE( cps1_quiz )
 
 	PORT_MODIFY("IN0")
@@ -2752,7 +2665,7 @@ static INPUT_PORTS_START( qtono2j )
 INPUT_PORTS_END
 
 /* Needs further checking */
-static INPUT_PORTS_START( pang3 )
+INPUT_PORTS_START( pang3 )
 	// Though service mode shows diagonal inputs, the flyer and manual both specify 4-way joysticks
 	PORT_INCLUDE( cps1_2b_4way )
 
@@ -2792,7 +2705,7 @@ static INPUT_PORTS_START( pang3 )
 INPUT_PORTS_END
 
 /* Needs further checking */
-static INPUT_PORTS_START( pang3b )
+INPUT_PORTS_START( pang3b )
 	PORT_INCLUDE( pang3 )
 
 	PORT_MODIFY("DSWC")
@@ -2809,7 +2722,7 @@ static INPUT_PORTS_START( pang3b )
 INPUT_PORTS_END
 
 /* The bootleggers hacked main code (@ 0x300 and 0xe0000) to use dip switches instead of the usual pang3 93C46 serial EPROM */
-static INPUT_PORTS_START( pang3b4 )
+INPUT_PORTS_START( pang3b4 )
 	// Though service mode shows diagonal inputs, the flyer and manual both specify 4-way joysticks
 	PORT_INCLUDE( cps1_2b_4way )
 
@@ -2873,7 +2786,7 @@ static INPUT_PORTS_START( pang3b4 )
 INPUT_PORTS_END
 
 // Note: if you have service mode stuck then start button doesn't get recognized on title screen.
-static INPUT_PORTS_START( gulunpa )
+INPUT_PORTS_START( gulunpa )
 	PORT_INCLUDE( cps1_2b )
 
 	PORT_START("DSWA")
@@ -2956,7 +2869,7 @@ static INPUT_PORTS_START( gulunpa )
 INPUT_PORTS_END
 
 /* Needs further checking */
-static INPUT_PORTS_START( megaman )
+INPUT_PORTS_START( megaman )
 	PORT_INCLUDE( cps1_3b )
 
 	PORT_MODIFY("IN0")
@@ -3030,14 +2943,14 @@ INPUT_PORTS_END
 
 /* Needs further checking */
 /* Same as 'megaman' but no "Voice" Dip Switch */
-static INPUT_PORTS_START( rockmanj )
+INPUT_PORTS_START( rockmanj )
 	PORT_INCLUDE(megaman)
 
 	PORT_MODIFY("DSWB")
 	PORT_DIPUNKNOWN_DIPLOC( 0x40, 0x40, "SW(B):7" )
 INPUT_PORTS_END
 
-static INPUT_PORTS_START( wofhfh )
+INPUT_PORTS_START( wofhfh )
 	PORT_INCLUDE( wof )
 
 	PORT_MODIFY("DSWA")
@@ -3085,7 +2998,7 @@ static INPUT_PORTS_START( wofhfh )
 	PORT_BIT( 0x40, IP_ACTIVE_LOW, IPT_COIN3 ) PORT_NAME("Coin 3 (P3 Button 3 in-game)")
 INPUT_PORTS_END
 
-static INPUT_PORTS_START( ganbare )
+INPUT_PORTS_START( ganbare )
 	PORT_START("IN0")
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_COIN1 )
 	PORT_BIT( 0x02, IP_ACTIVE_LOW, IPT_COIN2 ) /* definitely read here in test mode, coin lock prevents it though */
@@ -3174,7 +3087,7 @@ static INPUT_PORTS_START( ganbare )
 INPUT_PORTS_END
 
 
-static INPUT_PORTS_START( sfzch )
+INPUT_PORTS_START( sfzch )
 	PORT_START("IN0")     /* IN0 */
 	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_BUTTON5) PORT_PLAYER(1)
 	PORT_BIT( 0x02, IP_ACTIVE_LOW, IPT_BUTTON5) PORT_PLAYER(2)
@@ -3233,7 +3146,7 @@ static INPUT_PORTS_START( sfzch )
 
 INPUT_PORTS_END
 
-static INPUT_PORTS_START( wofch )
+INPUT_PORTS_START( wofch )
 	PORT_INCLUDE( sfzch )
 
 	PORT_START( "EEPROMIN" )
@@ -3245,7 +3158,7 @@ static INPUT_PORTS_START( wofch )
 	PORT_BIT( 0x80, IP_ACTIVE_HIGH, IPT_OUTPUT ) PORT_WRITE_LINE_DEVICE_MEMBER("eeprom", FUNC(eeprom_serial_93cxx_device::cs_write))
 INPUT_PORTS_END
 
-static INPUT_PORTS_START( pokonyan )
+INPUT_PORTS_START( pokonyan )
 	PORT_INCLUDE( cps1_3b )
 
 	PORT_START("DSWA")
@@ -3556,7 +3469,6 @@ void cps_state::varthb3(machine_config &config)
 
 ***************************************************************************/
 
-#define CODE_SIZE 0x400000
 
 /* B-Board 88621B-2 */
 ROM_START( forgottn )
@@ -12178,5 +12090,4 @@ CONS( 1995, sfach,  sfzch, 0, cps1_12MHz, sfzch, cps_state, init_cps1, "Capcom",
 CONS( 1995, sfzbch, sfzch, 0, cps1_12MHz, sfzch, cps_state, init_cps1, "Capcom", "Street Fighter Zero (CPS Changer, Brazil 950727)", MACHINE_SUPPORTS_SAVE )
 
 // Ken Sei Mogura: Street Fighter II - see kenseim.c
-// HBMAME
-#include "cps1mis.cpp"
+

@@ -36,6 +36,7 @@ Naming:
  - It says FREE PLAY instead of INSERT COIN
 
 *******************************************************************************************************************/
+#include "cps1.h"
 
 void cps_state::dinoh_sound_command_w(u16 data)
 {
@@ -1558,7 +1559,7 @@ void cps_state::init_sk2h31()
 	init_cps1();
 }
 
-static INPUT_PORTS_START( ffightae )
+INPUT_PORTS_START( ffightae )
 	PORT_INCLUDE( cps1_3players )
 
 	PORT_MODIFY("IN1")
