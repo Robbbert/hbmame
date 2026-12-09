@@ -5,12 +5,12 @@ on:
     paths:
     - '.github/workflows/**'
     - 'src/devices/**.h'
-    - 'src/mame/**.h'
+    - 'src/hbmame/**.h'
   pull_request:
     paths:
     - '.github/workflows/**'
     - 'src/devices/**.h'
-    - 'src/mame/**.h'
+    - 'src/hbmame/**.h'
 
 permissions:
   contents: read
@@ -23,4 +23,4 @@ jobs:
       with:
         fetch-depth: 0
     - name: Validate
-      run: python3 scripts/build/check_include_guards.py src/devices src/mame
+      run: python3 scripts/build/check_include_guards.py src/devices src/hbmame
