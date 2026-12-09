@@ -71,6 +71,8 @@ Updated Games
 - [vhunt2s01]           Night Warriors 2: Darkstalkers Revenge (970929J, English, 2026-12-07)
 - [vsav2s04]            Vampire Savior 2: The Lord of Vampire (970913J, English, 2026-12-07)
 - [vsavru]              Vampire Savior: The Lord of Vampire (970519U, English Restoration, 2026-12-07)
+- [vsavs01]             Vampire Savior Arrange (970519J, English, 2026-12-07)
+- [vsavs02]             Vampire Savior Arrange (970519J, 2026-12-07)
 - [xmvsfex]             X-Men Vs. Street Fighter EX (USA, 2026-11-29)
 - [xmvsfexj]            X-Men Vs. Street Fighter EX (Japan, 2026-11-29)
 - [yosaku]              Yosaku
