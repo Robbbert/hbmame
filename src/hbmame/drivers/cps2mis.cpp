@@ -5617,8 +5617,8 @@ ROM_END
 ***************************************/
 ROM_START( vhunt2s01 )
 	ROM_REGION( CODE_SIZE, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "c75s01.p1", 0x000000, 0x80000, CRC(1d20cdec) SHA1(34199a1a9b6ae759c2d8f06886c76ad05e6a389a) )
-	ROM_LOAD16_WORD_SWAP( "c75s01.p2", 0x080000, 0x80000, CRC(15206969) SHA1(94368127ea33bb3c3db4983713df8ab747c8ab92) )
+	ROM_LOAD16_WORD_SWAP( "c75s01.p1", 0x000000, 0x80000, CRC(ab14a9a1) SHA1(cc35ca98ea8707852d5e3a7c717be6330735be31) )
+	ROM_LOAD16_WORD_SWAP( "c75s01.p2", 0x080000, 0x80000, CRC(767452c0) SHA1(56a4896a2f32f4f68a03d84e529978341727b7b6) )
 	ROM_LOAD16_WORD_SWAP( "c75.p3",  0x100000, 0x80000, CRC(de34f624) SHA1(60bbbd1765e76839b01c38765da2368c5188ec61) )
 	ROM_LOAD16_WORD_SWAP( "c75.p4",  0x180000, 0x80000, CRC(6a3b9897) SHA1(4f3b37004db8a3d3dde709b51c94c392615134b5) )
 	ROM_LOAD16_WORD_SWAP( "c75.p5",  0x200000, 0x80000, CRC(b021c029) SHA1(de4299197600608e83fe50775e3f352f5add844d) )
@@ -9010,7 +9010,7 @@ GAME( 2015, suicide2,   suicide,  dead_cps2, cps2_2p2b, cps2_state, init_cps2, R
 // Night Warriors: Darkstalkers' Revenge
 GAME( 2026, nwarrru,    nwarr,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Night Warriors: Darkstalkers' Revenge (950316U, English Restoration, 2026-12-01)", MACHINE_SUPPORTS_SAVE )
 // Vampire Hunter 2 Darkstalkers Revenge
-GAME( 2026, vhunt2s01,  vhunt2,   cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Night Warriors 2: Darkstalkers Revenge (970929J, English, 2026-10-11)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, vhunt2s01,  vhunt2,   cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Night Warriors 2: Darkstalkers Revenge (970929J, English, 2026-12-07)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, vhunt2s02,  vhunt2,   cps2plus_16, cps2_2p6b, cps2plus_state, init_cps2plus, ROT0, "strygo", "Night Warriors 2 Arrange (970929J, English, 2026-11-14)", 0 )
 GAME( 2026, vhunt2s03,  vhunt2,   cps2plus_16, cps2_2p6b, cps2plus_state, init_cps2plus, ROT0, "strygo", "Vampire Hunter 2 Arrange (970929J, 2026-11-14)", 0 )
 // Vampire Savior The Lord of Vampire
