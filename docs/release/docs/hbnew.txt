@@ -27,6 +27,11 @@ New Games
 - [psychosn]            Psycho Soldier (Neo-Geo port, v0.1.1)
 - [pulirulan]           PuLiRuLa (Neo-Geo port, v0.2.4)
 - [rastann]             Rastan (Neo-Geo port, v1.0.4)
+- [sd_blazstarx]        Blazing Star X
+- [sd_lresortx]         Last Resort X
+- [sd_pulstarx]         Pulstar X
+- [sd_samsho2x]         Samurai Shodown II X
+- [sd_viewpoinx]        Viewpoint X
 - [sfa3max]             Street Fighter Alpha 3 MAX (060207U, Backport, 2026-11-28)
 - [sfz3dup]             Street Fighter Zero 3 Double Upper (060119J, Backport, 2026-11-28)
 - [ssf2re]              Super Street Fighter II: The New Challengers (931005J, English Restoration, 2026-12-02)

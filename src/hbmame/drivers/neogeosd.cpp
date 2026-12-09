@@ -459,6 +459,12 @@ ROM_START( sd_arena2 ) // #2602
 	ROM_LOAD( "arena2.neo",   0, 0x5c1000, CRC(4bdbeef4) SHA1(7596b8a9f5235ceb162f4c35069dd2c73c8f76e8) )
 ROM_END
 
+ROM_START( sd_blazstarx ) // #0535
+	NEOSD_BASE
+	ROM_REGION( 0x2c41000, "user", 0 )
+	ROM_LOAD( "blazstarx.neo", 0, 0x2c41000, CRC(b3146e6b) SHA1(f1317d15c34cf906602325d7ba488c47f7ffad9e) )
+ROM_END
+
 ROM_START( sd_ffightn ) // #0772
 	NEOSD_BASE
 	ROM_REGION( 0x2141000, "user", 0 )
@@ -469,6 +475,24 @@ ROM_START( sd_kodn ) // #0927
 	NEOSD_BASE
 	ROM_REGION( 0x1641000, "user", 0 )
 	ROM_LOAD( "kodn.neo", 0, 0x1641000, CRC(e59a428a) SHA1(0797a8f8b394e5e3a30e83b5c173e4684c9398c5) ) // v1.5
+ROM_END
+
+ROM_START( sd_lresortx ) // #0527
+	NEOSD_BASE
+	ROM_REGION( 0x841000, "user", 0 )
+	ROM_LOAD( "lresortx.neo", 0, 0x841000, CRC(cc4b08d4) SHA1(60c53ea45600afa285709d3b2b903dcfed45d04e) )
+ROM_END
+
+ROM_START( sd_pulstarx ) // #0536
+	NEOSD_BASE
+	ROM_REGION( 0x4241000, "user", 0 )
+	ROM_LOAD( "pulstarx.neo", 0, 0x4241000, CRC(b22f90b0) SHA1(3f72474efd62ce6eaba640104c64b89ee3752148) )
+ROM_END
+
+ROM_START( sd_samsho2x ) // #0532
+	NEOSD_BASE
+	ROM_REGION( 0x1a41000, "user", 0 )
+	ROM_LOAD( "samsho2x.neo", 0, 0x1a41000, CRC(e5ae8cf2) SHA1(bcb6c2556667375163ebaf7bd4799fc5b9746462) )
 ROM_END
 
 ROM_START( sd_shadowlf )
@@ -484,14 +508,25 @@ ROM_START( sd_warriorm ) // #0001
 	ROM_LOAD( "warriorm.neo", 0, 0x20ce374, CRC(e1621077) SHA1(6eda351b1a07a08c9978b54abc72c8a3bfe1fa7e) )  // v6
 ROM_END
 
+ROM_START( sd_viewpoinx ) // #053F
+	NEOSD_BASE
+	ROM_REGION( 0x1b41000, "user", 0 )
+	ROM_LOAD( "viewpoinx.neo", 0, 0xb41000, CRC(6148505c) SHA1(25ff55fcb54a2082cb3695f15c6047fbd2034f84) )
+ROM_END
+
 
 } // anonymous namespace
 
 /*    YEAR  NAME          PARENT    MACHINE   INPUT    CLASS         INIT    */
 GAME( 1990, ngneo,        neogeo,   ngneo,    neogeo,  neosd_class,  empty_init,  ROT0, "SNK", "Neo-Geo .neo support", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, sd_arena2,    neogeo,   ngneo,    neogeo,  neosd_class,  init_neosd,  ROT0, "Delarfab", "Arena 2 (v3)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, sd_blazstarx, neogeo,   ngneo,    neogeo,  neosd_class,  init_neosd,  ROT0, "Nasprich", "Blazing Star X", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, sd_ffightn,   neogeo,   ngneo,    neogeo,  neosd_class,  init_neosd,  ROT0, "Vendza", "Final Fight Neo (beta-1.0.1)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, sd_kodn,      neogeo,   ngneo,    neogeo,  neosd_class,  init_neosd,  ROT0, "Teo Tormo", "King of Dragons, the (Neo-Geo port, v1.5)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, sd_lresortx,  neogeo,   ngneo,    neogeo,  neosd_class,  init_neosd,  ROT0, "Nasprich", "Last Resort X", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, sd_pulstarx,  neogeo,   ngneo,    neogeo,  neosd_class,  init_neosd,  ROT0, "Nasprich", "Pulstar X", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, sd_samsho2x,  neogeo,   ngneo,    neogeo,  neosd_class,  init_neosd,  ROT0, "Nasprich", "Samurai Shodown II X", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, sd_shadowlf,  neogeo,   ngneo,    neogeo,  neosd_class,  init_neosd,  ROT0, "Eagle Software", "Shadow League Fighting (v3.1)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, sd_warriorm,  neogeo,   ngneo,    neogeo,  neosd_class,  init_neosd,  ROT0, "NK Home Entertainment", "Warrior Man (v6)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, sd_viewpoinx, neogeo,   ngneo,    neogeo,  neosd_class,  init_neosd,  ROT0, "Nasprich", "Viewpoint X", MACHINE_SUPPORTS_SAVE )
 

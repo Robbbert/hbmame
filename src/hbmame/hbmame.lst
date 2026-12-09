@@ -6596,7 +6596,12 @@ zintrick07     // full music
 @source:neogeosd.cpp
 ngneo                                  // .neo support
 sd_arena2
+sd_blazstarx
 sd_kodn
+sd_lresortx
+sd_pulstarx
+sd_samsho2x
+sd_viewpoinx
 
 @source:neogeo1.cpp
 2020bb01
