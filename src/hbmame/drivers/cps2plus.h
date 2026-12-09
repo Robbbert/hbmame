@@ -45,6 +45,7 @@ private:
 	u32 m_sample_mask = 0x1ffffff; // immutable board configuration
 	u8 m_sound_bank = 0;
 	bool m_extended_sound_rom = false; // immutable ROM-board configuration
+	bool m_sound_rom_1m = false; // 1 MiB sound program: 62 banks
 	bool m_use_dsp = false; // address maps are built before device finders resolve
 
 	void configure(machine_config &config, u8 sample_bits, bool dsp);
