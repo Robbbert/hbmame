@@ -21397,6 +21397,9 @@ hp86b_004
 @source:hp/hp95lx.cpp
 hp95lx
 
+@source:hp/hp150.cpp
+hp150
+
 @source:hp/hp620lx.cpp
 hp620lx
 
@@ -21815,6 +21818,9 @@ fl7_500_gs22
 fl7_500_gs23
 fl7_500_gs24
 fl7_500_gs25
+fl7_500_gs26
+fl7_500_gs27
+fl7_500_gs28
 fl7_1000
 fl7_2000
 fl7_2k16
@@ -45826,7 +45832,9 @@ treacity
 treacity202
 treamary
 trsocean121s
+trsocean206c
 wtrnymph
+wwwest
 xiaoao
 xplan
 xreel
