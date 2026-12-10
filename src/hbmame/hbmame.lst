@@ -6596,11 +6596,18 @@ zintrick07     // full music
 @source:neogeosd.cpp
 ngneo                                  // .neo support
 sd_arena2
+sd_bbusters
 sd_blazstarx
+sd_bublbobl
+sd_ginganin
 sd_kodn
 sd_lresortx
+sd_mechatt
+sd_perfectf
 sd_pulstarx
 sd_samsho2x
+sd_streetsm
+sd_tigeroad
 sd_viewpoinx
 
 @source:neogeo1.cpp
@@ -6698,6 +6705,7 @@ kizuna09
 lans2004s01
 lbowling01
 lresort01
+lresort02
 magdrop3s01
 magdrop3s02
 magdrop3s03

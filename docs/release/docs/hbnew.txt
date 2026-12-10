@@ -12,7 +12,7 @@ New Games
 - [cninjan]             Caveman Ninja (Neo-Geo port, v1.0.3)
 - [cybotsex]            Cyberbots EX (950420U, 2026-12-02)
 - [cybotsexj]           Cyberbots EX (950420J, 2026-12-02)
-- [dkong27]             Donkey Kong (Popeye)
+- [dkong27]             Popeye's Beer Barrel Attack
 - [dstlkex]             Darkstalkers: The Night Warriors EX (940705U, 2026-12-04)
 - [dstlkexj]            Vampire: The Night Warriors EX (940705J, 2026-12-04)
 - [fantzonen]           Fantasy Zone (Neo-Geo port, beta-3)
@@ -20,6 +20,7 @@ New Games
 - [goldnmame]           Golden Poker (MAME tribute edition)
 - [joyjoy03]            Joy Joy Kid Plus
 - [kof2001s54]          Kof2001 (All Rugal, 2026-11-19)
+- [lresort02]           Last Resort ++ (v0.1.1)
 - [mshexj]              Marvel Super Heroes EX (951117J, 2026-11-29)
 - [mshexu]              Marvel Super Heroes EX (951117U, 2026-11-29)
 - [nbajam08]            NBA Jam Tournament Edition 2027
@@ -27,10 +28,16 @@ New Games
 - [psychosn]            Psycho Soldier (Neo-Geo port, v0.1.1)
 - [pulirulan]           PuLiRuLa (Neo-Geo port, v0.2.4)
 - [rastann]             Rastan (Neo-Geo port, v1.0.4)
+- [sd_bbusters]         Beast Busters (Neo-Geo port)
 - [sd_blazstarx]        Blazing Star X
+- [sd_bublbobl]         Bubble Bobble (Neo-Geo port)
+- [sd_ginganin]         Ginga Ninkyouden (Neo-Geo port)
 - [sd_lresortx]         Last Resort X
+- [sd_mechatt]          Mechanized Attack (Neo-Geo port)
+- [sd_perfectf]         Perfect Fighter, the (demo v8)
 - [sd_pulstarx]         Pulstar X
 - [sd_samsho2x]         Samurai Shodown II X
+- [sd_streetsm]         Street Smart (Neo-Geo port)
 - [sd_viewpoinx]        Viewpoint X
 - [sfa3max]             Street Fighter Alpha 3 MAX (060207U, Backport, 2026-11-28)
 - [sfz3dup]             Street Fighter Zero 3 Double Upper (060119J, Backport, 2026-11-28)
@@ -64,7 +71,7 @@ Updated Games
 - [sfzra]               Street Fighter Zero (950727A, English Restoration, 2026-12-01)
 - [sfzrj]               Street Fighter Zero (950727J, English Restoration, 2026-12-01)
 - [snowbrosn]           Snow Bros (Neo-Geo port, v1.4.3)
-- [sotbn]               Shadow of the Beast (Neo-Geo port, v1.0.4)
+- [sotbn]               Shadow of the Beast (Neo-Geo port, v1.0.5)
 - [ssridersn]           Sunset Riders (Neo-Geo port, v1.5.2)
 - [tmntn]               Teenage Mutant Ninja Turtles (Neo-Geo port, v1.2)
 - [vamprest]            Darkstalkers: The Night Warriors (940705U, English Restoration, 2026-12-01)

@@ -2682,7 +2682,7 @@ GAME( 2024, dkong23,   dkong, dkong2b,   dkong,   dkong_state,  empty_init,  ROT
 GAME( 2025, dkong24,   dkong, dkong2b,   dkong,   dkong_state,  empty_init,  ROT270, "Jon Wilson", "Donkey Kong (longtime hack)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, dkong25,   dkong, dkong2b,   dkong,   dkong_state,  empty_init,  ROT270, "Paul Goes", "Donkey Kong (Bowser's Takeover v1.00)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, dkong26,   dkong, dkong2b,   dkong,   dkong_state,  empty_init,  ROT270, "Rev_John", "Donkey Kong (Blue Barrels)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, dkong27,   dkong, dkong2b,   dkong,   dkong_state,  empty_init,  ROT270, "Stuey", "Donkey Kong (Popeye)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, dkong27,   dkong, dkong2b,   dkong,   dkong_state,  empty_init,  ROT270, "Stuey", "Popeye's Beer Barrel Attack", MACHINE_SUPPORTS_SAVE )
 GAME( 2001, dkongpac,  dkong, dkong2b,   dkong,   dkong_state,  empty_init,  ROT270, "Tim Appleton", "Donkey Kong (Pac-man graphics)", MACHINE_SUPPORTS_SAVE )
 GAME( 2004, nadkong,   dkong, dkong2b,   dkong,   dkong_state,  empty_init,  ROT270, "hack", "Naked Donkey Kong", MACHINE_SUPPORTS_SAVE )
 GAME( 2005, dkongex,   dkong, dkong2b,   dkongex, dkong_state,  empty_init,  ROT270, "Jeff Kulczycki", "Donkey Kong Foundry", MACHINE_SUPPORTS_SAVE )

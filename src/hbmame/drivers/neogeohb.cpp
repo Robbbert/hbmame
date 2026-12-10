@@ -259,8 +259,8 @@ NUM GAME YEAR COMPANY                 TITLE
 549 0F7A 2026 ShinobiZ                Shadow Dancer (port) (https://shinobiz72.itch.io/)
 550 0A01 2026 Bendk97                 Sunset Riders (port) (https://bendk97.itch.io/)
 551 0539 2026 Happy-Ferret            Paprium (Vertical Slice) (port) (https://neoprium.itch.io)
-552 2610 2026 TheSEGAshop             1st Defence: The Final Upgrade (https://thesegashop.itch.io)
-553 0DE5 2026 TheSEGAshop             Veil Riot (https://thesegashop.itch.io)
+552 2610 2026 TSS Homebrew Studios    1st Defence: The Final Upgrade (https://tss-homebrew-studios.itch.io)
+553 0DE5 2026 TSS Homebrew Studios    Veil Riot (https://tss-homebrew-studios.itch.io)
 554 0539 2026 Happy-Ferret            Cheshire 4 Console (https://happy-ferret.itch.io)
 555 0772 2026 Vendza                  Final Fight Neo (https://vendza.itch.io)
 556 7777 2026 Neofid Studios          Demons of Asteborg DX (https://neofidstudios.itch.io/demons-of-asteborg-dx)
@@ -2849,11 +2849,11 @@ ROM_START( sgz ) // demo
 ROM_END
 
 
-// 540: Shadow of the Beast (v1.0.4) port by Bendk97
+// 540: Shadow of the Beast (v1.0.5) port by Bendk97
 // Cheat menu: At the title screen press one at a time: B C D C B
 ROM_START( sotbn )
 	ROM_REGION( 0x500000, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "540.p1", 0x000000, 0x100000, CRC(2bb21ec3) SHA1(01b4e09d01ff089996fc8806c79f2580d7fddbb1) )
+	ROM_LOAD16_WORD_SWAP( "540.p1", 0x000000, 0x100000, CRC(f09a1641) SHA1(0effec2ed600703257e238e5ed269c8c7dbda31a) )
 	ROM_LOAD16_WORD_SWAP( "540.p2", 0x100000, 0x400000, CRC(2e7a9d52) SHA1(65fdf1545f2d0f6a13dd33299754831957251235) )
 
 	NEO_SFIX_128K( "540.s1", CRC(195de445) SHA1(e56db25d0d8367d64db949585a513f48f97dd6e7) )
@@ -2864,8 +2864,8 @@ ROM_START( sotbn )
 	ROM_LOAD( "540.v1", 0, 0x1000000, CRC(92292c8f) SHA1(167c707d1ddd249facada278865d157f0baaa188) )
 
 	ROM_REGION( 0x400000, "sprites", 0 )
-	ROM_LOAD16_BYTE( "540.c1", 0, 0x200000, CRC(0bfd1c12) SHA1(ada59dbfef1253f8ec7353541fe671ef3cdf04f6) )
-	ROM_LOAD16_BYTE( "540.c2", 1, 0x200000, CRC(10b58c2f) SHA1(4564495b06a0f5fee1ee8f9b2e708cc760e7dd9f) )
+	ROM_LOAD16_BYTE( "540.c1", 0, 0x200000, CRC(48bfa0bf) SHA1(d04f0fddd756e93fd6ce9455bb24ff492086b082) )
+	ROM_LOAD16_BYTE( "540.c2", 1, 0x200000, CRC(e2079f79) SHA1(469411a7091781fc4a3469182cd4d9cb0e506d1e) )
 ROM_END
 
 
@@ -3079,7 +3079,7 @@ ROM_START( paprium )
 ROM_END
 
 
-// 552: 1st Defence by The SEGA shop
+// 552: 1st Defence by TSS Homebrew Studios
 ROM_START( 1stdef )
 	ROM_REGION( 0x200000, "maincpu", 0 )
 	ROM_LOAD16_WORD_SWAP( "552.p1", 0, 0x100000, CRC(dc0235df) SHA1(5b592b65cd3d6494e3cfe1499ecf5e9b7ec2a6e3) )
@@ -3098,7 +3098,7 @@ ROM_START( 1stdef )
 ROM_END
 
 
-// 553: Veil Riot by The SEGA shop
+// 553: Veil Riot by TSS Homebrew Studios
 ROM_START( veilriot )
 	ROM_REGION( 0x200000, "maincpu", 0 )
 	ROM_LOAD16_WORD_SWAP( "553.p1", 0, 0x80000, CRC(ffc48e0f) SHA1(a96e19545227ec9bfd3e6cd55d33774296ab1e3a) )
@@ -4727,7 +4727,7 @@ GAME( 2026, rtypen,       neogeo,   neogeo,          neogeo,  neogeo_state, init
 GAME( 2026, shdancern,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "ShinobiZ", "Shadow Dancer (Neo-Geo port)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, smbn,         neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Sabino", "Super Mario Bros.", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, snowbrosn,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Snow Bros (Neo-Geo port, v1.4.3)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, sotbn,        neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Shadow of the Beast (Neo-Geo port, v1.0.4)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, sotbn,        neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Shadow of the Beast (Neo-Geo port, v1.0.5)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, ssodan,       neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Sword of Sodan (Neo-Geo port, beta-0.5)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, ssridersn,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Sunset Riders (Neo-Geo port, v1.5.2)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, thunderxn,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Saebaryo", "Thunder Cross (Neo-Geo port, 2026-11-14)", MACHINE_SUPPORTS_SAVE )
@@ -4745,7 +4745,7 @@ GAME( 2025, xeviousn04,   xeviousn, neogeo,          neogeo,  neogeo_state, init
 GAME( 2026, xeviousn05,   xeviousn, neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT270, "pierpa86", "Xevious (Neo-Geo port, gfx fix)", MACHINE_SUPPORTS_SAVE )
 
 // homebrew
-GAME( 2026, 1stdef,       neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "The SEGA Shop", "1st Defence: The Last Upgrade", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, 1stdef,       neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "TSS Homebrew Studios", "1st Defence: The Last Upgrade", MACHINE_SUPPORTS_SAVE )
 GAME( 2023, 68kng,        neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Dekadence", "68k Inside intro", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, 7wonders,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Eagle Software", "Seven Wonders Puzzles (v1.0.2)", MACHINE_SUPPORTS_SAVE )
 GAME( 2022, 240ptest,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Dasutin/Artemio", "240p Test Suite v0.95", MACHINE_SUPPORTS_SAVE )
@@ -4881,7 +4881,7 @@ GAME( 2009, tmnti,        neogeo,   neogeo,          neogeo,  neogeo_state, init
 GAME( 2009, tmntia,       tmnti,    neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "[Raregame]", "Teenage Mutant Ninja Turtles (Intro demo v2)", MACHINE_SUPPORTS_SAVE )
 GAME( 2015, twister,      neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Blastar", "Twister in a mirror intro", MACHINE_SUPPORTS_SAVE )
 GAME( 2025, vaporous,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "TTE", "Vaporous intro", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, veilriot,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "The SEGA Shop", "Veil Riot", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, veilriot,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "TSS Homebrew Studios", "Veil Riot", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, violentv,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Balek Corp", "Violent Vengeance: the universe hero (beta 3.28, 2026-02-01)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, warriorm,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "NK Home Entertainment", "Warrior Man (v6)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, wolf3d,       neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Thibaut Lion", "Wolfenstein-3D (Neo-Geo port, v1.2.1)", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_GRAPHICS | MACHINE_SUPPORTS_SAVE )
