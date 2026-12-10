@@ -12,7 +12,7 @@
     b00000..bfffff are unreachable padding. An 8 MiB set maps neither.
     64 MiB graphics: object-write alias A14 selects the extra 32 MiB;
     scroll attribute bit 9 selects that half after native bank mapping.
-    256 or 512 KiB Z80 program/sequence ROM; up to 32 MiB QSound samples, with the original DSP and Z80 protocol.
+    256 KiB, 512 KiB or 1 MiB Z80 program/sequence ROM; up to 32 MiB QSound samples, with the original DSP and Z80 protocol.
 
     CPU/video clocks, palettes, priorities, object-list format, DSP program,
     sound voices and digital volume remain those of CPS-2. HLE and DSP are
@@ -115,17 +115,18 @@ void cps2plus_state::sound_banksw_w(u8 data)
 		qsound_banksw_w(data);
 		return;
 	}
-	// Bank 0 begins at linear ROM offset 0x8000. Banks 30/31 are
-	// unpopulated: decode them to bank 0, never wrap into fixed code.
-	u8 const selected = data & 0x1f;
-	m_sound_bank = selected < 30 ? selected : 0;
+	// Bank 0 begins at linear ROM offset 0x8000. Banks 30/31 (512 KiB)
+	// or 62/63 (1 MiB) are unpopulated: decode them to bank 0, never wrap
+	// into fixed code.
+	u8 const selected = data & (m_sound_rom_1m ? 0x3f : 0x1f);
+	m_sound_bank = selected < (m_sound_rom_1m ? 62 : 30) ? selected : 0;
 	membank("bank1")->set_entry(m_sound_bank);
 }
 
 u8 cps2plus_state::sound_status_r()
 {
 	u8 const status = m_use_dsp ? m_qsound_dsp->qsound_r() : m_qsound->qsound_r();
-	return m_extended_sound_rom ? (status & 0x80) | 0x60 | m_sound_bank : status;
+	return m_extended_sound_rom ? (status & 0x80) | (m_sound_rom_1m ? 0x40 : 0x60) | m_sound_bank : status;
 }
 
 void cps2plus_state::object_w(int window, u8 extension, offs_t offset, u16 data, u16 mem_mask)
@@ -199,12 +200,13 @@ MACHINE_START_MEMBER(cps2plus_state, cps2plus)
 	}
 	u32 const sound_bytes = memregion("audiocpu")->bytes();
 	// MAME's standard 0x50000 region includes the 0x8000 loading gap.
-	// The expanded board has exactly 0x80000 linear bytes plus that gap.
-	if (sound_bytes != QSOUND_SIZE && sound_bytes != 0x88000)
-		fatalerror("cps2plus: expected standard or 512 KiB sound ROM layout\n");
-	m_extended_sound_rom = sound_bytes == 0x88000;
+	// The expanded boards have exactly 0x80000 or 0x100000 linear bytes plus that gap.
+	if (sound_bytes != QSOUND_SIZE && sound_bytes != 0x88000 && sound_bytes != 0x108000)
+		fatalerror("cps2plus: expected standard, 512 KiB or 1 MiB sound ROM layout\n");
+	m_extended_sound_rom = sound_bytes != QSOUND_SIZE;
+	m_sound_rom_1m = sound_bytes == 0x108000;
 	if (m_extended_sound_rom)
-		membank("bank1")->configure_entries(0, 30, memregion("audiocpu")->base() + 0x10000, 0x4000);
+		membank("bank1")->configure_entries(0, m_sound_rom_1m ? 62 : 30, memregion("audiocpu")->base() + 0x10000, 0x4000);
 	save_item(NAME(m_sound_bank));
 	if (m_gfxdecode->gfx(2)->elements() != GRAPHICS_SIZE / OBJECT_TILE_BYTES)
 		fatalerror("cps2plus: graphics decode must expose 64 MiB\n");
