@@ -2593,11 +2593,11 @@ ROM_START( perfectf )
 ROM_END
 
 
-// 528: Snow Bros (v1.4.3) port by Bendk97
+// 528: Snow Bros (v1.4.4) port by Bendk97
 ROM_START( snowbrosn )
 	ROM_REGION( 0x200000, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "528.p1", 0x000000, 0x100000, CRC(c5c8480f) SHA1(3309c797fa03734aca18878b7786b0cffd30a5cc) )
-	ROM_LOAD16_WORD_SWAP( "528.p2", 0x100000, 0x100000, CRC(70ea4c80) SHA1(c40266a2202a7e20b7f46c3a3cc8c3684cf913cf) )
+	ROM_LOAD16_WORD_SWAP( "528.p1", 0x000000, 0x100000, CRC(7873e664) SHA1(0e9632fb5726f6f19fa080f0b769e3d89c402907) )
+	ROM_LOAD16_WORD_SWAP( "528.p2", 0x100000, 0x100000, CRC(45509b7a) SHA1(007e470dbaac96790518f8e8c889d5dacde9e17d) )
 
 	NEO_SFIX_128K( "528.s1", CRC(68f063f5) SHA1(9ade55f13424db36d525e1f6c2bcffbb6cb3b0f6) )
 
@@ -3341,10 +3341,10 @@ ROM_START( vendettan )
 ROM_END
 
 
-// 565: PuLiRuLa (v0.2.4) port by Bendk97
+// 565: PuLiRuLa (v1.0.0) port by Bendk97
 ROM_START( pulirulan )
 	ROM_REGION( 0x300000, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "565.p1", 0x000000, 0x100000, CRC(97f3a77b) SHA1(9c76729b4631305116736d39e653cde1322c5987) )
+	ROM_LOAD16_WORD_SWAP( "565.p1", 0x000000, 0x100000, CRC(5b140ced) SHA1(d7342f6a7c6b7f1c0ea137834d9bd75a208fadb8) )
 	ROM_LOAD16_WORD_SWAP( "565.p2", 0x100000, 0x200000, CRC(be592de5) SHA1(323487830fcc0911393869e1e87c5ead873f56b5) )
 
 	NEO_SFIX_128K( "565.s1", CRC(62f7d631) SHA1(b5d2b1d18d108f4913ddfc819dae25ee7a679618) )
@@ -3400,10 +3400,10 @@ ROM_START( rastann )
 ROM_END
 
 
-// 568: Psycho Soldier (0.1.1) port by Bendk97
+// 568: Psycho Soldier (1.0.0) port by Bendk97
 ROM_START( psychosn )
 	ROM_REGION( 0x100000, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "568.p1", 0, 0x100000, CRC(e348ba92) SHA1(88a87713fdd94d36587c112571fe35ae2f2bfa15) )
+	ROM_LOAD16_WORD_SWAP( "568.p1", 0, 0x100000, CRC(87a9cfc2) SHA1(88f3596a0bc40f1b5f879dda71a7b03e0496c92e) )
 
 	NEO_SFIX_128K( "568.s1", CRC(c522cdfd) SHA1(11fb2cd3279753724779573e9ac2593e369f64ab) )
 
@@ -4719,14 +4719,14 @@ GAME( 2026, outrunn,      neogeo,   neogeo,          neogeo,  neogeo_state, init
 GAME( 2026, paprium,      neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Happy-Ferret", "Paprium Vertical Slice (Neo-Geo port)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, polepos2n,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Pole Position II (Neo-Geo port, v1.0.2)", MACHINE_SUPPORTS_SAVE )
 //GAME( 2026, prehislen,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "F.C Team", "Prehistoric Isle in 1930 (Neo-Geo port, demo-v2)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, psychosn,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Psycho Soldier (Neo-Geo port, v0.1.1)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, pulirulan,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "PuLiRuLa (Neo-Geo port, v0.2.4)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, psychosn,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Psycho Soldier (Neo-Geo port, v1.0.0)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, pulirulan,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "PuLiRuLa (Neo-Geo port, v1.0.0)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, rastann,      neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Rastan (Neo-Geo port, v1.0.5)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, robocopn,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Teo Tormo", "Robocop (Neo-Geo port, v13)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, rtypen,       neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "R-Type (Neo-Geo port, v1.3.4)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, shdancern,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "ShinobiZ", "Shadow Dancer (Neo-Geo port)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, smbn,         neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Sabino", "Super Mario Bros.", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, snowbrosn,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Snow Bros (Neo-Geo port, v1.4.3)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, snowbrosn,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Snow Bros (Neo-Geo port, v1.4.4)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, sotbn,        neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Shadow of the Beast (Neo-Geo port, v1.0.5)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, ssodan,       neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Sword of Sodan (Neo-Geo port, beta-0.5)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, ssridersn,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Sunset Riders (Neo-Geo port, v1.5.2)", MACHINE_SUPPORTS_SAVE )

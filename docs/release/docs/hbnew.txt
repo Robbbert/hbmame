@@ -8,6 +8,7 @@
 New Games
 ---------------------------------
 - [androdun03]          Andro Dunos (Developer Menu Unlocked)
+- [blazstar03]          Blazing Star ++ (v0.1.0)
 - [bucky01]             Bucky O'Hare (Portuguese)
 - [cninjan]             Caveman Ninja (Neo-Geo port, v1.0.3)
 - [cybotsex]            Cyberbots EX (950420U, 2026-12-02)
@@ -27,8 +28,8 @@ New Games
 - [mshexu]              Marvel Super Heroes EX (951117U, 2026-11-29)
 - [nbajam08]            NBA Jam Tournament Edition 2027
 - [nbajam09]            NBA Jam Tournament Edition Legends
-- [psychosn]            Psycho Soldier (Neo-Geo port, v0.1.1)
-- [pulirulan]           PuLiRuLa (Neo-Geo port, v0.2.4)
+- [psychosn]            Psycho Soldier (Neo-Geo port, v1.0.0)
+- [pulirulan]           PuLiRuLa (Neo-Geo port, v1.0.0)
 - [rastann]             Rastan (Neo-Geo port, v1.0.5)
 - [sd_bbusters]         Beast Busters (Neo-Geo port)
 - [sd_blazstarx]        Blazing Star X
@@ -72,7 +73,7 @@ Updated Games
 - [sfz3up]              Street Fighter Zero 3 Upper (060525J, Backport, 2026-12-10)
 - [sfzra]               Street Fighter Zero (950727A, English Restoration, 2026-12-01)
 - [sfzrj]               Street Fighter Zero (950727J, English Restoration, 2026-12-01)
-- [snowbrosn]           Snow Bros (Neo-Geo port, v1.4.3)
+- [snowbrosn]           Snow Bros (Neo-Geo port, v1.4.4)
 - [sotbn]               Shadow of the Beast (Neo-Geo port, v1.0.5)
 - [ssridersn]           Sunset Riders (Neo-Geo port, v1.5.2)
 - [tmntn]               Teenage Mutant Ninja Turtles (Neo-Geo port, v1.2)
