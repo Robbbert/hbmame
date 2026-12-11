@@ -41,8 +41,8 @@ New Games
 - [sd_samsho2x]         Samurai Shodown II X
 - [sd_streetsm]         Street Smart (Neo-Geo port)
 - [sd_viewpoinx]        Viewpoint X
-- [sfa3max]             Street Fighter Alpha 3 MAX (060207U, Backport, 2026-11-28)
-- [sfz3dup]             Street Fighter Zero 3 Double Upper (060119J, Backport, 2026-11-28)
+- [sfa3max]             Street Fighter Alpha 3 MAX (060207U, Backport, 2026-12-10)
+- [sfz3dup]             Street Fighter Zero 3 Double Upper (060119J, Backport, 2026-12-10)
 - [ssf2re]              Super Street Fighter II: The New Challengers (931005J, English Restoration, 2026-12-02)
 - [ssf2tbre]            Super Street Fighter II: The Tournament Battle (931005J, English Restoration, 2026-12-02)
 - [thunderxn]           Thunder Cross (Neo-Geo port, 2026-11-14)
@@ -66,10 +66,10 @@ Updated Games
 - [rtypen]              R-Type (Neo-Geo port, v1.3.4)
 - [sd_kodn]             King of Dragons, the (Neo-Geo port, v1.5)
 - [sfa3ru]              Street Fighter Alpha 3 (980904J, English Restoration, 2026-11-28)
-- [sfa3up]              Street Fighter Alpha 3 Upper (060613U, Backport, 2026-11-28)
+- [sfa3up]              Street Fighter Alpha 3 Upper (060613U, Backport, 2026-12-10)
 - [sfaru]               Street Fighter Alpha: Warriors' Dreams (950727U, English Restoration, 2026-12-01)
 - [sfz3rj]              Street Fighter Zero 3 (980904J, Japanese Restoration, 2026-11-28)
-- [sfz3up]              Street Fighter Zero 3 Upper (060525J, Backport, 2026-11-28)
+- [sfz3up]              Street Fighter Zero 3 Upper (060525J, Backport, 2026-12-10)
 - [sfzra]               Street Fighter Zero (950727A, English Restoration, 2026-12-01)
 - [sfzrj]               Street Fighter Zero (950727J, English Restoration, 2026-12-01)
 - [snowbrosn]           Snow Bros (Neo-Geo port, v1.4.3)
