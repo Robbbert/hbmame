@@ -3380,10 +3380,10 @@ ROM_START( thunderxn )
 ROM_END
 
 
-// 567: Rastan (1.0.4) port by Bendk97
+// 567: Rastan (1.0.5) port by Bendk97
 ROM_START( rastann )
 	ROM_REGION( 0x200000, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "567.p1", 0x000000, 0x100000, CRC(c6948e6d) SHA1(44bc3bf827a16f3c966deccda67e55e7feb6cf10) )
+	ROM_LOAD16_WORD_SWAP( "567.p1", 0x000000, 0x100000, CRC(b99ffedd) SHA1(cbf1aa8d966453333f6a564f84571b58a7c94487) )
 	ROM_LOAD16_WORD_SWAP( "567.p2", 0x100000, 0x100000, CRC(62ae8d1f) SHA1(b26667627dae93d092e666f6c978b9aec792001e) )
 
 	NEO_SFIX_128K( "567.s1", CRC(fd86bc0c) SHA1(2408485f9fc84e0e12424fc2f0cb2f70eb77bb5c) )
@@ -4721,7 +4721,7 @@ GAME( 2026, polepos2n,    neogeo,   neogeo,          neogeo,  neogeo_state, init
 //GAME( 2026, prehislen,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "F.C Team", "Prehistoric Isle in 1930 (Neo-Geo port, demo-v2)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, psychosn,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Psycho Soldier (Neo-Geo port, v0.1.1)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, pulirulan,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "PuLiRuLa (Neo-Geo port, v0.2.4)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, rastann,      neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Rastan (Neo-Geo port, v1.0.4)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, rastann,      neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Rastan (Neo-Geo port, v1.0.5)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, robocopn,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Teo Tormo", "Robocop (Neo-Geo port, v13)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, rtypen,       neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "R-Type (Neo-Geo port, v1.3.4)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, shdancern,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "ShinobiZ", "Shadow Dancer (Neo-Geo port)", MACHINE_SUPPORTS_SAVE )

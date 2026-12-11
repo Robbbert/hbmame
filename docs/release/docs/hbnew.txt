@@ -29,7 +29,7 @@ New Games
 - [nbajam09]            NBA Jam Tournament Edition Legends
 - [psychosn]            Psycho Soldier (Neo-Geo port, v0.1.1)
 - [pulirulan]           PuLiRuLa (Neo-Geo port, v0.2.4)
-- [rastann]             Rastan (Neo-Geo port, v1.0.4)
+- [rastann]             Rastan (Neo-Geo port, v1.0.5)
 - [sd_bbusters]         Beast Busters (Neo-Geo port)
 - [sd_blazstarx]        Blazing Star X
 - [sd_bublbobl]         Bubble Bobble (Neo-Geo port)
