@@ -3042,10 +3042,10 @@ ROM_START( shdancern )
 ROM_END
 
 
-// 550: Sunset Riders (v1.5.2) port by Bendk97
+// 550: Sunset Riders (v1.6.3) port by Bendk97
 ROM_START( ssridersn )
 	ROM_REGION( 0x200000, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "550.p1", 0, 0x100000, CRC(92377872) SHA1(3624967bf5dabc5265a0269cb6409e13a0f38f0c) )
+	ROM_LOAD16_WORD_SWAP( "550.p1", 0, 0x100000, CRC(e41b819d) SHA1(28575b8a0ebaef3aef1d46e99fb49d0168489ae7) )
 
 	NEO_SFIX_128K( "550.s1", CRC(305c75a8) SHA1(b3a6c3af6a53664b62a3afce6736b62a5e181496) )
 
@@ -3055,8 +3055,8 @@ ROM_START( ssridersn )
 	ROM_LOAD( "550.v1", 0, 0xe00000, CRC(2fcc9c3e) SHA1(b82c3c960702c30bb5769e3ca912f41057c665d6) )
 
 	ROM_REGION( 0x2000000, "sprites", 0 )
-	ROM_LOAD16_BYTE( "550.c1", 0, 0x1000000, CRC(16f04f13) SHA1(f21881c8af88c2c2ba05183a24c7ed63355c9eaa) )
-	ROM_LOAD16_BYTE( "550.c2", 1, 0x1000000, CRC(ac04d0e5) SHA1(58dbfc77505b9329ee54627d2ec14cd33d51ac15) )
+	ROM_LOAD16_BYTE( "550.c1", 0, 0x1000000, CRC(4b1bfa71) SHA1(de0f40a5074731216d496c73430731358e658294) )
+	ROM_LOAD16_BYTE( "550.c2", 1, 0x1000000, CRC(520e8e46) SHA1(e3cde5ac6a726066d8986e2c580eb7e16b4b66b3) )
 ROM_END
 
 
@@ -4729,7 +4729,7 @@ GAME( 2026, smbn,         neogeo,   neogeo,          neogeo,  neogeo_state, init
 GAME( 2026, snowbrosn,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Snow Bros (Neo-Geo port, v1.4.4)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, sotbn,        neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Shadow of the Beast (Neo-Geo port, v1.0.5)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, ssodan,       neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Sword of Sodan (Neo-Geo port, beta-0.5)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, ssridersn,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Sunset Riders (Neo-Geo port, v1.5.2)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, ssridersn,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Sunset Riders (Neo-Geo port, v1.6.3)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, thunderxn,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Saebaryo", "Thunder Cross (Neo-Geo port, 2026-11-14)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, tmntn,        neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Arcade Perfect Ports", "Teenage Mutant Ninja Turtles (Neo-Geo port, v1.2)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, tumblepn,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Tumble Pop (Neo-Geo port, v1.0.1)", MACHINE_SUPPORTS_SAVE )

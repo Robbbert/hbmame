@@ -75,7 +75,7 @@ Updated Games
 - [sfzrj]               Street Fighter Zero (950727J, English Restoration, 2026-12-01)
 - [snowbrosn]           Snow Bros (Neo-Geo port, v1.4.4)
 - [sotbn]               Shadow of the Beast (Neo-Geo port, v1.0.5)
-- [ssridersn]           Sunset Riders (Neo-Geo port, v1.5.2)
+- [ssridersn]           Sunset Riders (Neo-Geo port, v1.6.3)
 - [tmntn]               Teenage Mutant Ninja Turtles (Neo-Geo port, v1.2)
 - [vamprest]            Darkstalkers: The Night Warriors (940705U, English Restoration, 2026-12-01)
 - [vhunt2s01]           Night Warriors 2: Darkstalkers Revenge (970929J, English, 2026-12-07)
