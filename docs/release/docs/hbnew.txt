@@ -28,6 +28,8 @@ New Games
 - [mshexu]              Marvel Super Heroes EX (951117U, 2026-11-29)
 - [nbajam08]            NBA Jam Tournament Edition 2027
 - [nbajam09]            NBA Jam Tournament Edition Legends
+- [nwarrex]             Night Warriors: Darkstalkers' Revenge EX (950316U, 2026-12-11)
+- [nwarrexj]            Vampire Hunter: Darkstalkers' Revenge EX (950316J, 2026-12-11)
 - [psychosn]            Psycho Soldier (Neo-Geo port, v1.0.0)
 - [pulirulan]           PuLiRuLa (Neo-Geo port, v1.0.0)
 - [rastann]             Rastan (Neo-Geo port, v1.0.5)
