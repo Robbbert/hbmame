@@ -311,6 +311,11 @@ files {
 	MAME_DIR .. "src/hbmame/drivers/cps1.cpp",
 	MAME_DIR .. "src/hbmame/drivers/cps1_v.cpp",
 	MAME_DIR .. "src/hbmame/drivers/cps1mis.cpp",
+	MAME_DIR .. "src/hbmame/drivers/captcomm.cpp",
+	MAME_DIR .. "src/hbmame/drivers/dino.cpp",
+	MAME_DIR .. "src/hbmame/drivers/punisher.cpp",
+	MAME_DIR .. "src/hbmame/drivers/sf2.cpp",
+	MAME_DIR .. "src/hbmame/drivers/wof.cpp",
 	MAME_DIR .. "src/hbmame/drivers/cps2.cpp",
 	MAME_DIR .. "src/hbmame/drivers/cps2_v.cpp",
 	MAME_DIR .. "src/hbmame/drivers/cps3.cpp",
@@ -821,6 +826,7 @@ files {
 	MAME_DIR .. "src/mame/sega/m1comm.cpp",
 	MAME_DIR .. "src/mame/sega/model1io2.cpp",
 	MAME_DIR .. "src/mame/sega/m50dass.cpp",
+	MAME_DIR .. "src/mame/shared/hshift_helper.cpp",
 }
 
 createHBMAMEProjects(_target, _subtarget, "seibu")

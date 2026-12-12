@@ -427,56 +427,25 @@ public:
 	void varthb2_map(address_map &map);
 	void varthb3_map(address_map &map);
 	void sf2cems6_map(address_map &map);
+	void sf2cems6(machine_config &config);
+	void init_sf2rk();
 // HBMAME start
 
 	void wofsf2(machine_config &config);
 	void daimakb(machine_config &config);
-	void sk2h3(machine_config &config);
-	void sk2h31(machine_config &config);
-	void sk2h35(machine_config &config);
 	void cps1frog(machine_config &config);
-	void sk2h1q(machine_config &config);
-	void sk2h31q(machine_config &config);
 	void cawingb(machine_config &config);
-	void captcommb2(machine_config &config);
 	void varthb2(machine_config &config);
 	void varthb3(machine_config &config);
-	void sf2cems6(machine_config &config);
 	void daimakb_map(address_map &map);
-	void sk2h35_map(address_map &map);
 	void cps1frog_map(address_map &map);
-	void sk2h1q_map(address_map &map);
-	void sk2h3_map(address_map &map);
-	void sk2h31q_map(address_map &map);
-	void sk2h31_map(address_map &map);
 	void wofsf2_map(address_map &map);
-	void captcommb2_map(address_map &map);
-	void dinoh_sound_command_w(u16 data);
 	void daimakb_layer_w(offs_t offset, u16 data);
 	void daimakb_palctrl_w(u16 data);
-	void init_dinoeh();
-	void init_dinoh();
-	void init_dinoz();
-	void init_dinohb();
-	void init_punisherb();
-	void init_sf2rk();
-	void init_sk2a2();
-	void init_sk2f1();
-	void init_sf2h9();
-	void init_sf2h13();
-	void init_sk2h1();
-	void init_sk2h1q();
-	void init_sk2h3();
-	void init_sk2h21();
-	void init_sk2h22();
-	void init_sk2h31();
-	void init_sk2k9();
 	void init_pang3b4();
 	void varthb2_cps_a_w(offs_t offset, uint16_t data);
 	uint16_t pang3b4_prot_r();
 	void pang3b4_prot_w(uint16_t data);
-
-	DECLARE_MACHINE_START(captcommb2);
 
 // HBMAME end
 };
