@@ -21,6 +21,8 @@ New Games
 - [fantzonen]           Fantasy Zone (Neo-Geo port, beta-3)
 - [gaunt2s04]           Gauntlet II (Bugfix)
 - [goldnmame]           Golden Poker (MAME tribute edition)
+- [hsf2ex]              Hyper Street Fighter II EX (040202U, 2026-12-12)
+- [hsf2exj]             Hyper Street Fighter II EX (040202J, 2026-12-12)
 - [joyjoy03]            Joy Joy Kid Plus
 - [kof2001s54]          Kof2001 (All Rugal, 2026-11-19)
 - [lresort02]           Last Resort ++ (v0.1.1)
