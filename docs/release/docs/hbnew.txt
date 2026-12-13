@@ -79,6 +79,8 @@ Updated Games
 - [ssf2xuc]             Super Street Fighter II EX: The Ultimate Championship (940223J, 2026-12-12)
 - [ssridersn]           Sunset Riders (Neo-Geo port, v1.6.3)
 - [tmntn]               Teenage Mutant Ninja Turtles (Neo-Geo port, v1.2)
+- [usf2j]               Ultra Street Fighter II: The Final Challengers (940223J, Backport, 2026-12-12)
+- [usf2u]               Ultra Street Fighter II: The Final Challengers (940223U, Backport, 2026-12-12)
 - [vamprest]            Darkstalkers: The Night Warriors (940705U, English Restoration, 2026-12-01)
 - [vhunt2s01]           Night Warriors 2: Darkstalkers Revenge (970929J, English, 2026-12-07)
 - [vhunt2s02]           Night Warriors 2 Arrange (970929J, English, 2026-12-07)
