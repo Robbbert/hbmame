@@ -54,6 +54,8 @@ New Games
 - [tumblepn]            Tumble Pop (Neo-Geo port, v1.0.1)
 - [vendettan]           Vendetta (Neo-Geo port, v1.0)
 - [whp15]               World Heroes Perfect R
+- [xmcotare]            X-Men: Children of the Atom (950105J, English Restoration, 2026-12-14)
+- [xmcotarej]           X-Men: Children of the Atom (950105J, Japanese Restoration, 2026-12-14)
 
 
 Updated Games
