@@ -63,6 +63,8 @@ Updated Games
 - [jetpac]              Jetpac (v1.1, 2026-12-07)
 - [knightsn]            Knights of the Round (Neo-Geo port, v1.1.4)
 - [lhpb]                Last Hope (Pink Bullets, hack, v1.4)
+- [mshvsfex]            Marvel Super Heroes Vs. Street Fighter EX (970625U, 2026-12-14)
+- [mshvsfexj]           Marvel Super Heroes Vs. Street Fighter EX (970707J, 2026-12-14)
 - [mysticrin]           Mystic Riders (Neo-Geo port, v2.0.5)
 - [nwarrru]             Night Warriors: Darkstalkers' Revenge (950316U, English Restoration, 2026-12-01)
 - [outrunn]             Out Run (Neo-Geo port, v1.0.4)
