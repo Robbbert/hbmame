@@ -6940,12 +6940,12 @@ ROM_END
 
 ROM_START( sfa3ru )
 	ROM_REGION( CODE_SIZE, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "sz3j.03c", 0x000000, 0x80000, CRC(fe4e9a96) SHA1(d97fe822c08c25d34cb16a5124be0949c9fb78ac) )
+	ROM_LOAD16_WORD_SWAP( "sz3j.03c", 0x000000, 0x80000, CRC(38da4992) SHA1(c420eb9bb49ca413c82aad896ec1852c5f937769) )
 	ROM_LOAD16_WORD_SWAP( "sz3j.04c", 0x080000, 0x80000, CRC(7033f13d) SHA1(21aafa502ba48bc0d2fd62e66e7168757a8cc096) )
 	ROM_LOAD16_WORD_SWAP( "c78.p3",  0x100000, 0x80000, CRC(57fd0a40) SHA1(bc2d5f4d57117bbf58b1adb088e00424ef489e92) )
 	ROM_LOAD16_WORD_SWAP( "c78.p4",  0x180000, 0x80000, CRC(f6305f8b) SHA1(3fd1ebdbad96103aca604e950b488e52460a71ec) )
 	ROM_LOAD16_WORD_SWAP( "c78.p5",  0x200000, 0x80000, CRC(6eab0f6f) SHA1(f8d093dda65cf4e8a3000dc1b96355bb03dcb495) )
-	ROM_LOAD16_WORD_SWAP( "sz3.08c",  0x280000, 0x80000, CRC(743184e5) SHA1(fd8035d5b553f6a4a8e9be6773a54b7f1a15f09d) )
+	ROM_LOAD16_WORD_SWAP( "sz3.08c",  0x280000, 0x80000, CRC(e0f18e26) SHA1(dd6ae513ed9f608f8f2203a3e657ddcd0dc89396) )
 	ROM_LOAD16_WORD_SWAP( "sz3.09c",  0x300000, 0x80000, CRC(781d244e) SHA1(7c0b9afa751b68f90c2312078198a4f8728c9278) )
 	ROM_LOAD16_WORD_SWAP( "sz3.10b",  0x380000, 0x80000, CRC(6c9c3741) SHA1(69e79c80dc9934f3ed14e385725bf7cd5d57a39c) )
 
@@ -7624,7 +7624,7 @@ ROM_END
 
 ROM_START( sfz3rj )
 	ROM_REGION( CODE_SIZE, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "sz3j.03c", 0x000000, 0x80000, CRC(17d9f938) SHA1(58df740bcaf954af3121a8bffa6590bd83354786) )
+	ROM_LOAD16_WORD_SWAP( "sz3j.03c", 0x000000, 0x80000, CRC(8fd34f02) SHA1(f1a8a5488682a0c458afcb2be6ca65137a64a426) )
 	ROM_LOAD16_WORD_SWAP( "sz3j.04c", 0x080000, 0x80000, CRC(44c06332) SHA1(944ac05b566314dab1becfdc507483654b1180a4) )
 	ROM_LOAD16_WORD_SWAP( "c78.p3",  0x100000, 0x80000, CRC(57fd0a40) SHA1(bc2d5f4d57117bbf58b1adb088e00424ef489e92) )
 	ROM_LOAD16_WORD_SWAP( "c78.p4",  0x180000, 0x80000, CRC(f6305f8b) SHA1(3fd1ebdbad96103aca604e950b488e52460a71ec) )
@@ -8971,7 +8971,7 @@ GAME( 2009, sfa3s16,    sfa3,     cps2,      cps2_2p6bt,cps2_state, init_cps2, R
 GAME( 2009, sfa3s17,    sfa3,     cps2,      cps2_2p6bt,cps2_state, init_cps2, ROT0, "Pipi899", "Street Fighter Alpha 3 (980904E, Hidden Character Full Version Fix, 2009-09-27)", MACHINE_SUPPORTS_SAVE )
 GAME( 2009, sfa3s18,    sfa3,     cps2,      cps2_2p6bt,cps2_state, init_cps2, ROT0, "Pipi899", "Street Fighter Alpha 3 (980904E, Boss Special, 2009-07-03)", MACHINE_SUPPORTS_SAVE )
 GAME( 2009, sfa3s19,    sfa3,     cps2,      cps2_2p6bt,cps2_state, init_cps2, ROT0, "Dodowang", "Street Fighter Alpha 3 (980904U, Revision Version)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, sfa3ru,    sfa3,     cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Street Fighter Alpha 3 (980904J, English Restoration, 2026-11-28)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, sfa3ru,    sfa3,     cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Street Fighter Alpha 3 (980904J, English Restoration, 2026-12-14)", MACHINE_SUPPORTS_SAVE )
 // Street Fighter Zero 3
 GAME( 1998, sfz3j01,    sfa3,     cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "Pipi899", "Street Fighter Zero 3 (980904J, Balrog Lifts The Scene Crawl Limit)", MACHINE_SUPPORTS_SAVE )
 GAME( 1998, sfz3j02,    sfa3,     cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "Pipi899", "Street Fighter Zero 3 (980904J, Command Change)", MACHINE_SUPPORTS_SAVE )
@@ -8992,7 +8992,7 @@ GAME( 2007, sfz3j16,    sfa3,     cps2,      cps2_2p6b, cps2_state, init_cps2, R
 GAME( 2009, sfz3j17,    sfa3,     cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "Pipi899", "Street Fighter Zero 3 (980904J, Shin Edition, 2009-01-01)", MACHINE_SUPPORTS_SAVE )
 GAME( 2020, sfz3j18,    sfa3,     cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "0xZERO3", "Street Fighter Zero 3 (980629J, Training Edition v1.1)", MACHINE_SUPPORTS_SAVE )
 GAME( 2022, sfz3j19,    sfa3,     cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "0xZERO3", "Street Fighter Zero 3 (980629J, Training Edition v1.2)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, sfz3rj,    sfa3,     cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Street Fighter Zero 3 (980904J, Japanese Restoration, 2026-11-28)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, sfz3rj,    sfa3,     cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Street Fighter Zero 3 (980904J, Japanese Restoration, 2026-12-14)", MACHINE_SUPPORTS_SAVE )
 GAME( 2022, sfz3mix07,  sfa3,     dead_cps2, cps2_2p6b, cps2_state, init_cps2, ROT0, "Zero800", "Street Fighter Zero 3 (Mix 0.07)", MACHINE_SUPPORTS_SAVE )
 GAME( 2022, sfz3mix07a, sfa3,     dead_cps2, cps2_2p6b, cps2_state, init_cps2, ROT0, "Zero800", "Street Fighter Zero 3 (Mix 0.07a)", MACHINE_SUPPORTS_SAVE )
 GAME( 2022, sfz3mix07b, sfa3,     dead_cps2, cps2_2p6b, cps2_state, init_cps2, ROT0, "Zero800", "Street Fighter Zero 3 (Mix 0.07b)", MACHINE_SUPPORTS_SAVE )
