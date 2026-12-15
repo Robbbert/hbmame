@@ -2519,6 +2519,86 @@ ROM_START( mk2s07 ) // ver 3.2W (2025-09-05)
 ROM_END
 
 
+/***************************************************
+ Mortal Kombat Trilogy (backported from PlayStation)
+****************************************************/
+// A Wolf unit with room for Mortal Kombat Trilogy: 2 MiB of program in
+// place of 1, answering from FF000000 (the upper half is where a stock
+// board's program answers), and eight sound ROM positions in place of four.
+class mk3trlgy_state : public midwunit_state
+{
+public:
+	using midwunit_state::midwunit_state;
+	void init_mk3trlgy();
+};
+
+void mk3trlgy_state::init_mk3trlgy()
+{
+	init_umk3();
+	subdevice<cpu_device>("maincpu")->space(AS_PROGRAM).install_rom(0xff000000, 0xffffffff, memregion("maincpu")->base());
+}
+
+ROM_START( mk3trlgy )
+	ROM_REGION16_LE( 0x1000000, "dcs", ROMREGION_ERASEFF )
+	ROM_LOAD16_BYTE( "l2.0_mortal_kombat_3_u2_ultimate.u2", 0x000000, 0x100000, CRC(0785c589) SHA1(658790b503019cec03e9b308527b2abc884eabda) )
+	ROM_LOAD16_BYTE( "l1_mortal_kombat_3_u3_music_spch.u3", 0x200000, 0x100000, CRC(856fe411) SHA1(6165ebecfce7500e948d84492ffa19eed7f47091) )
+	ROM_LOAD16_BYTE( "l1_mortal_kombat_3_u4_music_spch.u4", 0x400000, 0x100000, CRC(428a406f) SHA1(e70ec83cd054de0da1e178720ed0035b8887f797) )
+	ROM_LOAD16_BYTE( "l1_mortal_kombat_3_u5_music_spch.u5", 0x600000, 0x100000, CRC(3b98a09f) SHA1(edf1d02a56dcf3349e6b4bb4097acfe7592305f4) )
+	ROM_LOAD16_BYTE( "mk3trlgy.u6", 0x800000, 0x100000, CRC(3fae9bf2) SHA1(de67532436e446f327ee73ecf37de5abf61dfad1) )
+	ROM_LOAD16_BYTE( "mk3trlgy.u7", 0xa00000, 0x100000, CRC(df1e314d) SHA1(1fd5d37e5633f404aba88d6094f90580607bd641) )
+	ROM_LOAD16_BYTE( "mk3trlgy.u8", 0xc00000, 0x100000, CRC(b2df249d) SHA1(70758753af08a1e5ed0dac83415bab89ab086f75) )
+	ROM_LOAD16_BYTE( "mk3trlgy.u9", 0xe00000, 0x100000, CRC(956bac74) SHA1(bf0b121670df23f2cc64302d9f215e7c81187bbb) )
+
+	ROM_REGION16_LE( 0x200000, "maincpu", 0 )
+	ROM_LOAD16_BYTE( "mk3trlgy.u54", 0x000000, 0x100000, CRC(e9d50273) SHA1(58e6bfb2c18e610f3a0b9b79ce8444fae31f6d2e) )
+	ROM_LOAD16_BYTE( "mk3trlgy.u63", 0x000001, 0x100000, CRC(881ed5db) SHA1(052ac43de8e41bd1ea6952ca4d871aa91df4ad9b) )
+
+	ROM_REGION( 0x1009, "serial_security:pic", 0 )   // security PIC (provides game ID code and serial number)
+	ROM_LOAD( "463_mk3_ultimate.u64",  0x0000, 0x1009, CRC(4f425218) SHA1(7f26045ed2c9ca94fadcb673ce10f28208aa720e) )
+
+	ROM_REGION( 0x2000000, "video", 0 )
+	ROM_LOAD32_BYTE( "l1_mortal_kombat_3_u133_game_rom.u133",  0x0000000, 0x100000, CRC(79b94667) SHA1(31bba640c351fdccc6685cadb74dd79a3f910ce8) )
+	ROM_LOAD32_BYTE( "l1_mortal_kombat_3_u132_game_rom.u132",  0x0000001, 0x100000, CRC(13e95228) SHA1(405b05f5a5a55667c2be17d4b399129bdacefd90) )
+	ROM_LOAD32_BYTE( "l1_mortal_kombat_3_u131_game_rom.u131",  0x0000002, 0x100000, CRC(41001e30) SHA1(2cec91116771951c0380cec5debf4cbb40c14c61) )
+	ROM_LOAD32_BYTE( "l1_mortal_kombat_3_u130_game_rom.u130",  0x0000003, 0x100000, CRC(49379dd7) SHA1(e6dfab4e23d9cc38ae56c1bbf10ccd160e8fad5e) )
+
+	ROM_LOAD32_BYTE( "l1_mortal_kombat_3_u129_game_rom.u129",  0x0400000, 0x100000, CRC(ccce19cf) SHA1(615fbc2937849e7d459a6a00674c28002831881e) )
+	ROM_LOAD32_BYTE( "l1_mortal_kombat_3_u128_game_rom.u128",  0x0400001, 0x100000, CRC(7ea44cdf) SHA1(5f189c04b8d4384f4d52d1f2b1c63a668c98d4c2) )
+	ROM_LOAD32_BYTE( "l1_mortal_kombat_3_u127_game_rom.u127",  0x0400002, 0x100000, CRC(b152aefc) SHA1(0ae123101b50fb5fec5a2e97041cea3ab7e743a7) )
+	ROM_LOAD32_BYTE( "l1_mortal_kombat_3_u126_game_rom.u126",  0x0400003, 0x100000, CRC(a524170f) SHA1(f729613760dcd9e3ff9028fcb7411d18f25635d8) )
+
+	ROM_LOAD32_BYTE( "l1_mortal_kombat_3_u125_game_rom.u125",  0x0800000, 0x100000, CRC(2eafc5ed) SHA1(5b2a86e8d8f81c2e3ec24363b779fc6293dc05b8) )
+	ROM_LOAD32_BYTE( "l1_mortal_kombat_3_u124_game_rom.u124",  0x0800001, 0x100000, CRC(7d81d3ee) SHA1(1356bdb6054aaa6c75a27408f1c6740c4369a224) )
+	ROM_LOAD32_BYTE( "l1_mortal_kombat_3_u123_game_rom.u123",  0x0800002, 0x100000, CRC(4d99019e) SHA1(a9cd456d3b0fbf297d86e03e8fdae84f95a6c848) )
+	ROM_LOAD32_BYTE( "l1_mortal_kombat_3_u122_game_rom.u122",  0x0800003, 0x100000, CRC(3c9a55c8) SHA1(c0c1207afa61e600b8c859339ced0980890a5e5f) )
+
+	ROM_LOAD32_BYTE( "umk-u121.bin",  0x0c00000, 0x100000, CRC(6aa9e6a2) SHA1(206363357c4b6b5ed2e39fa0d6cb670a01188f91) )
+	ROM_LOAD32_BYTE( "umk-u120.bin",  0x0c00001, 0x100000, CRC(ddacb697) SHA1(ead5846967d6f91ba3f4bc60eab1f56f61aaa754) )
+	ROM_LOAD32_BYTE( "umk-u119.bin",  0x0c00002, 0x100000, CRC(19d63c9b) SHA1(72203f79aea09ffb5f661efcfb41e88dd60c6e70) )
+	ROM_LOAD32_BYTE( "umk-u118.bin",  0x0c00003, 0x100000, CRC(26091470) SHA1(dbff28813ca7c3e2f8e75f1cd39e3143a910b967) )
+
+	ROM_LOAD32_BYTE( "umk-u113.bin",  0x1400000, 0x100000, CRC(a375fff3) SHA1(116f8f04a3221cd396757c02f8a61b016272f58e) )
+	ROM_LOAD32_BYTE( "umk-u112.bin",  0x1400001, 0x100000, CRC(a9181612) SHA1(38be5cbbede60e8f8d2bf41d225f9b002a012569) )
+	ROM_LOAD32_BYTE( "umk-u111.bin",  0x1400002, 0x100000, CRC(cb0fa37d) SHA1(ef3bb37bf5c218fa284b674db78180175e67d5b4) )
+	ROM_LOAD32_BYTE( "umk-u110.bin",  0x1400003, 0x100000, CRC(6d9beb26) SHA1(cba9c476f8d25979644886606507dd941aae5f2b) )
+
+	ROM_LOAD32_BYTE( "mk3trlgy.u109", 0x1800000, 0x100000, CRC(3c4143f2) SHA1(10fb4540d9ba2bb3cef803d8ffa80cdab2ffbd81) )
+	ROM_LOAD32_BYTE( "mk3trlgy.u108", 0x1800001, 0x100000, CRC(a15c6cc6) SHA1(b7fd37e7699122ee2de3966414db8260d43fa770) )
+	ROM_LOAD32_BYTE( "mk3trlgy.u107", 0x1800002, 0x100000, CRC(badcb45e) SHA1(69d93342217521c26f027cba93383fb84e2777df) )
+	ROM_LOAD32_BYTE( "mk3trlgy.u106", 0x1800003, 0x100000, CRC(eca04917) SHA1(3bfd5e292941336ed6e29de06baa9535fe074df2) )
+
+	ROM_LOAD32_BYTE( "mk3trlgy.u105", 0x1c00000, 0x100000, CRC(8fb7bf4e) SHA1(c2fcaec74d07b7c5f16682debcc9c00d6849a643) )
+	ROM_LOAD32_BYTE( "mk3trlgy.u104", 0x1c00001, 0x100000, CRC(a1604083) SHA1(cfed473b3385d9a1decf584eadb010c3f8fbf490) )
+	ROM_LOAD32_BYTE( "mk3trlgy.u103", 0x1c00002, 0x100000, CRC(e114be49) SHA1(25128fb403b7895deba4aeb5457b43f1f4e6dc02) )
+	ROM_LOAD32_BYTE( "mk3trlgy.u102", 0x1c00003, 0x100000, CRC(77fc3f35) SHA1(971d3dc18911b494450fd198efbd51f571edc3c6) )
+
+	ROM_LOAD32_BYTE( "mk3trlgy.u117", 0x1000000, 0x100000, CRC(cf2963f1) SHA1(088c8e019256f4f3f20dffb38305c151b336e1d9) )
+	ROM_LOAD32_BYTE( "mk3trlgy.u116", 0x1000001, 0x100000, CRC(df05537e) SHA1(8ed81e3d92c12deda872e8010b09b7fe1b8663e5) )
+	ROM_LOAD32_BYTE( "mk3trlgy.u115", 0x1000002, 0x100000, CRC(cf593896) SHA1(faf6a6c50c549067b6eeabc869064c6ef23feec1) )
+	ROM_LOAD32_BYTE( "mk3trlgy.u114", 0x1000003, 0x100000, CRC(7c928441) SHA1(0406f85c8202ca8a2744a542c16a86619fca3b60) )
+ROM_END
+
+
 // Mortal Kombat 3
 GAME( 2018, mk3s01,         mk3,  wunit_picsim, mk3, midwunit_state, init_mk3,  ROT0, "hack", "Mortal Kombat 3 (Revision 2.1 K, 2018-02-20)", MACHINE_SUPPORTS_SAVE )
 GAME( 2021, mk3s02,         mk3,  wunit_picsim, mk3, midwunit_state, init_mk3,  ROT0, "hack", "Mortal Kombat 3 (Revision 2.1 SP4K, 2021-08-05)", MACHINE_SUPPORTS_SAVE )
@@ -2573,6 +2653,7 @@ GAME( 2019, umk3plus20190921,  umk3,  wunit_picsim, mk3, midwunit_state, init_mk
 GAME( 2022, umk3plus20220307,  umk3,  wunit_picsim, mk3, midwunit_state, init_mk3, ROT0, "Mortalkombatplus", "Ultimate Mortal Kombat 3 (Plus Beta 2, 2022-03-07)", MACHINE_SUPPORTS_SAVE )
 GAME( 2025, umk3wn,         umk3, wunit_picsim, mk3, midwunit_state, init_mk3, ROT0, "Neotendo", "Ultimate Mortal Kombat 3 (WaveNet)", MACHINE_SUPPORTS_SAVE )
 GAME( 2020, umk3jre,        umk3, wunit_picsim, mk3, midwunit_state, init_umk3, ROT0, "hack", "Ultimate Mortal Kombat 3 (JustFrame Redux Edition, 2020-10-29)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, mk3trlgy,       umk3, wunit_picemu, mk3, mk3trlgy_state, init_mk3trlgy, ROT0, "strygo", "Mortal Kombat Trilogy (Backport, 2026-12-15)", MACHINE_SUPPORTS_SAVE )
 // WWF Wrestlemania
 GAME( 2020, wwfmania01, wwfmania, wunit_picsim, wwfmania, midwunit_state, init_wwfmania, ROT0, "hack", "WWF: Wrestlemania (Acid Clown Edition, SP2, 2020-12-02)", MACHINE_SUPPORTS_SAVE )
 // NBA JAM TE
