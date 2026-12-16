@@ -787,6 +787,9 @@ ROM_START( dinon04 ) //dino99j
 ROM_END
 
 // ViZoR: Cadillacs and Dinosaurs 4 Players Edition
+// - YouTube: https://www.youtube.com/@ViZoRRetrogames 
+// - YouTube: https://www.youtube.com/@GamesInRealHardware 
+// - GitHub: https://github.com/ViZoRRetrogames/Cadillacs4p 
 ROM_START( dimovzr )
 	ROM_REGION( CODE_SIZE, "maincpu", 0 )
 	ROM_LOAD16_WORD_SWAP( "c25vzr.p1", 0x000000, 0x80000, CRC(a42cc9cc) SHA1(d2302e9b8845042471c9e78b9c4082cf1278e2e2) )

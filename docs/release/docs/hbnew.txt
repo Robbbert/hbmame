@@ -15,8 +15,8 @@ New Games
 - [cninjan]             Caveman Ninja (Neo-Geo port, v1.0.3)
 - [cybotsex]            Cyberbots EX (950420U, 2026-12-02)
 - [cybotsexj]           Cyberbots EX (950420J, 2026-12-02)
-- [dimovzr]             Cadillacs and Dinosaurs (4 Players Edition v0.14)
 - [dbzbr]               Dragon Ball Z L'Appel du Destin (Neo-Geo port)
+- [dimovzr]             Cadillacs and Dinosaurs (4 Players Edition v0.14) [ViZoR Retrogames]
 - [dkong27]             Popeye's Beer Barrel Attack
 - [dstlkcex]            Darkstalkers Chronicle EX (970913U, 2026-12-08)
 - [dstlkcexj]           Vampire Chronicle EX (970913J, 2026-12-08)
