@@ -279,6 +279,8 @@ NUM GAME YEAR COMPANY                 TITLE
 569 1986 2026 Halebop17               Fantasy Zone (port) (https://halebop17.itch.io/)
 570 0942 2026 Bendk97                 Ninja Gaiden (port) (https://bendk97.itch.io/)
 571 0947 2026 Bendk97                 Another World (https://bendk97.itch.io/)
+572 054D 2026 Nasprich                Project Z (https://nasprich.itch.io)
+573 0D82 2026 Denymetanol             Dragon Ball Z L'Appel du Destin (https://denymetanol.itch.io)
 
 
 ********************** Non-playable demos (600-699) ************************
@@ -3476,6 +3478,44 @@ ROM_START( another )
 ROM_END
 
 
+// 572: Project Z (1.0) by Nasprich
+ROM_START( projectz )
+	ROM_REGION( 0x900000, "maincpu", 0 )
+	ROM_LOAD16_WORD_SWAP( "572.p1", 0x000000, 0x100000, CRC(c2b6c904) SHA1(42db4be7fb73bcf5c16e7868f7c4f06d4e7a4325) )
+	ROM_LOAD16_WORD_SWAP( "572.p2", 0x100000, 0x800000, CRC(24372108) SHA1(fe6a2b2e9594e2483c4aa67d01f11e8874b57b36) )
+
+	NEO_SFIX_128K( "572.s1", CRC(037f157c) SHA1(899e078dd7fbc563030ec80f17c663fe185d2325) )
+
+	NEO_BIOS_AUDIO_512K( "572.m1", CRC(057e5383) SHA1(e6f98c4d5a726e499a37811bafa6a54e66023d63) )
+
+	ROM_REGION( 0x1000000, "ymsnd:adpcma", 0 )
+	ROM_LOAD( "572.v1", 0, 0x1000000, CRC(6feb8f9a) SHA1(711564d181cf4332908f8b50e3530522a3176153) )
+
+	ROM_REGION( 0x4000000, "sprites", 0 )
+	ROM_LOAD16_BYTE( "572.c1", 0, 0x2000000, CRC(dd3c8f9d) SHA1(b2dc3a1fb766a4614d16559bd0cd80b0f4d52802) )
+	ROM_LOAD16_BYTE( "572.c2", 1, 0x2000000, CRC(ecfd1772) SHA1(e4a132d9d2cc5ad2cb26248f6ae5f82de64aa79c) )
+ROM_END
+
+
+// 573: Dragon Ball Z L'Appel du Destin by Denymetanol
+ROM_START( dbzbr ) // French - will replace with English version if it gets made
+	ROM_REGION( 0x200000, "maincpu", 0 )
+	ROM_LOAD16_WORD_SWAP( "573.p1", 0x000000, 0x100000, CRC(2d1164c0) SHA1(4e68b00a98377d4e99e1ddc6dcb184ff3db527cb) )
+	ROM_LOAD16_WORD_SWAP( "573.p2", 0x100000, 0x100000, CRC(1ed9a7b8) SHA1(641b10d7525768e48d3efb95b54b04cc0fe16143) )
+
+	NEO_SFIX_128K( "573.s1", CRC(ece6de30) SHA1(4b99645bd6afbc0da48f2a0c95e988b2eb31fa03) )
+
+	NEO_BIOS_AUDIO_128K( "573.m1", CRC(bd0dcc09) SHA1(6a1685aafceaf3124bde1c5106967f744fe96691) )
+
+	ROM_REGION( 0x800000, "ymsnd:adpcma", 0 )
+	ROM_LOAD( "573.v1", 0, 0x800000, CRC(5a554d58) SHA1(eb3fa9f8ad032198989770c554809007ef752539) )
+
+	ROM_REGION( 0x1000000, "sprites", 0 )
+	ROM_LOAD16_BYTE( "573.c1", 0, 0x800000, CRC(c73714cc) SHA1(de0662e1b88101d96842b55b3aaa25751d34bf8f) )
+	ROM_LOAD16_BYTE( "573.c2", 1, 0x800000, CRC(bc62e4b1) SHA1(8b4f29d779ec7fc95e4bd2e5f4444b7a09d24373) )
+ROM_END
+
+
 // 600 : 240p Test Suite by Artemio Urbina
 ROM_START( 240ptest ) // 0.95
 	ROM_REGION( 0x100000, "maincpu", 0 )
@@ -4739,6 +4779,7 @@ GAME( 2026, cninjan,      neogeo,   neogeo,          neogeo,  neogeo_state, init
 GAME( 2000, columnsn,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Jeff Kurtz", "Columns (Neo-Geo port)", MACHINE_SUPPORTS_SAVE )
 GAME( 2000, columnsncd,   columnsn, neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Jeff Kurtz", "Columns (CD conversion)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, cosmogngn,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Cosmo Gang the video (Neo-Geo port, v1.1.5)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, dbzbr,        neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Denymetanol", "Dragon Ball Z L'Appel du Destin (Neo-Geo port)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, dinon,        neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Teo Tormo", "Cadillacs and Dinosaurs (Neo-Geo port, test-47)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, fantzonen,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Halebop17", "Fantasy Zone (Neo-Geo port, beta-3)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, ffightn,      neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Vendza", "Final Fight Neo (beta-1.0.9)", MACHINE_SUPPORTS_SAVE )
@@ -4897,6 +4938,7 @@ GAME( 2026, perfectf,     neogeo,   neogeo,          neogeo,  neogeo_state, init
 GAME( 2003, poknight,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Jeff Kurtz", "Poker Night", MACHINE_SUPPORTS_SAVE )
 GAME( 2003, poknightcd,   poknight, neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Jeff Kurtz", "Poker Night (CD)", MACHINE_SUPPORTS_SAVE )
 GAME( 2003, poknightfr,   poknight, neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Jeff Kurtz", "Poker Night (French)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, projectz,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Nasprich", "Project Z (v1.0)", MACHINE_SUPPORTS_SAVE )
 GAME( 2009, rci,          neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "[Raregame]", "Robocop (Intro demo)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, rickdx,       neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Z-team", "Rick Dangerous DX", MACHINE_SUPPORTS_SAVE )
 GAME( 2018, samantha,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Vasily Familiya", "Everlasting Summer: Samantha demo", MACHINE_IS_INCOMPLETE | MACHINE_SUPPORTS_SAVE )

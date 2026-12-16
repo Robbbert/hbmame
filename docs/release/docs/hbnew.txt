@@ -15,6 +15,7 @@ New Games
 - [cninjan]             Caveman Ninja (Neo-Geo port, v1.0.3)
 - [cybotsex]            Cyberbots EX (950420U, 2026-12-02)
 - [cybotsexj]           Cyberbots EX (950420J, 2026-12-02)
+- [dbzbr]               Dragon Ball Z L'Appel du Destin (Neo-Geo port)
 - [dkong27]             Popeye's Beer Barrel Attack
 - [dstlkcex]            Darkstalkers Chronicle EX (970913U, 2026-12-08)
 - [dstlkcexj]           Vampire Chronicle EX (970913J, 2026-12-08)
@@ -37,6 +38,7 @@ New Games
 - [nwarrex]             Night Warriors: Darkstalkers' Revenge EX (950316U, 2026-12-11)
 - [nwarrexj]            Vampire Hunter: Darkstalkers' Revenge EX (950316J, 2026-12-11)
 - [pacmappy]            Pac-Mappy
+- [projectz]            Project Z (v1.0)
 - [psychosn]            Psycho Soldier (Neo-Geo port, v1.0.1)
 - [pulirulan]           PuLiRuLa (Neo-Geo port, v1.0.0)
 - [rastann]             Rastan (Neo-Geo port, v1.0.5)
