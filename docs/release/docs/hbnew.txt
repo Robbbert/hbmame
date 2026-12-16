@@ -27,6 +27,7 @@ New Games
 - [joyjoy03]            Joy Joy Kid Plus
 - [kof2001s54]          Kof2001 (All Rugal, 2026-11-19)
 - [lresort02]           Last Resort ++ (v0.1.1)
+- [mk3trlgy]            Mortal Kombat Trilogy (Backport, 2026-12-15)
 - [mshexj]              Marvel Super Heroes EX (951117J, 2026-11-29)
 - [mshexu]              Marvel Super Heroes EX (951117U, 2026-11-29)
 - [nbajam08]            NBA Jam Tournament Edition 2027
