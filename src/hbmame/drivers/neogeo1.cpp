@@ -78,6 +78,29 @@ ROM_START( 2020bb01 ) // 2020bbcd
 ROM_END
 
 
+/****************
+ 3 Count Bout
+*****************/
+ROM_START( 3countb01 ) // The Big Rumble
+	ROM_REGION( 0x100000, "maincpu", 0 )
+	ROM_LOAD16_WORD_SWAP( "043.p1", 0x000000, 0x100000, CRC(6477478d) SHA1(ef47014d3e4d0be2d0236bd9dfb9c3d24659fb9f) )
+
+	NEO_SFIX_128K( "043.s1",CRC(4227c6c2) SHA1(31f3e57cc0d639637e347ceebe01f0d852a1f0ce) )
+
+	NEO_BIOS_AUDIO_128K( "043.m1", CRC(7eab59cb) SHA1(5ae4107457e091f73960bfba39b589ae36d51ca3) )
+
+	ROM_REGION( 0x400000, "ymsnd:adpcma", 0 )
+	ROM_LOAD( "043.v1", 0x000000, 0x200000, CRC(63688ce8) SHA1(5c6ac29a0cc0655a87cfe3ada8706838b86b86e4) )
+	ROM_LOAD( "043.v2", 0x200000, 0x200000, CRC(c69a827b) SHA1(f5197ea87bb6573fa6aef3a1713c3679c58c1e74) )
+
+	ROM_REGION( 0x800000, "sprites", 0 )
+	ROM_LOAD16_BYTE( "043.c1", 0x000000, 0x200000, CRC(473afc14) SHA1(187e9dd9af73ff01a9d7021dc69080dc70e4663e) )
+	ROM_LOAD16_BYTE( "043.c2", 0x000001, 0x200000, CRC(394a80b4) SHA1(19cbaad812164917df40667a0d3bea2cc37d4bda) )
+	ROM_LOAD16_BYTE( "043.c3", 0x400000, 0x200000, CRC(2100223e) SHA1(0d28a8703b5ce1d4e8249ac4a5015433c8eab1ed) )
+	ROM_LOAD16_BYTE( "043.c4", 0x400001, 0x200000, CRC(fb6587c8) SHA1(1eecbc2dd34d8e8c62d7f09f856b45a486f75933) )
+ROM_END
+
+
 /***********
  Andro Dunos
 **************/
@@ -2279,9 +2302,9 @@ ROM_END
 
 ROM_START( lresort02 ) // lresortpp
 	ROM_REGION( 0x100000, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "024s02.p1", 0, 0x80000, CRC(3e1c4537) SHA1(5107a04a6e6a152a943b16a9f8ebec8104e8b0ae) )
+	ROM_LOAD16_WORD_SWAP( "024s02.p1", 0, 0x80000, CRC(b8ed3196) SHA1(fe4ad449ae4b789b5760bcfa16f982fa9033f88a) )
 
-	NEO_SFIX_128K( "024s02.s1", CRC(cb807ac1) SHA1(6f32963b1d28dbfccf204c263a064beca8b85ff5) )
+	NEO_SFIX_128K( "024s02.s1", CRC(1e8ed2a1) SHA1(34cd377e8d5815af2cdd1917f5dbdad0af672bda) )
 
 	NEO_BIOS_AUDIO_128K( "024.m1", CRC(cec19742) SHA1(ab6c6ba7737e68d2420a0617719c6d4c89039c45) )
 
@@ -5193,6 +5216,8 @@ ROM_END
 //    YEAR  NAME            PARENT    MACHINE        INPUT     CLASS         INIT          MONITOR COMPANY                 FULLNAME FLAGS
 // 2020 Super Baseball
 GAME( 1991, 2020bb01,       2020bb,   neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "CD_conv", "2020 Super Baseball (CD conversion)", MACHINE_SUPPORTS_SAVE )
+// 3 Count Bout
+GAME( 2026, 3countb01,      3countb,  neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "No-Talent Team", "3 Count Bout: The Big Rumble", MACHINE_SUPPORTS_SAVE )
 // Andro Dunos
 GAME( 2009, androdun01,     androdun, neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "pipi899", "Andro Dunos (Ex Super version, 2009-02-10)", MACHINE_SUPPORTS_SAVE )
 GAME( 1992, androdun02,     androdun, neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "Xyahzhs", "Andro Dunos (Plus Max)", MACHINE_SUPPORTS_SAVE )
@@ -5316,7 +5341,7 @@ GAME( 2004, lans2004s01,    shocktr2, neogeo,        neogeo,   neogeo_state, ini
 GAME( 1990, lbowling01,     lbowling, neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "CD_conv", "League Bowling (CD Conversion)", MACHINE_SUPPORTS_SAVE )
 // Last Resort
 GAME( 1992, lresort01,      lresort,  neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "Xyahzhs", "Last Resort (Plus Max)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, lresort02,      lresort,  neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "Bendk97", "Last Resort ++ (v0.1.1)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, lresort02,      lresort,  neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "Bendk97", "Last Resort ++ (v0.1.2)", MACHINE_SUPPORTS_SAVE )
 // Magical Drop III
 GAME( 2018, magdrop3s01,    magdrop3, neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "GSC2007", "Magical Drop III (Enable Hidden Characters V1)", MACHINE_SUPPORTS_SAVE )
 GAME( 2018, magdrop3s02,    magdrop3, neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "GSC2007/Shyma.X/Gaston90", "Magical Drop III (Remix Edition 1.0, 2018-08-03)", MACHINE_SUPPORTS_SAVE )

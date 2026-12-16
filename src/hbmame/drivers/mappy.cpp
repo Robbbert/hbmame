@@ -192,9 +192,37 @@ ROM_START( vectrsup )
 	ROM_LOAD( "superpac.3m",  0x0000, 0x0100, CRC(ad43688f) SHA1(072f427453efb1dda8147da61804fff06e1bc4d5) )
 ROM_END
 
+ROM_START( pacmappy )
+	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_LOAD( "mpx_3.1d", 0xa000, 0x2000, CRC(13adc886) SHA1(9402af708158fefc871bda2561e3847223fd4a0c) )   // Pac-Mappy
+	ROM_LOAD( "mp1_2.1c", 0xc000, 0x2000, CRC(26cb26e0) SHA1(c4602e2a8bb540d5e13d31841770ff72badd35ed) )   // Pac-Mappy
+	ROM_LOAD( "mpx_1.1b", 0xe000, 0x2000, CRC(a0f0736e) SHA1(769a30e3af9fcb32acd21e0254a1227bdcc5a54e) )   // Pac-Mappy
+
+	ROM_REGION( 0x10000, "sub", 0 )
+	ROM_LOAD( "mp1_4.1k", 0xe000, 0x2000, CRC(1528bd91) SHA1(98c5a77c1bc3f149bd5b4a8b2cd36d9ef1986008) )   // Pac-Mappy
+
+	ROM_REGION( 0x1000, "tiles", ROMREGION_INVERT )
+	ROM_LOAD( "mp1_5.3b", 0x0000, 0x1000, CRC(bdf012b1) SHA1(2f7f5f71b2834024d3875269eb658b944ad446fe) )   // Pac-Mappy
+
+	ROM_REGION( 0x4000, "sprites", 0 )
+	ROM_LOAD16_BYTE( "mp1_6.3m", 0x0000, 0x2000, CRC(15808c67) SHA1(99d8ef379eee9520605c45d5ed0c56817f6690ea) )   // Pac-Mappy
+	ROM_LOAD16_BYTE( "mp1_7.3n", 0x0001, 0x2000, CRC(0100006c) SHA1(1150f8a1de020c024383cdd5450f3ba20216a303) )   // Pac-Mappy
+
+	ROM_REGION( 0x0220, "proms", 0 )
+	ROM_LOAD( "mp1-5.5b", 0x0000, 0x0020, CRC(56531268) SHA1(2e356706c07f43eeb67783fb122bdc7fed1b3589) )
+	ROM_LOAD( "mp1-6.4c", 0x0020, 0x0100, CRC(50765082) SHA1(f578e14f15783acb2073644db4a2f0d196cc0957) )
+	ROM_LOAD( "mp1-7.5k", 0x0120, 0x0100, CRC(5396bd78) SHA1(2e387e5d8b8cab005f67f821b4db65d0ae8bd362) )
+
+	ROM_REGION( 0x0100, "namco", 0 )
+	ROM_LOAD( "mp1-3.3m", 0x0000, 0x0100, CRC(16a9166a) SHA1(847cbaf7c88616576c410177e066ae1d792ac0ba) )
+ROM_END
+
+
 GAME( 1998, crackhea, mappy,    mappy,    mappy,    mappy_state, empty_init, ROT90, "Cary Barnhard", "Crackhead", MACHINE_SUPPORTS_SAVE ) // transparency error
 GAME( 1998, housepty, mappy,    mappy,    mappy,    mappy_state, empty_init, ROT90, "Jerky", "House Party", MACHINE_SUPPORTS_SAVE )
 GAME( 2001, marpy,    mappy,    mappy,    mappy,    mappy_state, empty_init, ROT90, "Marks Hacks", "Marpy", MACHINE_SUPPORTS_SAVE ) // transparency error
+GAME( 2026, pacmappy, mappy,    mappy,    mappy,    mappy_state, empty_init, ROT90, "Stanimal", "Pac-Mappy", MACHINE_SUPPORTS_SAVE )
+
 GAME( 2011, superpc1, superpac, superpac, superpac, mappy_state, empty_init, ROT90, "Paul Smith", "Super Pac-Man (Super Locksmith sound and gfx hack)", MACHINE_SUPPORTS_SAVE )
 GAME( 1999, superpcn, superpac, superpac, superpac, mappy_state, empty_init, ROT90, "Namco", "Super Pac-Man (Namco)", MACHINE_SUPPORTS_SAVE )
 GAME( 2000, superpcp, superpac, superpac, superpac, mappy_state, empty_init, ROT90, "Blue Justice", "Super Pac-Man Plus", MACHINE_SUPPORTS_SAVE )

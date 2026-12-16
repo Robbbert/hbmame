@@ -804,8 +804,8 @@ msh01
 msh02
 msh03
 msh04
+mshex
 mshexj
-mshexu
 mshvsf01
 mshvsf02
 mshvsf03
@@ -817,7 +817,7 @@ mshvsf08
 mshvsfru
 mshvsfrj
 mshvsfex
-mshvsfej
+mshvsfexj
 mvsc01
 mvsc02
 mvsc03
@@ -1002,6 +1002,8 @@ xmcota01
 xmcota02
 xmcota03
 xmcota04
+xmcotare
+xmcotarej
 xmvsf01
 xmvsf02
 xmvsf03
@@ -4115,6 +4117,7 @@ superpac	//parent
 crackhea	/* Cary Barnhard hack of Mappy */
 housepty	/* Jerky hack of Mappy */
 marpy
+pacmappy
 superpc1	/* Paul Smith */
 superpcn	/* Blue Justice */
 superpcp	/* Blue Justice */
@@ -4313,6 +4316,7 @@ umk3tm20190417
 umk3tm20210809
 umk3plus20190921
 umk3plus20220307                       // umk3pb2
+mk3trlgy
 
 @source:midyunit.cpp
 smashtv                                //parent
@@ -5987,6 +5991,7 @@ adkw                                   // port
 akiradmo
 altbeastn
 amazonn
+another
 asteborg
 atetrisn
 badapple
@@ -6023,6 +6028,7 @@ csw2s01
 csw2s02
 cyborg
 cyborg1
+dbzbr
 ddsprdmo
 didemo
 dinon
@@ -6041,6 +6047,7 @@ foodfn
 fr2         // cd conv no music
 fr2s03      // cd conv with music
 freedoom
+gaidenn
 galaxiann
 galaxiann2
 galpanicn
@@ -6126,6 +6133,7 @@ poknightcd
 poknightfr
 polepos2n
 //prehislen    // stops after a few seconds
+projectz
 psychosn
 pulirulan
 rastann
@@ -6193,10 +6201,12 @@ zintrick07     // full music
 
 @source:neogeosd.cpp
 ngneo                                  // .neo support
+sd_agony
 sd_arena2
 sd_bbusters
 sd_blazstarx
 sd_bublbobl
+sd_chepi
 sd_ginganin
 sd_kodn
 sd_lresortx
@@ -6210,6 +6220,7 @@ sd_viewpoinx
 
 @source:neogeo1.cpp
 2020bb01
+3countb01
 androdun01
 androdun02
 androdun03

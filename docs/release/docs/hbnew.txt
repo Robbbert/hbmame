@@ -3,42 +3,51 @@
 
 2026-12-xx 0.289.8
 
-
+- Mappy and clones: fixed rack test - press 8 to finish the level.
 
 New Games
 ---------------------------------
+- [3countb01]           3 Count Bout: The Big Rumble
 - [androdun03]          Andro Dunos (Developer Menu Unlocked)
+- [another]             Another World
 - [blazstar03]          Blazing Star ++ (v0.1.0)
 - [bucky01]             Bucky O'Hare (Portuguese)
 - [cninjan]             Caveman Ninja (Neo-Geo port, v1.0.3)
 - [cybotsex]            Cyberbots EX (950420U, 2026-12-02)
 - [cybotsexj]           Cyberbots EX (950420J, 2026-12-02)
 - [dimovzr]             Cadillacs and Dinosaurs (4 Players Edition v0.14)
+- [dbzbr]               Dragon Ball Z L'Appel du Destin (Neo-Geo port)
 - [dkong27]             Popeye's Beer Barrel Attack
 - [dstlkcex]            Darkstalkers Chronicle EX (970913U, 2026-12-08)
 - [dstlkcexj]           Vampire Chronicle EX (970913J, 2026-12-08)
 - [dstlkex]             Darkstalkers: The Night Warriors EX (940705U, 2026-12-04)
 - [dstlkexj]            Vampire: The Night Warriors EX (940705J, 2026-12-04)
 - [fantzonen]           Fantasy Zone (Neo-Geo port, beta-3)
+- [gaidenn]             Ninja Gaiden/Shadow Warriors (Neo-Geo port, v0.1.3)
 - [gaunt2s04]           Gauntlet II (Bugfix)
 - [goldnmame]           Golden Poker (MAME tribute edition)
 - [hsf2ex]              Hyper Street Fighter II EX (040202U, 2026-12-12)
 - [hsf2exj]             Hyper Street Fighter II EX (040202J, 2026-12-12)
 - [joyjoy03]            Joy Joy Kid Plus
 - [kof2001s54]          Kof2001 (All Rugal, 2026-11-19)
-- [lresort02]           Last Resort ++ (v0.1.1)
-- [mshexj]              Marvel Super Heroes EX (951117J, 2026-11-29)
-- [mshexu]              Marvel Super Heroes EX (951117U, 2026-11-29)
+- [lresort02]           Last Resort ++ (v0.1.2)
+- [mk3trlgy]            Mortal Kombat Trilogy (Backport, 2026-12-15)
+- [mshex]               Marvel Super Heroes EX (951117U, 2026-12-14)
+- [mshexj]              Marvel Super Heroes EX (951117J, 2026-12-14)
 - [nbajam08]            NBA Jam Tournament Edition 2027
 - [nbajam09]            NBA Jam Tournament Edition Legends
 - [nwarrex]             Night Warriors: Darkstalkers' Revenge EX (950316U, 2026-12-11)
 - [nwarrexj]            Vampire Hunter: Darkstalkers' Revenge EX (950316J, 2026-12-11)
-- [psychosn]            Psycho Soldier (Neo-Geo port, v1.0.0)
+- [pacmappy]            Pac-Mappy
+- [projectz]            Project Z (v1.0)
+- [psychosn]            Psycho Soldier (Neo-Geo port, v1.0.1)
 - [pulirulan]           PuLiRuLa (Neo-Geo port, v1.0.0)
 - [rastann]             Rastan (Neo-Geo port, v1.0.5)
+- [sd_agony]            Agony Reborn (WIP)
 - [sd_bbusters]         Beast Busters (Neo-Geo port)
 - [sd_blazstarx]        Blazing Star X
 - [sd_bublbobl]         Bubble Bobble (Neo-Geo port)
+- [sd_chepi]            Super Chepi Bros
 - [sd_ginganin]         Ginga Ninkyouden (Neo-Geo port)
 - [sd_lresortx]         Last Resort X
 - [sd_mechatt]          Mechanized Attack (Neo-Geo port)
@@ -47,14 +56,16 @@ New Games
 - [sd_samsho2x]         Samurai Shodown II X
 - [sd_streetsm]         Street Smart (Neo-Geo port)
 - [sd_viewpoinx]        Viewpoint X
-- [sfa3max]             Street Fighter Alpha 3 MAX (060207U, Backport, 2026-12-10)
-- [sfz3dup]             Street Fighter Zero 3 Double Upper (060119J, Backport, 2026-12-10)
+- [sfa3max]             Street Fighter Alpha 3 MAX (060207U, Backport, 2026-12-14)
+- [sfz3dup]             Street Fighter Zero 3 Double Upper (060119J, Backport, 2026-12-14)
 - [ssf2re]              Super Street Fighter II: The New Challengers (931005J, English Restoration, 2026-12-02)
 - [ssf2tbre]            Super Street Fighter II: The Tournament Battle (931005J, English Restoration, 2026-12-02)
 - [thunderxn]           Thunder Cross (Neo-Geo port, 2026-11-14)
 - [tumblepn]            Tumble Pop (Neo-Geo port, v1.0.1)
 - [vendettan]           Vendetta (Neo-Geo port, v1.0)
 - [whp15]               World Heroes Perfect R
+- [xmcotare]            X-Men: Children of the Atom (950105J, English Restoration, 2026-12-14)
+- [xmcotarej]           X-Men: Children of the Atom (950105J, Japanese Restoration, 2026-12-14)
 
 
 Updated Games
@@ -62,36 +73,38 @@ Updated Games
 - [cosmogngn]           Cosmo Gang the video (Neo-Geo port, v1.1.5)
 - [csw2s02]             Crossed Swords 2 (Reconstructed Cartridge Music, v2)
 - [jetpac]              Jetpac (v1.1, 2026-12-07)
-- [knightsn]            Knights of the Round (Neo-Geo port, v1.1.4)
+- [knightsn]            Knights of the Round (Neo-Geo port, v1.1.5)
 - [lhpb]                Last Hope (Pink Bullets, hack, v1.4)
-- [mysticrin]           Mystic Riders (Neo-Geo port, v2.0.5)
+- [mshvsfex]            Marvel Super Heroes Vs. Street Fighter EX (970625U, 2026-12-14)
+- [mshvsfexj]           Marvel Super Heroes Vs. Street Fighter EX (970707J, 2026-12-14)
+- [mysticrin]           Mystic Riders (Neo-Geo port, v2.1.1)
 - [nwarrru]             Night Warriors: Darkstalkers' Revenge (950316U, English Restoration, 2026-12-01)
 - [outrunn]             Out Run (Neo-Geo port, v1.0.4)
 - [perfectf]            Perfect Fighter, the (demo v7)
 - [polepos2n]           Pole Position II (Neo-Geo port, v1.0.2)
-- [rtypen]              R-Type (Neo-Geo port, v1.3.4)
+- [rtypen]              R-Type (Neo-Geo port, v1.4.9)
 - [sd_kodn]             King of Dragons, the (Neo-Geo port, v1.5)
 - [sfa2d]               Street Fighter Alpha 2 Dash (960826, PS2 Backport, 2026-12-11)
 - [sfa2ex]              Street Fighter Alpha 2 EX (960826, 2026-12-11)
 - [sfa2g]               Street Fighter Alpha 2 Gold (960826, PS2 Backport, 2026-12-11)
-- [sfa3ru]              Street Fighter Alpha 3 (980904J, English Restoration, 2026-11-28)
-- [sfa3up]              Street Fighter Alpha 3 Upper (060613U, Backport, 2026-12-10)
+- [sfa3ru]              Street Fighter Alpha 3 (980904J, English Restoration, 2026-12-14)
+- [sfa3up]              Street Fighter Alpha 3 Upper (060613U, Backport, 2026-12-14)
 - [sfaexu]              Street Fighter Alpha EX (950727U, Enhanced, 2026-12-11)
 - [sfaru]               Street Fighter Alpha: Warriors' Dreams (950727U, English Restoration, 2026-12-01)
 - [sfz2d]               Street Fighter Zero 2 Dash (960805J, PS2 Backport, 2026-12-11)
 - [sfz2da]              Street Fighter Zero 2 Dash (960826, English, PS2 Backport, 2026-12-11)
 - [sfz2ex]              Street Fighter Zero 2 EX (960805J, 2026-12-11)
-- [sfz3rj]              Street Fighter Zero 3 (980904J, Japanese Restoration, 2026-11-28)
-- [sfz3up]              Street Fighter Zero 3 Upper (060525J, Backport, 2026-12-10)
+- [sfz3rj]              Street Fighter Zero 3 (980904J, Japanese Restoration, 2026-12-14)
+- [sfz3up]              Street Fighter Zero 3 Upper (060525J, Backport, 2026-12-14)
 - [sfzexa]              Street Fighter Zero EX (950727A, Enhanced, 2026-12-11)
 - [sfzexj]              Street Fighter Zero EX (950727J, Enhanced, 2026-12-11)
 - [sfzra]               Street Fighter Zero (950727A, English Restoration, 2026-12-01)
 - [sfzrj]               Street Fighter Zero (950727J, English Restoration, 2026-12-01)
 - [snowbrosn]           Snow Bros (Neo-Geo port, v1.4.4)
-- [sotbn]               Shadow of the Beast (Neo-Geo port, v1.0.5)
+- [sotbn]               Shadow of the Beast (Neo-Geo port, v1.0.6)
 - [ssf2tuc]             Super Street Fighter II EX: The Ultimate Championship (940223U, 2026-12-12)
 - [ssf2xuc]             Super Street Fighter II EX: The Ultimate Championship (940223J, 2026-12-12)
-- [ssridersn]           Sunset Riders (Neo-Geo port, v1.6.3)
+- [ssridersn]           Sunset Riders (Neo-Geo port, v1.7.2)
 - [tmntn]               Teenage Mutant Ninja Turtles (Neo-Geo port, v1.2)
 - [usf2j]               Ultra Street Fighter II: The Final Challengers (940223J, Backport, 2026-12-12)
 - [usf2u]               Ultra Street Fighter II: The Final Challengers (940223U, Backport, 2026-12-12)
@@ -105,8 +118,8 @@ Updated Games
 - [vsavru]              Vampire Savior: The Lord of Vampire (970519U, English Restoration, 2026-12-07)
 - [vsavs01]             Vampire Savior Arrange (970519J, English, 2026-12-07)
 - [vsavs02]             Vampire Savior Arrange (970519J, 2026-12-07)
-- [xmvsfex]             X-Men Vs. Street Fighter EX (USA, 2026-11-29)
-- [xmvsfexj]            X-Men Vs. Street Fighter EX (Japan, 2026-11-29)
+- [xmvsfex]             X-Men Vs. Street Fighter EX (USA, 2026-12-14)
+- [xmvsfexj]            X-Men Vs. Street Fighter EX (Japan, 2026-12-14)
 - [yosaku]              Yosaku
 
 
