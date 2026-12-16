@@ -2302,9 +2302,9 @@ ROM_END
 
 ROM_START( lresort02 ) // lresortpp
 	ROM_REGION( 0x100000, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "024s02.p1", 0, 0x80000, CRC(3e1c4537) SHA1(5107a04a6e6a152a943b16a9f8ebec8104e8b0ae) )
+	ROM_LOAD16_WORD_SWAP( "024s02.p1", 0, 0x80000, CRC(b8ed3196) SHA1(fe4ad449ae4b789b5760bcfa16f982fa9033f88a) )
 
-	NEO_SFIX_128K( "024s02.s1", CRC(cb807ac1) SHA1(6f32963b1d28dbfccf204c263a064beca8b85ff5) )
+	NEO_SFIX_128K( "024s02.s1", CRC(1e8ed2a1) SHA1(34cd377e8d5815af2cdd1917f5dbdad0af672bda) )
 
 	NEO_BIOS_AUDIO_128K( "024.m1", CRC(cec19742) SHA1(ab6c6ba7737e68d2420a0617719c6d4c89039c45) )
 
@@ -5341,7 +5341,7 @@ GAME( 2004, lans2004s01,    shocktr2, neogeo,        neogeo,   neogeo_state, ini
 GAME( 1990, lbowling01,     lbowling, neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "CD_conv", "League Bowling (CD Conversion)", MACHINE_SUPPORTS_SAVE )
 // Last Resort
 GAME( 1992, lresort01,      lresort,  neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "Xyahzhs", "Last Resort (Plus Max)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, lresort02,      lresort,  neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "Bendk97", "Last Resort ++ (v0.1.1)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, lresort02,      lresort,  neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "Bendk97", "Last Resort ++ (v0.1.2)", MACHINE_SUPPORTS_SAVE )
 // Magical Drop III
 GAME( 2018, magdrop3s01,    magdrop3, neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "GSC2007", "Magical Drop III (Enable Hidden Characters V1)", MACHINE_SUPPORTS_SAVE )
 GAME( 2018, magdrop3s02,    magdrop3, neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "GSC2007/Shyma.X/Gaston90", "Magical Drop III (Remix Edition 1.0, 2018-08-03)", MACHINE_SUPPORTS_SAVE )
