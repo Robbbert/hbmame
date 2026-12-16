@@ -3,7 +3,7 @@
 
 2026-12-xx 0.289.8
 
-
+- Mappy and clones: fixed rack test - press 8 to finish the level.
 
 New Games
 ---------------------------------
@@ -33,6 +33,7 @@ New Games
 - [nbajam09]            NBA Jam Tournament Edition Legends
 - [nwarrex]             Night Warriors: Darkstalkers' Revenge EX (950316U, 2026-12-11)
 - [nwarrexj]            Vampire Hunter: Darkstalkers' Revenge EX (950316J, 2026-12-11)
+- [pacmappy]            Pac-Mappy
 - [psychosn]            Psycho Soldier (Neo-Geo port, v1.0.0)
 - [pulirulan]           PuLiRuLa (Neo-Geo port, v1.0.0)
 - [rastann]             Rastan (Neo-Geo port, v1.0.5)
