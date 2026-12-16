@@ -7,6 +7,7 @@
 
 New Games
 ---------------------------------
+- [3countb01]           3 Count Bout: The Big Rumble
 - [androdun03]          Andro Dunos (Developer Menu Unlocked)
 - [blazstar03]          Blazing Star ++ (v0.1.0)
 - [bucky01]             Bucky O'Hare (Portuguese)
@@ -31,6 +32,7 @@ New Games
 - [psychosn]            Psycho Soldier (Neo-Geo port, v1.0.0)
 - [pulirulan]           PuLiRuLa (Neo-Geo port, v1.0.0)
 - [rastann]             Rastan (Neo-Geo port, v1.0.5)
+- [sd_agony]            Agony Reborn (WIP)
 - [sd_bbusters]         Beast Busters (Neo-Geo port)
 - [sd_blazstarx]        Blazing Star X
 - [sd_bublbobl]         Bubble Bobble (Neo-Geo port)

@@ -6188,6 +6188,7 @@ zintrick07     // full music
 
 @source:neogeosd.cpp
 ngneo                                  // .neo support
+sd_agony
 sd_arena2
 sd_bbusters
 sd_blazstarx
@@ -6205,6 +6206,7 @@ sd_viewpoinx
 
 @source:neogeo1.cpp
 2020bb01
+3countb01
 androdun01
 androdun02
 androdun03

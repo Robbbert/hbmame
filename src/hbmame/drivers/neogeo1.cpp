@@ -78,6 +78,29 @@ ROM_START( 2020bb01 ) // 2020bbcd
 ROM_END
 
 
+/****************
+ 3 Count Bout
+*****************/
+ROM_START( 3countb01 ) // The Big Rumble
+	ROM_REGION( 0x100000, "maincpu", 0 )
+	ROM_LOAD16_WORD_SWAP( "043.p1", 0x000000, 0x100000, CRC(6477478d) SHA1(ef47014d3e4d0be2d0236bd9dfb9c3d24659fb9f) )
+
+	NEO_SFIX_128K( "043.s1",CRC(4227c6c2) SHA1(31f3e57cc0d639637e347ceebe01f0d852a1f0ce) )
+
+	NEO_BIOS_AUDIO_128K( "043.m1", CRC(7eab59cb) SHA1(5ae4107457e091f73960bfba39b589ae36d51ca3) )
+
+	ROM_REGION( 0x400000, "ymsnd:adpcma", 0 )
+	ROM_LOAD( "043.v1", 0x000000, 0x200000, CRC(63688ce8) SHA1(5c6ac29a0cc0655a87cfe3ada8706838b86b86e4) )
+	ROM_LOAD( "043.v2", 0x200000, 0x200000, CRC(c69a827b) SHA1(f5197ea87bb6573fa6aef3a1713c3679c58c1e74) )
+
+	ROM_REGION( 0x800000, "sprites", 0 )
+	ROM_LOAD16_BYTE( "043.c1", 0x000000, 0x200000, CRC(473afc14) SHA1(187e9dd9af73ff01a9d7021dc69080dc70e4663e) )
+	ROM_LOAD16_BYTE( "043.c2", 0x000001, 0x200000, CRC(394a80b4) SHA1(19cbaad812164917df40667a0d3bea2cc37d4bda) )
+	ROM_LOAD16_BYTE( "043.c3", 0x400000, 0x200000, CRC(2100223e) SHA1(0d28a8703b5ce1d4e8249ac4a5015433c8eab1ed) )
+	ROM_LOAD16_BYTE( "043.c4", 0x400001, 0x200000, CRC(fb6587c8) SHA1(1eecbc2dd34d8e8c62d7f09f856b45a486f75933) )
+ROM_END
+
+
 /***********
  Andro Dunos
 **************/
@@ -5193,6 +5216,8 @@ ROM_END
 //    YEAR  NAME            PARENT    MACHINE        INPUT     CLASS         INIT          MONITOR COMPANY                 FULLNAME FLAGS
 // 2020 Super Baseball
 GAME( 1991, 2020bb01,       2020bb,   neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "CD_conv", "2020 Super Baseball (CD conversion)", MACHINE_SUPPORTS_SAVE )
+// 3 Count Bout
+GAME( 2026, 3countb01,      3countb,  neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "No-Talent Team", "3 Count Bout: The Big Rumble", MACHINE_SUPPORTS_SAVE )
 // Andro Dunos
 GAME( 2009, androdun01,     androdun, neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "pipi899", "Andro Dunos (Ex Super version, 2009-02-10)", MACHINE_SUPPORTS_SAVE )
 GAME( 1992, androdun02,     androdun, neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "Xyahzhs", "Andro Dunos (Plus Max)", MACHINE_SUPPORTS_SAVE )
