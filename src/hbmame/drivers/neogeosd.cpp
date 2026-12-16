@@ -453,6 +453,12 @@ ROM_START( ngneo )
 	NEOSD_BASE
 ROM_END
 
+ROM_START( sd_agony ) // #0AA1 French - will change to English if it becomes available
+	NEOSD_BASE
+	ROM_REGION( 0x5241000, "user", 0 )
+	ROM_LOAD( "agony.neo", 0, 0x5241000, CRC(caaf3889) SHA1(b1bb65d5164bdbaa024e034f975858494730fd3b) ) // wip version
+ROM_END
+
 ROM_START( sd_arena2 ) // #2602
 	NEOSD_BASE
 	ROM_REGION( 0x5c1000, "user", 0 )
@@ -561,6 +567,7 @@ ROM_END
 
 /*    YEAR  NAME          PARENT    MACHINE   INPUT    CLASS         INIT    */
 GAME( 1990, ngneo,        neogeo,   ngneo,    neogeo,  neosd_class,  empty_init,  ROT0, "SNK", "Neo-Geo .neo support", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, sd_agony,     neogeo,   neogeo,   neogeo,  neosd_class,  init_neosd,  ROT0, "No-Talent Team", "Agony Reborn (WIP)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, sd_arena2,    neogeo,   neogeo,   neogeo,  neosd_class,  init_neosd,  ROT0, "Delarfab", "Arena 2 (v3)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, sd_bbusters,  neogeo,   neogeo,   neogeo,  neosd_class,  init_neosd,  ROT0, "PepAlacant", "Beast Busters (Neo-Geo port)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, sd_blazstarx, neogeo,   neogeo,   neogeo,  neosd_class,  init_neosd,  ROT0, "Nasprich", "Blazing Star X", MACHINE_SUPPORTS_SAVE )
