@@ -64,6 +64,21 @@ static INPUT_PORTS_START( dinohz )
 	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_START3 )
 INPUT_PORTS_END
 
+// ViZoR: Cadillacs and Dinosaurs 4 Players Edition - P4 controls at 0xf1c003 (IN3)
+static INPUT_PORTS_START( dimovzr )
+	PORT_INCLUDE( dino )
+
+	PORT_MODIFY("IN3")      /* Player 4 */
+	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_JOYSTICK_RIGHT ) PORT_8WAY PORT_PLAYER(4)
+	PORT_BIT( 0x02, IP_ACTIVE_LOW, IPT_JOYSTICK_LEFT ) PORT_8WAY PORT_PLAYER(4)
+	PORT_BIT( 0x04, IP_ACTIVE_LOW, IPT_JOYSTICK_DOWN ) PORT_8WAY PORT_PLAYER(4)
+	PORT_BIT( 0x08, IP_ACTIVE_LOW, IPT_JOYSTICK_UP ) PORT_8WAY PORT_PLAYER(4)
+	PORT_BIT( 0x10, IP_ACTIVE_LOW, IPT_BUTTON1 ) PORT_PLAYER(4)
+	PORT_BIT( 0x20, IP_ACTIVE_LOW, IPT_BUTTON2 ) PORT_PLAYER(4)
+	PORT_BIT( 0x40, IP_ACTIVE_LOW, IPT_COIN4 )
+	PORT_BIT( 0x80, IP_ACTIVE_LOW, IPT_START4 )
+INPUT_PORTS_END
+
 
 /********************************************************************
 *
@@ -769,6 +784,37 @@ ROM_START( dinon04 ) //dino99j
 
 	ROM_REGION( 0x80, "control", 0 )
 	ROM_LOAD( "dinob.key", 0x00, 0x80, CRC(171140c4) SHA1(d1db4e37e22fa6ae03c2bca4fdb698399d98c15f) )
+ROM_END
+
+// ViZoR: Cadillacs and Dinosaurs 4 Players Edition
+ROM_START( dimovzr )
+	ROM_REGION( CODE_SIZE, "maincpu", 0 )
+	ROM_LOAD16_WORD_SWAP( "c25vzr.p1", 0x000000, 0x80000, CRC(a42cc9cc) SHA1(d2302e9b8845042471c9e78b9c4082cf1278e2e2) )
+	ROM_LOAD16_WORD_SWAP( "c25vzr.p2", 0x080000, 0x80000, CRC(2a34dc8b) SHA1(e737a473293149b280e157cccd4ab0761344f593) )
+	ROM_LOAD16_WORD_SWAP( "c25vzr.p3", 0x100000, 0x80000, CRC(82d14a05) SHA1(221ef2d1bbfbdd35da5f97611b89756d35d2b51e) )
+
+	ROM_REGION( 0x400000, "gfx", 0 )
+	ROM_LOAD64_WORD( "c25vzr.c01", 0x000000, 0x80000, CRC(cdf708eb) SHA1(f59399192e04246398c6a472646d0f9c58b47304) )
+	ROM_LOAD64_WORD( "c25vzr.c03", 0x000002, 0x80000, CRC(35159970) SHA1(a4fe9be8d656df4bb2a0b2e33fe91eff117ccfbe) )
+	ROM_LOAD64_WORD( "c25vzr.c05", 0x000004, 0x80000, CRC(d2e6ede2) SHA1(ba968ecd5844db0a0fdeb26e9a31a4bc4cb26ab7) )
+	ROM_LOAD64_WORD( "c25vzr.c07", 0x000006, 0x80000, CRC(0710c36e) SHA1(cc9b8cb96f7e79daf82c3057d72261326a83a4a8) )
+	ROM_LOAD64_WORD( "c25.c17",  0x200000, 0x80000, CRC(470befee) SHA1(a42e38319e9b7424381352512f11bd8edf0bbb96) )
+	ROM_LOAD64_WORD( "c25.c19",  0x200002, 0x80000, CRC(22bfb7a3) SHA1(c44959bd3d42b9fc8ecb482dfaf63fbd469d2c3e) )
+	ROM_LOAD64_WORD( "c25.c21",  0x200004, 0x80000, CRC(e7599ac4) SHA1(0e788a38547a8701115d01190ddeaca64388db4d) )
+	ROM_LOAD64_WORD( "c25.c23",  0x200006, 0x80000, CRC(211b4b15) SHA1(374f6b185faa0f14f5c45b9b1d60d0772d93fb17) )
+
+	ROM_REGION( 0x28000, "audiocpu", 0 )
+	ROM_LOAD( "c25.m1",    0x00000, 0x08000, CRC(605fdb0b) SHA1(9da90ddc6513aaaf2260f0c69719c6b0e585ba8c) )
+	ROM_CONTINUE(           0x10000, 0x18000 )
+
+	ROM_REGION( 0x200000, "qsound", 0 )
+	ROM_LOAD( "c25.q1",   0x000000, 0x80000, CRC(60927775) SHA1(f8599bc84c38573ebbe8685822c58b6a38b50462) )
+	ROM_LOAD( "c25.q2",   0x080000, 0x80000, CRC(770f4c47) SHA1(fec8ef00a6669d4d5e37787ecc7b58ee46709326) )
+	ROM_LOAD( "c25.q3",   0x100000, 0x80000, CRC(2f273ffc) SHA1(f0de462f6c4d251911258e0ebd886152c14d1586) )
+	ROM_LOAD( "c25.q4",   0x180000, 0x80000, CRC(2c67821d) SHA1(6e2528d0b22508300a6a142a796dd3bf53a66946) )
+
+	ROM_REGION( 0x80, "control", 0 )
+	ROM_LOAD( "dino.key", 0x00, 0x80, CRC(6cf0c283) SHA1(9da83b20665b565acb7e127a8e78adbcb6629175) )
 ROM_END
 
 ROM_START( dino001 )
@@ -7943,6 +7989,7 @@ GAME( 1993, dinon01,       dino,     qsound,     dinohz,   dino_class, init_dino
 GAME( 2017, dinon02,       dino,     qsound,     dino,     dino_class, init_dino,     ROT0, "hack", "Jurassic 99 (Plus, 2017-11-13)" , MACHINE_SUPPORTS_SAVE )
 GAME( 2020, dinon03,       dino,     qsound,     dino,     dino_class, init_dinohb,   ROT0, "hack", "Jurassic 99 (Enhanced Edition, 2020-06-17)", MACHINE_SUPPORTS_SAVE )
 GAME( 2020, dinon04,       dino,     qsound,     dino,     dino_class, init_dinohb,   ROT0, "hack", "Jurassic 99 (2020-06-04)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, dimovzr,       dino,     qsound,     dimovzr,  dino_class, init_dino,     ROT0, "ViZoR", "Cadillacs and Dinosaurs (4 Players Edition v0.14)", MACHINE_SUPPORTS_SAVE )
 GAME( 1993, dino001,       dino,     qsound,     dino,     dino_class, init_dino,     ROT0, "Ydmis", "Cadillacs and Dinosaurs (Weapon Items Bazooka)", MACHINE_SUPPORTS_SAVE )
 GAME( 1993, dino002,       dino,     qsound,     dino,     dino_class, init_dino,     ROT0, "Ydmis", "Cadillacs and Dinosaurs (Weapon Items Club)", MACHINE_SUPPORTS_SAVE )
 GAME( 1993, dino003,       dino,     qsound,     dino,     dino_class, init_dino,     ROT0, "Ydmis", "Cadillacs and Dinosaurs (Weapon Items Dynamite or Grenade)", MACHINE_SUPPORTS_SAVE )
