@@ -44,6 +44,7 @@ New Games
 - [sd_bbusters]         Beast Busters (Neo-Geo port)
 - [sd_blazstarx]        Blazing Star X
 - [sd_bublbobl]         Bubble Bobble (Neo-Geo port)
+- [sd_chepi]            Super Chepi Bros
 - [sd_ginganin]         Ginga Ninkyouden (Neo-Geo port)
 - [sd_lresortx]         Last Resort X
 - [sd_mechatt]          Mechanized Attack (Neo-Geo port)

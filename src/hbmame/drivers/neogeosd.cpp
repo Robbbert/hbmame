@@ -483,10 +483,16 @@ ROM_START( sd_bublbobl ) // #0778
 	ROM_LOAD( "bublbobl.neo", 0, 0xf41000, CRC(c211654c) SHA1(98abebbf93e979f33fb201f72f00f1e1371d9ab0) ) // v1.0
 ROM_END
 
+ROM_START( sd_chepi ) // #0539
+	NEOSD_BASE
+	ROM_REGION( 0x2d1000, "user", 0 )
+	ROM_LOAD( "chepi.neo", 0, 0x2d1000, CRC(fea95a8f) SHA1(ab8beb16359c009f4afa82bcff9973f027150300) )
+ROM_END
+
 ROM_START( sd_ffightn ) // #0772
 	NEOSD_BASE
 	ROM_REGION( 0x2141000, "user", 0 )
-	ROM_LOAD( "ffightn.neo",  0, 0x2141000, CRC(90cf85ba) SHA1(bef40700cf278e4cf0a57053b17df71dbd2ccf07) ) // beta-1.0.1
+	ROM_LOAD( "ffightn.neo", 0, 0x2141000, CRC(90cf85ba) SHA1(bef40700cf278e4cf0a57053b17df71dbd2ccf07) ) // beta-1.0.1
 ROM_END
 
 ROM_START( sd_ginganin ) // #0777
@@ -572,6 +578,7 @@ GAME( 2026, sd_arena2,    neogeo,   neogeo,   neogeo,  neosd_class,  init_neosd,
 GAME( 2026, sd_bbusters,  neogeo,   neogeo,   neogeo,  neosd_class,  init_neosd,  ROT0, "PepAlacant", "Beast Busters (Neo-Geo port)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, sd_blazstarx, neogeo,   neogeo,   neogeo,  neosd_class,  init_neosd,  ROT0, "Nasprich", "Blazing Star X", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, sd_bublbobl,  neogeo,   neogeo,   neogeo,  neosd_class,  init_neosd,  ROT0, "PepAlacant", "Bubble Bobble (Neo-Geo port)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, sd_chepi,     neogeo,   neogeo,   neogeo,  neosd_class,  init_neosd,  ROT0, "Mixerjdp", "Super Chepi Bros", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, sd_ffightn,   neogeo,   neogeo,   neogeo,  neosd_class,  init_neosd,  ROT0, "Vendza", "Final Fight Neo (beta-1.0.1)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, sd_ginganin,  neogeo,   neogeo,   neogeo,  neosd_class,  init_neosd,  ROT0, "PepAlacant", "Ginga Ninkyouden (Neo-Geo port)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, sd_kodn,      neogeo,   neogeo,   neogeo,  neosd_class,  init_neosd,  ROT0, "Teo Tormo", "King of Dragons, the (Neo-Geo port, v1.5)", MACHINE_SUPPORTS_SAVE )
