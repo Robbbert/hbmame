@@ -154,6 +154,7 @@ public:
 
 	void pc9821ce(machine_config &config) ATTR_COLD;
 //  void pc9821ce2(machine_config &config) ATTR_COLD;
+	void pc9821cx2(machine_config &config) ATTR_COLD;
 	void pc9821cx3(machine_config &config) ATTR_COLD;
 
 protected:
@@ -192,6 +193,19 @@ public:
 	void pc9821xa16(machine_config &config) ATTR_COLD;
 	void pc9821xv13(machine_config &config) ATTR_COLD;
 //  void pc9821xs(machine_config &config) ATTR_COLD;
+	void pc9801bx4(machine_config &config) ATTR_COLD;
+
+protected:
+	void pc9821xe10_map(address_map &map) ATTR_COLD;
+	void pc9821xe10_io(address_map &map) ATTR_COLD;
+
+	virtual void itf_43d_bank_w(offs_t offset, uint8_t data) override;
+	virtual void cbus_43f_bank_w(offs_t offset, uint8_t data) override;
+private:
+	DECLARE_MACHINE_START(pc9821xe10);
+	DECLARE_MACHINE_RESET(pc9821xe10);
+
+	u8 m_port9894;
 };
 
 // Mate R
