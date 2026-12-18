@@ -1,7 +1,7 @@
 ﻿What's new in HBMAME
 ====================
 
-2026-12-xx 0.289.8
+2026-12-18 0.289.8
 
 - Mappy and clones: fixed rack test - press 8 to finish the level.
 

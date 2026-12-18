@@ -7,7 +7,8 @@
 **************/
 ROM_START( jetpac )
 	ROM_REGION( 0x10000, "maincpu", 0 )
-	ROM_LOAD( "jetpac.ic10",      0x00000, 0xf000, CRC(f06281c4) SHA1(6779514eee8e212c7bd46ff805784a3ae0beb4ac) )
+	//ROM_LOAD( "jetpac.ic10",      0x00000, 0xf000, CRC(f06281c4) SHA1(6779514eee8e212c7bd46ff805784a3ae0beb4ac) ) // v1.0
+	ROM_LOAD( "jetpac.ic10",      0x00000, 0xf000, CRC(16c71f9e) SHA1(c55c393eb106cb1a8de7a512a8139618b0b18e58) ) // v1.1
 
 	ROM_REGION( 0x20000, "maincpu:gfx", 0 )
 	ROM_LOAD16_BYTE( "jetpac.ic9", 0x00000, 0x10000, CRC(83e284a4) SHA1(fe03d76546e4f01ae1ac001ffcde87337dc346b1) )
@@ -133,7 +134,7 @@ ROM_END
 
 /*    YEAR  NAME         PARENT    MACHINE    INPUT      CLASS              INIT          MONITOR   COMPANY     FULLNAME FLAGS */
 // Homebrew
-GAME( 2026, jetpac,      0,        plotting,  plotting,  taitol_1cpu_state, empty_init,     ROT0,   "Sokurah", "Jetpac (v1.0, 2026-10-14)", 0 )
+GAME( 2026, jetpac,      0,        plotting,  plotting,  taitol_1cpu_state, empty_init,     ROT0,   "Sokurah", "Jetpac (v1.1, 2026-12-07)", 0 )
 GAME( 2015, sokoban,     0,        plotting,  plotting,  taitol_1cpu_state, empty_init,     ROT0,   "cmonkey", "Sokoban LE", 0 )
 GAME( 2015, speccies,    0,        plotting,  plotting,  taitol_1cpu_state, empty_init,     ROT0,   "Sokurah", "Speccies 2", 0 )
 GAME( 2018, sqij,        0,        plotting,  plotting,  taitol_1cpu_state, empty_init,     ROT0,   "Sokurah", "SQIJ!", 0 )

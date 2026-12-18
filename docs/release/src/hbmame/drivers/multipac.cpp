@@ -7,6 +7,9 @@
      Game choice is done via a menu
 **********************************************/
 
+#include "puckman.h"
+#include "machine/nvram.h"
+
 void puckman_state::m96in1_rombank_w(u8 data)
 {
 	data &= 0x0f;
@@ -671,6 +674,29 @@ void puckman_state::init_superabc()
 /********************************
  Graphics layouts
  ********************************/
+
+static const gfx_layout tilelayout =
+{
+	8,8,    /* 8*8 characters */
+	RGN_FRAC(1,2),    /* 256 characters */
+	2,  /* 2 bits per pixel */
+	{ 0, 4 },   /* the two bitplanes for 4 pixels are packed into one byte */
+	{ 8*8+0, 8*8+1, 8*8+2, 8*8+3, 0, 1, 2, 3 }, /* bits are packed in groups of four */
+	{ 0*8, 1*8, 2*8, 3*8, 4*8, 5*8, 6*8, 7*8 },
+	16*8    /* every char takes 16 bytes */
+};
+
+
+static const gfx_layout spritelayout =
+{
+	16,16,  /* 16*16 sprites */
+	RGN_FRAC(1,2),  /* 64 sprites */
+	2,  /* 2 bits per pixel */
+	{ 0, 4 },   /* the two bitplanes for 4 pixels are packed into one byte */
+	{ 8*8, 8*8+1, 8*8+2, 8*8+3, 16*8+0, 16*8+1, 16*8+2, 16*8+3, 24*8+0, 24*8+1, 24*8+2, 24*8+3, 0, 1, 2, 3 },
+	{ 0*8, 1*8, 2*8, 3*8, 4*8, 5*8, 6*8, 7*8, 32*8, 33*8, 34*8, 35*8, 36*8, 37*8, 38*8, 39*8 },
+	64*8    /* every sprite takes 64 bytes */
+};
 
 static GFXDECODE_START( gfx_96in1 )
 	GFXDECODE_ENTRY( "gfx1", 0x00000, tilelayout,   0, 32 )

@@ -12,75 +12,38 @@ Galaxian-like game with biplanes, running on Space Invaders hardware
 
 *******************************************************************************************/
 
-#include "emu.h"
-#include "cpu/i8085/i8085.h"
-#include "machine/mb14241.h"
+#include "invcomm.h"
 #include "sound/discrete.h"
 #include "sound/samples.h"
-#include "screen.h"
-#include "speaker.h"
 #include "galactic.lh"
+
+#undef  MW8080BW_HBEND
+#define MW8080BW_HBEND                    0x004
+#undef  MW8080BW_HPIXCOUNT
+#define MW8080BW_HPIXCOUNT                MW8080BW_HBSTART + 5
 
 namespace {
 
-#define MW8080BW_MASTER_CLOCK             (19968000.0)
-#define MW8080BW_CPU_CLOCK                (MW8080BW_MASTER_CLOCK / 10)
-#define MW8080BW_PIXEL_CLOCK              (MW8080BW_MASTER_CLOCK / 4)
-#define MW8080BW_HTOTAL                   (0x140)
-#define MW8080BW_HBEND                    (0x000)
-#define MW8080BW_HBSTART                  (0x100)
-#define MW8080BW_VTOTAL                   (0x106)
-#define MW8080BW_VBEND                    (0x000)
-#define MW8080BW_VBSTART                  (0x0e0)
-#define MW8080BW_VCOUNTER_START_NO_VBLANK (0x020)
-#define MW8080BW_VCOUNTER_START_VBLANK    (0x0da)
-#define MW8080BW_INT_TRIGGER_COUNT_1      (0x080)
-#define MW8080BW_INT_TRIGGER_VBLANK_1     (0)
-#define MW8080BW_INT_TRIGGER_COUNT_2      MW8080BW_VCOUNTER_START_VBLANK
-#define MW8080BW_INT_TRIGGER_VBLANK_2     (1)
-#define MW8080BW_HPIXCOUNT                MW8080BW_HBSTART + 6
-
-class sm_state : public driver_device
+class sm_state : public invcomm_class
 {
 public:
 	sm_state(const machine_config &mconfig, device_type type, const char *tag)
-		: driver_device(mconfig, type, tag)
-		, m_maincpu(*this,"maincpu")
-		, m_p_ram(*this, "ram")
+		: invcomm_class(mconfig, type, tag)
 		, m_discrete(*this, "discrete")
-		, m_samples(*this, "samples")
-		, m_screen(*this, "screen")
 	{ }
 
 	void galactic(machine_config &config);
 
 private:
 
-	bool m_flip_screen = false;
-	u8 m_port_1_last_extra = 0U;
-	u8 m_port_2_last_extra = 0U;
-	emu_timer *m_interrupt_timer = nullptr;
-	u8 port_02_r();
-	void port_03_w(u8 data);
-	void port_05_w(u8 data);
-	void port_07_w(u8 data);
-	void machine_start() override;
-	void machine_reset() override;
-	u8 vpos_to_vysnc_chain_counter( int vpos );
-	int vysnc_chain_counter_to_vpos( u8 counter, int vblank );
-	u32 screen_update_galactic(screen_device &screen, bitmap_rgb32 &bitmap, const rectangle &cliprect);
-	bool m_int_enable = 0;
-	void int_enable_w(int);
-	attotime m_interrupt_time;
-	TIMER_CALLBACK_MEMBER(interrupt_trigger);
-	IRQ_CALLBACK_MEMBER(interrupt_vector);
+	u8 port02_r();
+	void port03_w(u8 data);
+	void port05_w(u8 data);
+	void port07_w(u8 data);
+	u32 screen_update(screen_device &screen, bitmap_rgb32 &bitmap, const rectangle &cliprect);
 	void mem_map(address_map &map);
 	void io_map(address_map &map);
-	required_device<i8080_cpu_device> m_maincpu;
-	required_shared_ptr<u8> m_p_ram;
 	required_device<discrete_sound_device> m_discrete;
-	required_device<samples_device> m_samples;
-	required_device<screen_device> m_screen;
 };
 
 static const discrete_dac_r1_ladder galactic_music_dac =
@@ -180,200 +143,91 @@ DISCRETE_SOUND_START(galactic_disc)
 
 DISCRETE_SOUND_END
 
-void sm_state::port_07_w(u8 data)
+void sm_state::port07_w(u8 data)
 {
 	m_discrete->write(NODE_01, data | 0xc0);
 }
 
-void sm_state::port_03_w(u8 data)
+void sm_state::port03_w(u8 data)
 {
-	u8 rising_bits = data & ~m_port_1_last_extra;
+	u8 rising_bits = data & ~m_port03;
 
 	if (BIT(rising_bits, 1)) m_samples->start(2, 2);     /* Killed an enemy */
 	if (BIT(rising_bits, 2)) m_samples->start(1, 1);     /* Lost a life */
 
-	m_port_1_last_extra = data;
+	m_port03 = data;
 }
 
 // bits 0-3 make a variable background tone
-void sm_state::port_05_w(u8 data)
+void sm_state::port05_w(u8 data)
 {
-	if (BIT(m_port_1_last_extra, 5))
+	if (BIT(m_port03, 5))
 		m_discrete->write(NODE_02, data & 0x0f);
 	else
 		m_discrete->write(NODE_02, 0);
 
-	u8 rising_bits = data & ~m_port_2_last_extra;
+	u8 rising_bits = data & ~m_port05;
 
 	if (BIT(rising_bits, 4)) m_samples->start(0, 0);     /* Shoot */
 
 	m_flip_screen = BIT(data, 5) & ioport("CAB")->read();
 
-	m_port_2_last_extra = data;
+	m_port05 = data;
 }
 
-u8 sm_state::vpos_to_vysnc_chain_counter( int vpos )
-{
-	/* convert from a vertical position to the actual values on the vertical sync counters */
-	u8 counter;
-	int vblank = (vpos >= MW8080BW_VBSTART);
-
-	if (vblank)
-		counter = vpos - MW8080BW_VBSTART + MW8080BW_VCOUNTER_START_VBLANK;
-	else
-		counter = vpos + MW8080BW_VCOUNTER_START_NO_VBLANK;
-
-	return counter;
-}
-
-
-int sm_state::vysnc_chain_counter_to_vpos( u8 counter, int vblank )
-{
-	/* convert from the vertical sync counters to an actual vertical position */
-	int vpos;
-
-	if (vblank)
-		vpos = counter - MW8080BW_VCOUNTER_START_VBLANK + MW8080BW_VBSTART;
-	else
-		vpos = counter - MW8080BW_VCOUNTER_START_NO_VBLANK;
-
-	return vpos;
-}
-
-TIMER_CALLBACK_MEMBER(sm_state::interrupt_trigger)
-{
-	int const vpos = m_screen->vpos();
-	uint8_t const counter = vpos_to_vysnc_chain_counter(vpos);
-
-	if (m_int_enable)
-	{
-		m_maincpu->set_input_line(0, ASSERT_LINE);
-		m_interrupt_time = machine().time();
-	}
-	else
-		m_maincpu->set_input_line(0, CLEAR_LINE);
-
-	// set up for next interrupt
-	uint8_t next_counter;
-	int next_vblank;
-	if (counter == MW8080BW_INT_TRIGGER_COUNT_1)
-	{
-		next_counter = MW8080BW_INT_TRIGGER_COUNT_2;
-		next_vblank = MW8080BW_INT_TRIGGER_VBLANK_2;
-	}
-	else
-	{
-		next_counter = MW8080BW_INT_TRIGGER_COUNT_1;
-		next_vblank = MW8080BW_INT_TRIGGER_VBLANK_1;
-	}
-
-	int const next_vpos = vysnc_chain_counter_to_vpos(next_counter, next_vblank);
-	m_interrupt_timer->adjust(m_screen->time_until_pos(next_vpos));
-}
-
-void sm_state::int_enable_w(int state)
-{
-	m_int_enable = state;
-}
-
-IRQ_CALLBACK_MEMBER(sm_state::interrupt_vector)
-{
-	int vpos = m_screen->vpos();
-	// MAME scheduling quirks cause this to happen more often than you might think, in fact far too often
-	if (machine().time() < m_interrupt_time)
-		vpos++;
-	uint8_t counter = vpos_to_vysnc_chain_counter(vpos);
-	uint8_t vector = 0xc7 | ((counter & 0x40) >> 2) | ((~counter & 0x40) >> 3);
-
-	m_maincpu->set_input_line(0, CLEAR_LINE);
-	return vector;
-}
-
-/*************************************
- *
- *  Machine setup
- *
- *************************************/
-
-void sm_state::machine_start()
-{
-	m_interrupt_timer = timer_alloc(FUNC(sm_state::interrupt_trigger), this);
-}
-
-
-/*************************************
- *
- *  Machine reset
- *
- *************************************/
-
-void sm_state::machine_reset()
-{
-	int vpos = vysnc_chain_counter_to_vpos(MW8080BW_INT_TRIGGER_COUNT_1, MW8080BW_INT_TRIGGER_VBLANK_1);
-	m_interrupt_timer->adjust(m_screen->time_until_pos(vpos));
-
-	m_interrupt_time = attotime::zero;
-}
-
-
-
-u32 sm_state::screen_update_galactic(screen_device &screen, bitmap_rgb32 &bitmap, const rectangle &cliprect)
+u32 sm_state::screen_update(screen_device &screen, bitmap_rgb32 &bitmap, const rectangle &cliprect)
 {
 	u8 x = 0;
 	u8 y = MW8080BW_VCOUNTER_START_NO_VBLANK;
-	u8 video_data = 0;
-	u8 flip = m_flip_screen;
+	u8 data = 0;
+	pen_t pens[2] = { rgb_t(0,0,0), rgb_t(255,255,255) };
 
 	while (1)
 	{
-		/* plot the current pixel */
-		pen_t pen = (video_data & 0x01) ? rgb_t(255,255,255) : rgb_t(0,0,0);
-
-		if (flip)
-			bitmap.pix(MW8080BW_VBSTART - 1 - (y - MW8080BW_VCOUNTER_START_NO_VBLANK), MW8080BW_HPIXCOUNT - 1 - x) = pen;
+		// plot the current pixel
+		if (m_flip_screen)
+			bitmap.pix(MW8080BW_VBSTART - 1 - (y - MW8080BW_VCOUNTER_START_NO_VBLANK), MW8080BW_HPIXCOUNT - 1 - x) = pens[data & 1];
 		else
-			bitmap.pix(y - MW8080BW_VCOUNTER_START_NO_VBLANK, x) = pen;
+			bitmap.pix(y - MW8080BW_VCOUNTER_START_NO_VBLANK, x) = pens[data & 1];
 
-		/* next pixel */
-		video_data = video_data >> 1;
+		// next pixel
+		data >>= 1;
 		x++;
 
-		/* end of line? */
+		// end of line?
 		if (x == 0)
 		{
-			/* yes, flush out the shift register */
+			// yes, flush out the shift register
 			for (u8 i = 0; i < 4; i++)
 			{
-				pen = (video_data & 0x01) ? rgb_t(255,255,255) : rgb_t(0,0,0);
-
-				if (flip)
-					bitmap.pix(MW8080BW_VBSTART - 1 - (y - MW8080BW_VCOUNTER_START_NO_VBLANK), MW8080BW_HPIXCOUNT - 1 - (256 + i)) = pen;
+				if (m_flip_screen)
+					bitmap.pix(MW8080BW_VBSTART - 1 - (y - MW8080BW_VCOUNTER_START_NO_VBLANK), MW8080BW_HPIXCOUNT - 1 - (256 + i)) = pens[data & 1];
 				else
-					bitmap.pix(y - MW8080BW_VCOUNTER_START_NO_VBLANK, 256 + i) = pen;
+					bitmap.pix(y - MW8080BW_VCOUNTER_START_NO_VBLANK, 256 + i) = pens[data & 1];
 
-				video_data = video_data >> 1;
+				data >>= 1;
 			}
 
-			/* next row, video_data is now 0, so the next line will start
-			   with 4 blank pixels */
+			// next row, data is now 0, so the next line will start with 4 blank pixels
 			y++;
 
-			/* end of screen? */
+			// end of screen?
 			if (y == 0)
 				break;
 		}
-		/* the video RAM is read at every 8 pixels starting with pixel 4 */
-		else if ((x & 0x07) == 0x04)
+		// the video RAM is read at every 8 pixels starting with pixel 4
+		else
+		if ((x & 0x07) == 0x04)
 		{
 			offs_t offs = ((offs_t)y << 5) | (x >> 3);
-			video_data = m_p_ram[offs];
+			data = m_main_ram[offs];
 		}
 	}
 
 	return 0;
 }
 
-u8 sm_state::port_02_r()
+u8 sm_state::port02_r()
 {
 	u8 data = ioport("IN2")->read();
 	if (m_flip_screen) return data;
@@ -383,19 +237,19 @@ u8 sm_state::port_02_r()
 void sm_state::mem_map(address_map &map) {
 	map.global_mask(0x7fff);
 	map(0x0000,0x1fff).rom().nopw();
-	map(0x2000,0x3fff).mirror(0x4000).ram().share("ram");
+	map(0x2000,0x3fff).mirror(0x4000).ram().share("main_ram");
 	map(0x4000,0x5fff).rom().nopw();
 }
 
 void sm_state::io_map(address_map &map) {
 	map(0x00,0x00).portr("IN0");
 	map(0x01,0x01).portr("IN1");
-	map(0x02,0x02).r(FUNC(sm_state::port_02_r)).w("mb14241",FUNC(mb14241_device::shift_count_w));
-	map(0x03,0x03).r("mb14241",FUNC(mb14241_device::shift_result_r)).w(FUNC(sm_state::port_03_w));
+	map(0x02,0x02).r(FUNC(sm_state::port02_r)).w("mb14241",FUNC(mb14241_device::shift_count_w));
+	map(0x03,0x03).r("mb14241",FUNC(mb14241_device::shift_result_r)).w(FUNC(sm_state::port03_w));
 	map(0x04,0x04).w("mb14241",FUNC(mb14241_device::shift_data_w));
-	map(0x05,0x05).w(FUNC(sm_state::port_05_w));
+	map(0x05,0x05).w(FUNC(sm_state::port05_w));
 	map(0x06,0x06).nopw();  //(watchdog_reset_w)
-	map(0x07,0x07).w(FUNC(sm_state::port_07_w));
+	map(0x07,0x07).w(FUNC(sm_state::port07_w));
 }
 
 static const char *const invaders_sample_names[] =
@@ -420,7 +274,7 @@ void sm_state::galactic(machine_config &config)
 	/* video hardware */
 	SCREEN(config, m_screen);
 	m_screen->set_raw(MW8080BW_PIXEL_CLOCK, MW8080BW_HTOTAL, MW8080BW_HBEND, MW8080BW_HPIXCOUNT, MW8080BW_VTOTAL, MW8080BW_VBEND, MW8080BW_VBSTART);
-	m_screen->set_screen_update(FUNC(sm_state::screen_update_galactic));
+	m_screen->set_screen_update(FUNC(sm_state::screen_update));
 
 	/* add shifter */
 	MB14241(config, "mb14241");

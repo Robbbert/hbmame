@@ -16,53 +16,23 @@ schaserc, schaserm and crashrd.
 
 *******************************************************************************************/
 
-#include "emu.h"
-#include "cpu/i8085/i8085.h"
-#include "machine/mb14241.h"
+#include "invcomm.h"
 #include "machine/timer.h"
-#include "machine/watchdog.h"
-#include "sound/sn76477.h"
 #include "sound/discrete.h"
-#include "emupal.h"
-#include "screen.h"
-#include "speaker.h"
+
+#undef  MW8080BW_HPIXCOUNT
+#define MW8080BW_HPIXCOUNT                MW8080BW_HBSTART - 7
 
 namespace {
 
-#define MW8080BW_MASTER_CLOCK             (19968000.0)
-#define MW8080BW_CPU_CLOCK                (MW8080BW_MASTER_CLOCK / 10)
-#define MW8080BW_PIXEL_CLOCK              (MW8080BW_MASTER_CLOCK / 4)
-#define MW8080BW_HTOTAL                   (0x140)
-#define MW8080BW_HBEND                    (0x000)
-#define MW8080BW_HBSTART                  (0x100)
-#define MW8080BW_VTOTAL                   (0x106)
-#define MW8080BW_VBEND                    (0x000)
-#define MW8080BW_VBSTART                  (0x0e0)
-#define MW8080BW_VCOUNTER_START_NO_VBLANK (0x020)
-#define MW8080BW_VCOUNTER_START_VBLANK    (0x0da)
-#define MW8080BW_INT_TRIGGER_COUNT_1      (0x080)
-#define MW8080BW_INT_TRIGGER_VBLANK_1     (0)
-#define MW8080BW_INT_TRIGGER_COUNT_2      MW8080BW_VCOUNTER_START_VBLANK
-#define MW8080BW_INT_TRIGGER_VBLANK_2     (1)
-#define MW8080BW_HPIXCOUNT                MW8080BW_HBSTART
-
-
-class schaser_state : public driver_device
+class schaser_state : public invcomm_class
 {
 public:
 	schaser_state(const machine_config &mconfig, device_type type, const char *tag)
-		: driver_device(mconfig, type, tag)
-		, m_maincpu(*this,"maincpu")
-		, m_palette(*this, "palette")
-		, m_prom(*this, "proms")
-		, m_main_ram(*this, "main_ram")
+		: invcomm_class(mconfig, type, tag)
 		, m_colorram(*this, "colorram")
-		, m_mb14241(*this,"mb14241")
-		, m_watchdog(*this, "watchdog")
-		, m_sn(*this, "snsnd")
 		, m_discrete(*this, "discrete")
 		, m_555_timer(*this, "timer_555")
-		, m_screen(*this, "screen")
 	{ }
 
 	void schasercv(machine_config &config);
@@ -74,32 +44,14 @@ protected:
 	void machine_reset() override;
 	void mem_map(address_map &map);
 	void io_map(address_map &map);
-	required_device<i8080_cpu_device> m_maincpu;
-	required_device<palette_device> m_palette;
-	optional_region_ptr<u8> m_prom;
-	required_shared_ptr<u8> m_main_ram;
 	required_shared_ptr<u8> m_colorram;
-	optional_device<mb14241_device> m_mb14241;
-	optional_device<watchdog_timer_device> m_watchdog;
-	required_device<sn76477_device> m_sn;
 	required_device<discrete_sound_device> m_discrete;
 	required_device<timer_device> m_555_timer;
-	required_device<screen_device> m_screen;
 	// video
-	u32 screen_update_schaser(screen_device &screen, bitmap_rgb32 &bitmap, const rectangle &cliprect);
-	bool m_flip_screen = false;
+	u32 screen_update(screen_device &screen, bitmap_rgb32 &bitmap, const rectangle &cliprect);
 	void colour_w(offs_t, uint8_t);
 	uint8_t m_green_disable = 0; // always enabled?
 	uint8_t m_green_select = 0;
-	// interrupts
-	bool m_int_enable = 0;
-	void int_enable_w(int);
-	TIMER_CALLBACK_MEMBER(interrupt_trigger);
-	IRQ_CALLBACK_MEMBER(interrupt_vector);
-	attotime m_interrupt_time;
-	emu_timer *m_interrupt_timer = nullptr;
-	int vpos_to_vysnc_chain_counter(int);
-	int vysnc_chain_counter_to_vpos(uint8_t, int);
 	// sound
 	attotime m_555_time_remain{};
 	TIMER_DEVICE_CALLBACK_MEMBER(effect_555_cb);
@@ -107,7 +59,6 @@ protected:
 	void port05_w(uint8_t);
 	void apply_effect(uint8_t, bool);
 	uint8_t m_last_effect = 0;
-	bool m_sound_en = false;
 	bool m_explosion = false;
 	bool m_555_is_low = false;
 };
@@ -331,9 +282,7 @@ void schaser_state::port05_w(uint8_t data)
 
 void schaser_state::machine_start()
 {
-	m_interrupt_timer = timer_alloc(FUNC(schaser_state::interrupt_trigger), this);
-	save_item(NAME(m_flip_screen));
-	save_item(NAME(m_sound_en));
+	invcomm_class::machine_start();
 	save_item(NAME(m_explosion));
 	save_item(NAME(m_555_is_low));
 }
@@ -341,97 +290,11 @@ void schaser_state::machine_start()
 
 void schaser_state::machine_reset()
 {
-	m_flip_screen = 0;
-	m_sound_en = 0;
+	invcomm_class::machine_reset();
 	m_explosion = 0;
 	m_555_is_low = 0;
 	m_555_time_remain = attotime::zero;
 	m_555_timer->adjust(attotime::never);
-
-	port03_w(0);
-	port05_w(0);
-
-	int vpos = vysnc_chain_counter_to_vpos(MW8080BW_INT_TRIGGER_COUNT_1, MW8080BW_INT_TRIGGER_VBLANK_1);
-	m_interrupt_timer->adjust(m_screen->time_until_pos(vpos));
-
-	m_interrupt_time = attotime::zero;
-}
-
-int schaser_state::vpos_to_vysnc_chain_counter( int vpos )
-{
-	/* convert from a vertical position to the actual values on the vertical sync counters */
-	int counter;
-	int vblank = (vpos >= MW8080BW_VBSTART);
-
-	if (vblank)
-		counter = vpos - MW8080BW_VBSTART + MW8080BW_VCOUNTER_START_VBLANK;
-	else
-		counter = vpos + MW8080BW_VCOUNTER_START_NO_VBLANK;
-
-	return counter;
-}
-
-
-int schaser_state::vysnc_chain_counter_to_vpos( u8 counter, int vblank )
-{
-	/* convert from the vertical sync counters to an actual vertical position */
-	int vpos;
-
-	if (vblank)
-		vpos = counter - MW8080BW_VCOUNTER_START_VBLANK + MW8080BW_VBSTART;
-	else
-		vpos = counter - MW8080BW_VCOUNTER_START_NO_VBLANK;
-
-	return vpos;
-}
-
-TIMER_CALLBACK_MEMBER(schaser_state::interrupt_trigger)
-{
-	int const vpos = m_screen->vpos();
-	uint8_t const counter = vpos_to_vysnc_chain_counter(vpos);
-
-	if (m_int_enable)
-	{
-		m_maincpu->set_input_line(0, ASSERT_LINE);
-		m_interrupt_time = machine().time();
-	}
-	else
-		m_maincpu->set_input_line(0, CLEAR_LINE);
-
-	// set up for next interrupt
-	uint8_t next_counter;
-	int next_vblank;
-	if (counter == MW8080BW_INT_TRIGGER_COUNT_1)
-	{
-		next_counter = MW8080BW_INT_TRIGGER_COUNT_2;
-		next_vblank = MW8080BW_INT_TRIGGER_VBLANK_2;
-	}
-	else
-	{
-		next_counter = MW8080BW_INT_TRIGGER_COUNT_1;
-		next_vblank = MW8080BW_INT_TRIGGER_VBLANK_1;
-	}
-
-	int const next_vpos = vysnc_chain_counter_to_vpos(next_counter, next_vblank);
-	m_interrupt_timer->adjust(m_screen->time_until_pos(next_vpos));
-}
-
-void schaser_state::int_enable_w(int state)
-{
-	m_int_enable = state;
-}
-
-IRQ_CALLBACK_MEMBER(schaser_state::interrupt_vector)
-{
-	int vpos = m_screen->vpos();
-	// MAME scheduling quirks cause this to happen more often than you might think, in fact far too often
-	if (machine().time() < m_interrupt_time)
-		vpos++;
-	uint8_t counter = vpos_to_vysnc_chain_counter(vpos);
-	uint8_t vector = 0xc7 | ((counter & 0x40) >> 2) | ((~counter & 0x40) >> 3);
-
-	m_maincpu->set_input_line(0, CLEAR_LINE);
-	return vector;
 }
 
 void schaser_state::colour_w(offs_t offset, u8 data)
@@ -439,7 +302,7 @@ void schaser_state::colour_w(offs_t offset, u8 data)
 	m_colorram[offset & 0x1f9f] = data;
 }
 
-uint32_t schaser_state::screen_update_schaser(screen_device &screen, bitmap_rgb32 &bitmap, const rectangle &cliprect)
+uint32_t schaser_state::screen_update(screen_device &screen, bitmap_rgb32 &bitmap, const rectangle &cliprect)
 {
 	for (offs_t offs = 0; offs < m_main_ram.bytes(); offs++)
 	{
@@ -578,7 +441,7 @@ void schaser_state::schaser(machine_config &config)
 	/* video hardware */
 	SCREEN(config, m_screen);
 	m_screen->set_raw(MW8080BW_PIXEL_CLOCK, MW8080BW_HTOTAL, MW8080BW_HBEND, MW8080BW_HPIXCOUNT, MW8080BW_VTOTAL, MW8080BW_VBEND, MW8080BW_VBSTART);
-	m_screen->set_screen_update(FUNC(schaser_state::screen_update_schaser));
+	m_screen->set_screen_update(FUNC(schaser_state::screen_update));
 	PALETTE(config, m_palette, palette_device::RBG_3BIT);
 
 	/* add shifter */

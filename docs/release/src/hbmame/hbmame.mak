@@ -16,9 +16,9 @@ LAYOUTS += \
 	$(SRC)/mame/layout/bzone.lay \
 	$(SRC)/mame/layout/contcirc.lay \
 	$(SRC)/mame/layout/cothello.lay \
-	$(SRC)/mame/layout/galactic.lay \
+	$(SRC)/hbmame/layout/galactic.lay \
 	$(SRC)/mame/layout/gunchamp.lay \
-	$(SRC)/mame/layout/invaders.lay \
+	$(SRC)/hbmame/layout/invaders.lay \
 	$(SRC)/mame/layout/shuttlei.lay \
 	$(SRC)/mame/layout/spcenctr.lay \
 	$(SRC)/mame/layout/segabill.lay \
@@ -71,4 +71,10 @@ LAYOUTS += \
 	$(SRC)/mame/layout/dblaxle.lay \
 	$(SRC)/mame/layout/enforceja.lay \
 	$(SRC)/mame/layout/cv1k_touch.lay \
+	$(SRC)/mame/layout/goldnpkr.lay \
+	$(SRC)/mame/layout/goldnswp.lay \
+	$(SRC)/mame/layout/lespendu.lay \
+	$(SRC)/mame/layout/pmpoker.lay \
+	$(SRC)/mame/layout/upndown.lay \
+	$(SRC)/mame/layout/smb_be4k.lay \
 

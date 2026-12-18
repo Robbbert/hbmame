@@ -1,50 +1,20 @@
 // license:GPL_2.0
 // copyright-holders:Robbbert
 
-#include "emu.h"
-#include "cpu/i8085/i8085.h"
-#include "machine/mb14241.h"
+#include "invcomm.h"
 #include "machine/timer.h"
-#include "machine/watchdog.h"
-#include "sound/samples.h"
-#include "screen.h"
-#include "speaker.h"
 #include "gunchamp.lh"
+
+#undef  MW8080BW_HBEND
+#define MW8080BW_HBEND                    0x004
 
 namespace {
 
-#define MW8080BW_MASTER_CLOCK             (19968000.0)
-#define MW8080BW_CPU_CLOCK                (MW8080BW_MASTER_CLOCK / 10)
-#define MW8080BW_PIXEL_CLOCK              (MW8080BW_MASTER_CLOCK / 4)
-#define MW8080BW_HTOTAL                   (0x140)
-#define MW8080BW_HBEND                    (0x000)
-#define MW8080BW_HBSTART                  (0x100)
-#define MW8080BW_VTOTAL                   (0x106)
-#define MW8080BW_VBEND                    (0x000)
-#define MW8080BW_VBSTART                  (0x0e0)
-#define MW8080BW_VCOUNTER_START_NO_VBLANK (0x020)
-#define MW8080BW_VCOUNTER_START_VBLANK    (0x0da)
-#define MW8080BW_INT_TRIGGER_COUNT_1      (0x080)
-#define MW8080BW_INT_TRIGGER_VBLANK_1     (0)
-#define MW8080BW_INT_TRIGGER_COUNT_2      MW8080BW_VCOUNTER_START_VBLANK
-#define MW8080BW_INT_TRIGGER_VBLANK_2     (1)
-#define MW8080BW_60HZ                     (MW8080BW_PIXEL_CLOCK / MW8080BW_HTOTAL / MW8080BW_VTOTAL)
-
-// +4 is added to HBSTART because the hardware displays that many pixels after setting HBLANK
-#define MW8080BW_HPIXCOUNT                (MW8080BW_HBSTART + 4)
-
-
-class claybust_state : public driver_device
+class claybust_state : public invcomm_class
 {
 public:
 	claybust_state(const machine_config &mconfig, device_type type, const char *tag)
-		: driver_device(mconfig, type, tag)
-		, m_maincpu(*this,"maincpu")
-		, m_mb14241(*this,"mb14241")
-		, m_watchdog(*this, "watchdog")
-		, m_main_ram(*this, "main_ram")
-		, m_samples(*this, "samples")
-		, m_screen(*this, "screen")
+		: invcomm_class(mconfig, type, tag)
 		, m_gunx(*this, "GUNX")
 		, m_guny(*this, "GUNY")
 		, m_gun_on(*this, "claybust_gun")
@@ -55,132 +25,40 @@ public:
 	uint8_t gun_on_r();
 
 private:
-	required_device<i8085a_cpu_device> m_maincpu;
-	required_device<mb14241_device> m_mb14241;
-	required_device<watchdog_timer_device> m_watchdog;
-	required_shared_ptr<uint8_t> m_main_ram;
-	required_device<samples_device> m_samples;
-	required_device<screen_device> m_screen;
 	required_ioport m_gunx;
 	required_ioport m_guny;
 	required_device<timer_device> m_gun_on;
 
 	virtual void machine_start() override;
-	virtual void machine_reset() override;
 
 	uint8_t gun_lo_r();
 	uint8_t gun_hi_r();
-	void sound_w(uint8_t data);
+	void port03_w(uint8_t data);
 	TIMER_DEVICE_CALLBACK_MEMBER(gun_callback);
-	TIMER_CALLBACK_MEMBER(interrupt_trigger);
 	uint32_t screen_update(screen_device &screen, bitmap_rgb32 &bitmap, const rectangle &cliprect);
-	void int_enable_w(int);
-	IRQ_CALLBACK_MEMBER(interrupt_vector);
-	uint8_t vpos_to_vysnc_chain_counter(int vpos);
-	int vysnc_chain_counter_to_vpos(uint8_t counter, int vblank);
-	attotime m_interrupt_time;
-	bool m_int_enable = true;
-	emu_timer   *m_interrupt_timer = nullptr;
 
-	void main_map(address_map &map);
+	void mem_map(address_map &map);
 	void io_map(address_map &map);
 
 	uint16_t m_gun_pos = 0;
 };
 
 
-uint8_t claybust_state::vpos_to_vysnc_chain_counter( int vpos )
-{
-	/* convert from a vertical position to the actual values on the vertical sync counters */
-	uint8_t counter;
-	int vblank = (vpos >= MW8080BW_VBSTART);
-
-	if (vblank)
-		counter = vpos - MW8080BW_VBSTART + MW8080BW_VCOUNTER_START_VBLANK;
-	else
-		counter = vpos + MW8080BW_VCOUNTER_START_NO_VBLANK;
-
-	return counter;
-}
-
-int claybust_state::vysnc_chain_counter_to_vpos( uint8_t counter, int vblank )
-{
-	/* convert from the vertical sync counters to an actual vertical position */
-	int vpos;
-
-	if (vblank)
-		vpos = counter - MW8080BW_VCOUNTER_START_VBLANK + MW8080BW_VBSTART;
-	else
-		vpos = counter - MW8080BW_VCOUNTER_START_NO_VBLANK;
-
-	return vpos;
-}
-
-TIMER_CALLBACK_MEMBER(claybust_state::interrupt_trigger)
-{
-	int const vpos = m_screen->vpos();
-	uint8_t const counter = vpos_to_vysnc_chain_counter(vpos);
-
-	if (m_int_enable)
-	{
-		m_maincpu->set_input_line(0, ASSERT_LINE);
-		m_interrupt_time = machine().time();
-	}
-	else
-		m_maincpu->set_input_line(0, CLEAR_LINE);
-
-	// set up for next interrupt
-	uint8_t next_counter;
-	int next_vblank;
-	if (counter == MW8080BW_INT_TRIGGER_COUNT_1)
-	{
-		next_counter = MW8080BW_INT_TRIGGER_COUNT_2;
-		next_vblank = MW8080BW_INT_TRIGGER_VBLANK_2;
-	}
-	else
-	{
-		next_counter = MW8080BW_INT_TRIGGER_COUNT_1;
-		next_vblank = MW8080BW_INT_TRIGGER_VBLANK_1;
-	}
-
-	int const next_vpos = vysnc_chain_counter_to_vpos(next_counter, next_vblank);
-	m_interrupt_timer->adjust(m_screen->time_until_pos(next_vpos));
-}
-
-
-void claybust_state::int_enable_w(int state)
-{
-	m_int_enable = state;
-}
-
-IRQ_CALLBACK_MEMBER(claybust_state::interrupt_vector)
-{
-	int vpos = m_screen->vpos();
-	if (machine().time() < m_interrupt_time)
-		vpos++;
-	uint8_t counter = vpos_to_vysnc_chain_counter(vpos);
-	uint8_t vector = 0xc7 | ((counter & 0x40) >> 2) | ((~counter & 0x40) >> 3);
-
-	m_maincpu->set_input_line(0, CLEAR_LINE);
-	return vector;
-}
-
 uint32_t claybust_state::screen_update(screen_device &screen, bitmap_rgb32 &bitmap, const rectangle &cliprect)
 {
 	uint8_t x = 0;
 	uint8_t y = MW8080BW_VCOUNTER_START_NO_VBLANK;
-	uint8_t video_data = 0;
+	uint8_t data = 0;
+	pen_t pens[2] = { rgb_t(0,0,0), rgb_t(255,255,255) };
 
 	while (1)
 	{
 		// plot the current pixel
-		pen_t pen = (video_data & 0x01) ? rgb_t::white() : rgb_t::black();
-
-		bitmap.pix(y - MW8080BW_VCOUNTER_START_NO_VBLANK, x) = pen;
+		bitmap.pix(y - MW8080BW_VCOUNTER_START_NO_VBLANK, x) = pens[data & 1];
 
 		// next pixel
-		video_data = video_data >> 1;
-		x = x + 1;
+		data >>= 1;
+		x++;
 
 		// end of line?
 		if (x == 0)
@@ -188,24 +66,23 @@ uint32_t claybust_state::screen_update(screen_device &screen, bitmap_rgb32 &bitm
 			// yes, flush out the shift register
 			for (int i = 0; i < 4; i++)
 			{
-				pen = (video_data & 0x01) ? rgb_t::white() : rgb_t::black();
+				bitmap.pix(y - MW8080BW_VCOUNTER_START_NO_VBLANK, 256 + i) = pens[data & 1];
 
-				bitmap.pix(y - MW8080BW_VCOUNTER_START_NO_VBLANK, 256 + i) = pen;
-
-				video_data = video_data >> 1;
+				data >>= 1;
 			}
 
 			// next row, video_data is now 0, so the next line will start with 4 blank pixels
-			y = y + 1;
+			y++;
 
 			// end of screen?
 			if (y == 0)
 				break;
 		}
-		else if ((x & 0x07) == 0x04) // the video RAM is read at every 8 pixels starting with pixel 4
+		else
+		if ((x & 0x07) == 0x04) // the video RAM is read at every 8 pixels starting with pixel 4
 		{
 			offs_t const offs = (offs_t(y) << 5) | (x >> 3);
-			video_data = m_main_ram[offs];
+			data = m_main_ram[offs];
 		}
 	}
 
@@ -214,17 +91,8 @@ uint32_t claybust_state::screen_update(screen_device &screen, bitmap_rgb32 &bitm
 
 void claybust_state::machine_start()
 {
-	m_interrupt_timer = timer_alloc(FUNC(claybust_state::interrupt_trigger), this);
-
+	invcomm_class::machine_start();
 	save_item(NAME(m_gun_pos));
-}
-
-void claybust_state::machine_reset()
-{
-	int vpos = vysnc_chain_counter_to_vpos(MW8080BW_INT_TRIGGER_COUNT_1, MW8080BW_INT_TRIGGER_VBLANK_1);
-	m_interrupt_timer->adjust(m_screen->time_until_pos(vpos));
-
-	m_interrupt_time = attotime::zero;
 }
 
 TIMER_DEVICE_CALLBACK_MEMBER(claybust_state::gun_callback)
@@ -267,7 +135,7 @@ static const char *const claybust_sample_names[] =
 	0
 };
 
-void claybust_state::sound_w(uint8_t data)
+void claybust_state::port03_w(uint8_t data)
 {
 	if (data == 0xf1)
 		m_samples->start(0,0);
@@ -276,7 +144,7 @@ void claybust_state::sound_w(uint8_t data)
 		m_samples->start(1,1);
 }
 
-void claybust_state::main_map(address_map &map)
+void claybust_state::mem_map(address_map &map)
 {
 	map.global_mask(0x7fff);
 	map(0x0000, 0x1fff).rom().nopw();
@@ -289,7 +157,7 @@ void claybust_state::io_map(address_map &map)
 	map(0x00, 0x00).nopw(); // ?
 	map(0x01, 0x01).portr("IN1").w(m_mb14241, FUNC(mb14241_device::shift_count_w));
 	map(0x02, 0x02).r(FUNC(claybust_state::gun_lo_r)).w(m_mb14241, FUNC(mb14241_device::shift_data_w));
-	map(0x03, 0x03).r(m_mb14241, FUNC(mb14241_device::shift_result_r)).w(FUNC(claybust_state::sound_w));
+	map(0x03, 0x03).r(m_mb14241, FUNC(mb14241_device::shift_result_r)).w(FUNC(claybust_state::port03_w));
 	map(0x04, 0x04).w(m_watchdog, FUNC(watchdog_timer_device::reset_w));
 	map(0x05, 0x05).nopw(); // ?
 	map(0x06, 0x06).r(FUNC(claybust_state::gun_hi_r));
@@ -343,7 +211,7 @@ void claybust_state::claybust(machine_config &config)
 {
 	/* basic machine hardware */
 	I8080(config, m_maincpu, MW8080BW_CPU_CLOCK);
-	m_maincpu->set_addrmap(AS_PROGRAM, &claybust_state::main_map);
+	m_maincpu->set_addrmap(AS_PROGRAM, &claybust_state::mem_map);
 	m_maincpu->set_addrmap(AS_IO, &claybust_state::io_map);
 	m_maincpu->set_irq_acknowledge_callback(FUNC(claybust_state::interrupt_vector));
 	m_maincpu->out_inte_func().set(FUNC(claybust_state::int_enable_w));
