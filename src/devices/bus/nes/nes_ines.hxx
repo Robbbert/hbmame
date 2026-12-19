@@ -231,8 +231,8 @@ static const nes_mmc mmc_list[] =
 	{ 195, WAIXING_TYPE_E },
 	{ 196, BTL_SBROS11 },
 	{ 197, UNL_SF3 },
-	{ 198, WAIXING_TYPE_F },
-	{ 199, WAIXING_TYPE_F1 },
+	{ 198, XIANFENG_BOARD },
+	{ 199, WAIXING_FS309 },
 	{ 200, BMC_36IN1 },
 	{ 201, BMC_21IN1 },
 	{ 202, BMC_150IN1 },
@@ -256,7 +256,7 @@ static const nes_mmc mmc_list[] =
 	// 220 Unused - reserved for emulator debugging
 	{ 221, UNL_N625092 },
 	{ 222, BTL_DRAGONNINJA },
-	{ 223, WAIXING_TYPE_I },    // (according to NEStopia source, it's MMC3 with more WRAM)
+	{ 223, WAIXING_FS309 },   // duplicate of 199
 	{ 224, WAIXING_TYPE_J },    // (according to NEStopia source, it's MMC3 with more WRAM)
 	{ 225, BMC_72IN1 },
 	{ 226, BMC_76IN1 },
@@ -755,6 +755,16 @@ void nes_cart_slot_device::call_load_ines()
 		else if (mapper == 116 && submapper == 2)
 		{
 			pcb_id = SOMARI_HUANG2; // Mapper 116 is used for 2 diff boards
+		}
+		// iNES Mapper 176: 8025 chipset, used for several boards
+		else if (mapper == 176)
+		{
+			if (submapper == 1)
+				pcb_id = BMC_FK23C;
+			else if (submapper == 2)
+				pcb_id = WAIXING_FS005;
+			else
+				logerror("Unimplemented NES 2.0 submapper: %d\n", submapper);
 		}
 		// iNES Mapper 185
 		else if (mapper == 185)
@@ -1300,6 +1310,16 @@ const char * nes_cart_slot_device::get_default_card_ines(get_default_card_softwa
 		else if (mapper == 116 && submapper == 2)
 		{
 			pcb_id = SOMARI_HUANG2; // Mapper 116 is used for 2 diff boards
+		}
+		// iNES Mapper 176: 8025 chipset, used for several boards
+		else if (mapper == 176)
+		{
+			if (submapper == 1)
+				pcb_id = BMC_FK23C;
+			else if (submapper == 2)
+				pcb_id = WAIXING_FS005;
+			else
+				logerror("Unimplemented NES 2.0 submapper: %d\n", submapper);
 		}
 		// iNES Mapper 232
 		else if (mapper == 232 && submapper == 1)
