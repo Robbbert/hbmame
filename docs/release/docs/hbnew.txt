@@ -1,6 +1,21 @@
 ﻿What's new in HBMAME
 ====================
 
+2027-01-xx 0.2xx.x
+
+
+
+New Games
+---------------------------------
+
+
+Updated Games
+---------------------------------
+- [another]             Another World (v0.12.1)
+
+
+
+
 2026-12-18 0.289.8
 
 - Mappy and clones: fixed rack test - press 8 to finish the level.

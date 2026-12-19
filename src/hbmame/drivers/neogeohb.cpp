@@ -3464,19 +3464,19 @@ ROM_END
 // 571: Another World (0.10.3) by Bendk97
 ROM_START( another )
 	ROM_REGION( 0x900000, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "571.p1", 0x000000, 0x100000, CRC(f0e9bdc3) SHA1(ab3631e292c4e54ad52706a61174972a15a6a42f) )
-	ROM_LOAD16_WORD_SWAP( "571.p2", 0x100000, 0x800000, CRC(783ab13d) SHA1(e4c622e470cd6b3a7387ce5ed8c8a686f81a4a7e) )
+	ROM_LOAD16_WORD_SWAP( "571.p1", 0x000000, 0x100000, CRC(0dda8860) SHA1(d2fc1791a1be49c14ec003684166c938a10b9c6c) )
+	ROM_LOAD16_WORD_SWAP( "571.p2", 0x100000, 0x800000, CRC(c4ede6a2) SHA1(5c1fd55e8f72fe252e9b70b047b211e7d7e8b112) )
 
 	NEO_SFIX_128K( "571.s1", CRC(75022a94) SHA1(9f13c1818385b6b6df844be2fc642795ded5207e) )
 
-	NEO_BIOS_AUDIO_128K( "571.m1", CRC(63944a9f) SHA1(d028592706d44486b7d122b1e926f94f6509c3f7) )
+	NEO_BIOS_AUDIO_128K( "571.m1", CRC(674b54e7) SHA1(b2a17d44aa6620cc4a4cf728f49a1a0faae54656) )
 
 	ROM_REGION( 0x1000000, "ymsnd:adpcma", 0 )
-	ROM_LOAD( "571.v1", 0, 0x1000000, CRC(8f57ff75) SHA1(b701dc2bd75b2d4894c7014fc56b131c92f4261c) )
+	ROM_LOAD( "571.v1", 0, 0x1000000, CRC(e56450fe) SHA1(b9295ac553ed19e7d3ec3641b2c67ce9f0d303f5) )
 
 	ROM_REGION( 0x2000000, "sprites", 0 )
-	ROM_LOAD16_BYTE( "571.c1", 0, 0x1000000, CRC(68e7756b) SHA1(08f317e7853dc4b1a489f523255d4d7a9b07102d) )
-	ROM_LOAD16_BYTE( "571.c2", 1, 0x1000000, CRC(5148124f) SHA1(0294ef358ebbc9007ad66f1e080055f091be8795) )
+	ROM_LOAD16_BYTE( "571.c1", 0, 0x1000000, CRC(563cb975) SHA1(35ad150533098cea6c90401e21a1b8fc3e7f0369) )
+	ROM_LOAD16_BYTE( "571.c2", 1, 0x1000000, CRC(910148f7) SHA1(b13d3394facc4fdca60d12c17f795e8d285334da) )
 ROM_END
 
 
@@ -4875,7 +4875,7 @@ GAME( 2023, 240ptest1,    neogeo,   neogeo,          neogeo,  neogeo_state, init
 GAME( 2021, abyssal,      neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Kako Eimon", "Abyssal Infants", MACHINE_SUPPORTS_SAVE )
 GAME( 2021, abyssal1,     abyssal,  neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Kako Eimon", "Abyssal Infants (newer version)", MACHINE_SUPPORTS_SAVE )
 GAME( 2016, akiradmo,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "HP Man", "Akira Demo", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, another,      neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Another World (v0.10.3)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, another,      neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Another World (v0.12.1)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, arena2,       neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Delarfab", "Arena 2", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, asteborg,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Neofid Studio", "Demons of Asteborg DX (demo)", MACHINE_SUPPORTS_SAVE )
 GAME( 2017, badapple,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "BEY", "Bad Apple demo (v1)", MACHINE_SUPPORTS_SAVE )
