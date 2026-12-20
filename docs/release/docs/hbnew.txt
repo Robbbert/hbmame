@@ -1,12 +1,13 @@
 ﻿What's new in HBMAME
 ====================
 
-2027-01-xx 0.2xx.x
+2027-0x-xx 0.2xx.x
 
 
 
 New Games
 ---------------------------------
+- [fixfelix]            Fix-it Felix Jr (Neo-Geo port, 2026-11-23)
 
 
 Updated Games

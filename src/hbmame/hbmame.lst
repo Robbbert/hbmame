@@ -14,7 +14,6 @@
 1942h
 1942c64                                // 1942 with C64 sounds (by minwah)
 1942fpa                                // 1942 with free play (by cmonkey)
-//fixfelix          // bad sprites
 galagax
 
 @source:1943.cpp
@@ -6036,6 +6035,7 @@ fantzonen
 ffeast		// Frog Feast
 ffeastd		// Frog Feast demo
 ffightn
+fixfelix
 flapchck
 foodfn
 fr2         // cd conv no music

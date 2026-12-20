@@ -88,7 +88,7 @@ A.  When the title screen shows, hold down F1 and 1 together.
     If you're asked for a password, press these buttons one at a time: 3,2,1,4,5,6,3 (where 1=ctrl button, etc)
 
 98. I would like to submit a game.
-A.  Send me a PM. Remember, games cannot be included without roms to test with.
+A.  Send me a PM, or create a PR after reading CONTRIBUTING.MD. Remember, games cannot be included without roms to test with.
 
 99. My question isn't here!
 A.  Ask it on the forum at www.1emulation.com

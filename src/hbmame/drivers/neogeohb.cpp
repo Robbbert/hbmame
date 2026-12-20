@@ -283,6 +283,7 @@ NUM GAME YEAR COMPANY                 TITLE
 573 0D82 2026 Denymetanol             Dragon Ball Z L'Appel du Destin (https://denymetanol.itch.io)
 574 1990 2026 Halebop17               Parodius (port) (https://halebop17.itch.io/)
 575 077C 2026 Nicoklem                Legend of Hero Tonma (port) (https://kanjinan.github.io/)
+576 0FE1 2026 Zanac79                 Fix-it Felix Jr (port) (https://zanac79.github.io/)
 
 
 ********************** Non-playable demos (600-699) ************************
@@ -3554,6 +3555,24 @@ ROM_START( lohtn )
 ROM_END
 
 
+// 576:  Fit-it Felix Jr port by Zanac79
+ROM_START( fixfelix )
+	ROM_REGION( 0x100000, "maincpu", 0 )
+	ROM_LOAD16_WORD_SWAP( "576.p1", 0, 0x100000, CRC(25ab8046) SHA1(d59d4a6f17694514432652c3826487d389bd4ad0) )
+
+	NEO_SFIX_128K( "576.s1", CRC(a26d5bf1) SHA1(ed47b02f56f6f55bec23e52a4c883910b2e88bc7) )
+
+	NEO_BIOS_AUDIO_128K( "576.m1", CRC(4d5dae43) SHA1(e59ea238ba539c6a2309b2803ae128decb80ef2b) )
+
+	ROM_REGION( 0x200000, "ymsnd:adpcma", 0 )
+	ROM_LOAD( "576.v1", 0, 0x200000, CRC(155e48bc) SHA1(697e07fadf851738ff6cdcc7b3e59eff30e4d3fb) )
+
+	ROM_REGION( 0x200000, "sprites", 0 )
+	ROM_LOAD16_BYTE( "575.c1", 0, 0x100000, CRC(7a877af9) SHA1(d5fc1f6ce68ee233543ddb9df0184c4e10bbfa9b) )
+	ROM_LOAD16_BYTE( "575.c2", 1, 0x100000, CRC(00281fba) SHA1(5dc53bed99f0d6e1a06629c25476f3abf0e7d70b) )
+ROM_END
+
+
 // 600 : 240p Test Suite by Artemio Urbina
 ROM_START( 240ptest ) // 0.95
 	ROM_REGION( 0x100000, "maincpu", 0 )
@@ -4821,6 +4840,7 @@ GAME( 2026, dbzbr,        neogeo,   neogeo,          neogeo,  neogeo_state, init
 GAME( 2026, dinon,        neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Teo Tormo", "Cadillacs and Dinosaurs (Neo-Geo port, test-47)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, fantzonen,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Halebop17", "Fantasy Zone (Neo-Geo port, beta-3)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, ffightn,      neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Vendza", "Final Fight Neo (beta-1.0.9)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, fixfelix,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT270, "Zanac79", "Fix-it Felix Jr (Neo-Geo port, 2026-11-23)", MACHINE_SUPPORTS_SAVE )
 GAME( 2025, foodfn,       neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "iq_132", "Food Fight (Neo-Geo port)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, gaidenn,      neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Ninja Gaiden/Shadow Warriors (Neo-Geo port, v1.0.0)", MACHINE_SUPPORTS_SAVE )
 GAME( 2023, galaxiann,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT270, "tcdev", "Galaxians (beta 1, 2023-05-31)", MACHINE_SUPPORTS_SAVE )
