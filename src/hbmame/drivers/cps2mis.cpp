@@ -4938,6 +4938,39 @@ ROM_START( xmvsfexj )
 	ROM_LOAD( "xmvsfj.key",   0x000000, 0x000014, CRC(87576cda) SHA1(65905400f4462c175baa93b43e015e8596def31b) )
 ROM_END
 
+ROM_START( xmvsfplus )
+	ROM_REGION( CODE_SIZE, "maincpu", 0 )
+	ROM_LOAD16_WORD_SWAP( "xvsplus.03f",  0x000000, 0x80000, CRC(387a5855) SHA1(5afe946cf3b7f6ccdacc16cc932e6203b8d18c60) )
+	ROM_LOAD16_WORD_SWAP( "xvsplus.04f",  0x080000, 0x80000, CRC(2cdf254d) SHA1(8211c55baec617bb3f3aefb028936ef1ece8b3d9) )
+	ROM_LOAD16_WORD_SWAP( "xvsplus.05a",  0x100000, 0x80000, CRC(e167fd0c) SHA1(4b4606a92adc59880a5f8d9610d3df2ab2f10383) )
+	ROM_LOAD16_WORD_SWAP( "xvs.06a",      0x180000, 0x80000, CRC(ce2f9ed1) SHA1(c9b805693e2203cac04f4d5732f932bae34adc62) )
+	ROM_LOAD16_WORD_SWAP( "xvs.07",       0x200000, 0x80000, CRC(08f0abed) SHA1(ef16c376232dba63b0b9bc3aa0640f9001ccb68a) )
+	ROM_LOAD16_WORD_SWAP( "xvsplus.08",   0x280000, 0x80000, CRC(5654270f) SHA1(26075802bbe20d15e560783d0cde7ddd29135539) )
+	ROM_LOAD16_WORD_SWAP( "xvsplus.09",   0x300000, 0x80000, CRC(157e452a) SHA1(83dceb629a640de61c73eeb358d2fb42ef59a77a) )
+
+	ROM_REGION( 0x2000000, "gfx", 0 )
+	ROM_LOAD64_WORD( "xvsplus.13m",  0x0000000, 0x400000, CRC(655125e8) SHA1(71e1814bc3ed0a7b6273aaba27ce4cb1f53a6e76) )
+	ROM_LOAD64_WORD( "xvsplus.15m",  0x0000002, 0x400000, CRC(bd3562d2) SHA1(50bc5429252bba21f01d4671ce786b14960f393a) )
+	ROM_LOAD64_WORD( "xvsplus.17m",  0x0000004, 0x400000, CRC(dcaf0ec4) SHA1(1552bd5186e1dd11835aee9418d69363e78f5b7f) )
+	ROM_LOAD64_WORD( "xvsplus.19m",  0x0000006, 0x400000, CRC(ee89c22c) SHA1(b4d6bbd68e5922ef36a082518212d9fba9bcfbdb) )
+	ROM_LOAD64_WORD( "xvs.14m",      0x1000000, 0x400000, CRC(bcac2e41) SHA1(838ff24f7e8543a787a55a5d592c9517ce3b8b93) )
+	ROM_LOAD64_WORD( "xvs.16m",      0x1000002, 0x400000, CRC(ea04a272) SHA1(cd7c79037b5b4a39bef5156433e984dc4dc2c081) )
+	ROM_LOAD64_WORD( "xvs.18m",      0x1000004, 0x400000, CRC(b0def86a) SHA1(da3a6705ea7050fc5c2c10d33400ed67be9f455d) )
+	ROM_LOAD64_WORD( "xvs.20m",      0x1000006, 0x400000, CRC(4b40ff9f) SHA1(9a981d442132efff09a27408d74646ba357c7357) )
+
+	ROM_REGION( QSOUND_SIZE, "audiocpu", 0 )
+	ROM_LOAD( "xvsplus.01",   0x00000, 0x08000, CRC(dfcaf174) SHA1(e46ba3db1411bf58ab254cd1d21cd844f60eb479) )
+	ROM_CONTINUE(             0x10000, 0x18000 )
+	ROM_LOAD( "xvs.02",       0x28000, 0x20000, CRC(101bdee9) SHA1(75920e88bf46fcd33a7957777a1d799818ffb0d6) )
+
+	ROM_REGION( 0x400000, "qsound", 0 )
+	ROM_LOAD16_WORD_SWAP( "xvs.11m",      0x000000, 0x200000, CRC(9cadcdbc) SHA1(64d3bd53b04daec84c9af4aa3ff010867b3d306d) )
+	ROM_LOAD16_WORD_SWAP( "xvs.12m",      0x200000, 0x200000, CRC(7b11e460) SHA1(a581c84acaaf0ce056841c15a6f36889e88be68d) )
+
+	ROM_REGION( 0x20, "key", 0 )
+	ROM_LOAD( "xmvsf.key",    0x00, 0x14, CRC(d5c07311) SHA1(1b401ffc241436c4869486c174774b67e3bf3df8) )
+ROM_END
+
 ROM_START( xmvsfre )
 	ROM_REGION( CODE_SIZE, "maincpu", 0 ) // 68000 code
 	ROM_LOAD16_WORD_SWAP( "xvsre.03m", 0x000000, 0x80000, CRC(4ae5878b) SHA1(e8ae3ce29dcdd429044a9556888297a6a59428d8) )
@@ -9109,6 +9142,7 @@ GAME( 2009, xmvsf06,    xmvsf,    cps2,      cps2_2p6b, cps2_state, init_cps2, R
 GAME( 1996, xmvsf07,    xmvsf,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "Ydmis", "X-Men Vs. Street Fighter (960910E, Change character in battle)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, xmvsfex,    xmvsf,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "X-Men Vs. Street Fighter EX (USA, 2026-12-14)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, xmvsfexj,   xmvsf,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "X-Men Vs. Street Fighter EX (Japan, 2026-12-14)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, xmvsfplus,  xmvsf,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "rob2d", "X-Men Vs. Street Fighter PLUS (Euro 961004, v1.5)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, xmvsfre,    xmvsf,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "X-Men Vs. Street Fighter (English Restoration, 2026-11-16)", MACHINE_SUPPORTS_SAVE )
 // Misc hacks
 GAME( 2022, ffightaec2, 0,        dead_cps2, cps2_3p3b, cps2_state, init_cps2, ROT0, "Grego and Gnawtor", "Final Fight Anniversary Edition (CPS2 hardware)", MACHINE_SUPPORTS_SAVE )
