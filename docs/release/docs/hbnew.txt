@@ -8,6 +8,7 @@
 New Games
 ---------------------------------
 - [fixfelix]            Fix-it Felix Jr (Neo-Geo port, 2026-11-23)
+- [xmvsfplus]           X-Men Vs. Street Fighter PLUS (Euro 961004, v1.5)
 
 
 Updated Games
