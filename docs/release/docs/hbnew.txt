@@ -7,6 +7,7 @@
 
 New Games
 ---------------------------------
+- [xmvsfplus]           X-Men Vs. Street Fighter PLUS (Euro 961004, v1.5)
 
 
 Updated Games
