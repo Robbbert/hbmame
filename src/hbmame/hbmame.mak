@@ -72,6 +72,7 @@ LAYOUTS += \
 	$(SRC)/mame/layout/enforceja.lay \
 	$(SRC)/mame/layout/cv1k_touch.lay \
 	$(SRC)/mame/layout/goldnpkr.lay \
+	$(SRC)/mame/layout/goldnpkr_nl.lay \
 	$(SRC)/mame/layout/goldnswp.lay \
 	$(SRC)/mame/layout/lespendu.lay \
 	$(SRC)/mame/layout/pmpoker.lay \
