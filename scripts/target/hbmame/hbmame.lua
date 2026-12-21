@@ -317,6 +317,7 @@ files {
 	MAME_DIR .. "src/hbmame/drivers/sf2.cpp",
 	MAME_DIR .. "src/hbmame/drivers/wof.cpp",
 	MAME_DIR .. "src/hbmame/drivers/cps2.cpp",
+	MAME_DIR .. "src/hbmame/drivers/cpsplus_soundtrack.cpp",
 	MAME_DIR .. "src/hbmame/drivers/cps2_v.cpp",
 	MAME_DIR .. "src/hbmame/drivers/cps3.cpp",
 	MAME_DIR .. "src/mame/capcom/cps3_a.cpp",

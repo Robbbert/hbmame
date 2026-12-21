@@ -30,6 +30,7 @@
 #include "ui/simpleselgame.h"
 #include "ui/sliders.h"
 #include "ui/slotopt.h"
+#include "ui/soundtrack.h"
 #include "ui/tapectrl.h"
 #include "ui/videoopt.h"
 
@@ -42,6 +43,7 @@
 #include "crsshair.h"
 #include "dinetwork.h"
 #include "dipty.h"
+#include "disoundtrack.h"
 #include "emuopts.h"
 #include "sound.h"
 
@@ -60,6 +62,7 @@ enum : unsigned {
 	CD_CONTROL,
 	SLOT_DEVICES,
 	NETWORK_DEVICES,
+	SOUNDTRACK,
 	AUDIO_MIXER,
 	AUDIO_EFFECTS,
 	SLIDERS,
@@ -163,6 +166,10 @@ void menu_main::populate()
 
 	if (!machine().sound().no_sound() && sound_interface_enumerator(machine().root_device()).first() != nullptr)
 	{
+		auto *const music = soundtrack_interface_enumerator(machine().root_device()).first();
+		if (music && music->soundtrack_active())
+			item_append(_("menu-main", "Soundtrack"), 0, (void *)SOUNDTRACK);
+
 		item_append(_("menu-main", "Audio Mixer"), 0, (void *)AUDIO_MIXER);
 
 		item_append(_("menu-main", "Audio Effects"), 0, (void *)AUDIO_EFFECTS);
@@ -273,6 +280,10 @@ bool menu_main::handle(event const *ev)
 
 		case NETWORK_DEVICES:
 			menu::stack_push<menu_network_devices>(ui(), target());
+			break;
+
+		case SOUNDTRACK:
+			menu::stack_push<menu_soundtrack>(ui(), target(), *soundtrack_interface_enumerator(machine().root_device()).first());
 			break;
 
 		case AUDIO_MIXER:
