@@ -14,7 +14,9 @@ New Games
 Updated Games
 ---------------------------------
 - [another]             Another World (v0.12.1)
+- [sfa3max]             Street Fighter Alpha 3 MAX (060207U, Backport, 2026-12-20)
 - [sfa3up]              Street Fighter Alpha 3 Upper (060613U, Backport, 2026-12-20)
+- [sfz3dup]             Street Fighter Zero 3 Double Upper (060119J, Backport, 2026-12-20)
 - [sfz3up]              Street Fighter Zero 3 Upper (060525J, Backport, 2026-12-20)
 
 
