@@ -591,9 +591,9 @@ ROM_START( blazstar02 ) // remove annoying yell of 'bonus!'
 	ROM_LOAD16_BYTE( "239.c8", 0x1800001, 0x400000, CRC(db60460e) SHA1(a5cb27c0983c8b400d96fd0828ef0639a66d4dba) )
 ROM_END
 
-ROM_START( blazstar03 ) // blazstarpp
+ROM_START( blazstar03 ) // blazstarpp v0.2.0
 	ROM_REGION( 0x300000, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "239s03.p1",  0x000000, 0x100000, CRC(c557e74d) SHA1(dbe417ead5dd70936cff828bd8c8ca9b93a26733) )
+	ROM_LOAD16_WORD_SWAP( "239s03.p1",  0x000000, 0x100000, CRC(ac442c0e) SHA1(fa71aa4268981fd300a1ad4e5797465bdd4699dd) )
 	ROM_LOAD16_WORD_SWAP( "239.p2", 0x100000, 0x200000, CRC(9a9f4154) SHA1(f8805453d0995c8fa16cd9accfb7a990071ca630) )
 
 	NEO_SFIX_128K( "239s03.s1", CRC(c3edcb9d) SHA1(54cbc424dd924164d0ebcb30e81b0c7d9a8b0b70) )
@@ -5246,7 +5246,7 @@ GAME( 2026, bjourney02,     bjourney, neogeo,        neogeo,   neogeo_state, ini
 // Blazing Star
 GAME( 2021, blazstar01,     blazstar, neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "NeoCvera", "Blazing Star (Stage Select hack)", MACHINE_SUPPORTS_SAVE )
 GAME( 2021, blazstar02,     blazstar, neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "Kuze", "Blazing Star (remove bonus sound)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, blazstar03,     blazstar, neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "Bendk97", "Blazing Star ++ (v0.1.0)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, blazstar03,     blazstar, neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "Bendk97", "Blazing Star ++ (v0.2.0)", MACHINE_SUPPORTS_SAVE )
 // Breakers
 GAME( 1996, breakers01,     breakers, neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "kawada7278", "Breakers (Mode Easy)", MACHINE_SUPPORTS_SAVE )
 GAME( 1996, breakers02,     breakers, neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "Yumeji", "Breakers (Enable Hidden Character)", MACHINE_SUPPORTS_SAVE )

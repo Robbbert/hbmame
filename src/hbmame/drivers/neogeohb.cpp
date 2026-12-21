@@ -3387,10 +3387,10 @@ ROM_START( thunderxn )
 ROM_END
 
 
-// 567: Rastan (1.0.5) port by Bendk97
+// 567: Rastan (1.0.9) port by Bendk97
 ROM_START( rastann )
 	ROM_REGION( 0x200000, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "567.p1", 0x000000, 0x100000, CRC(b99ffedd) SHA1(cbf1aa8d966453333f6a564f84571b58a7c94487) )
+	ROM_LOAD16_WORD_SWAP( "567.p1", 0x000000, 0x100000, CRC(decc7ef7) SHA1(2fcf88c525263f98091653a57a014c820a87dc57) )
 	ROM_LOAD16_WORD_SWAP( "567.p2", 0x100000, 0x100000, CRC(62ae8d1f) SHA1(b26667627dae93d092e666f6c978b9aec792001e) )
 
 	NEO_SFIX_128K( "567.s1", CRC(fd86bc0c) SHA1(2408485f9fc84e0e12424fc2f0cb2f70eb77bb5c) )
@@ -3407,10 +3407,10 @@ ROM_START( rastann )
 ROM_END
 
 
-// 568: Psycho Soldier (1.0.1) port by Bendk97
+// 568: Psycho Soldier (1.0.2) port by Bendk97
 ROM_START( psychosn )
 	ROM_REGION( 0x100000, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "568.p1", 0, 0x100000, CRC(d796ed51) SHA1(2c625a0901a948bd60df729e73fe9c2fe51d453f) )
+	ROM_LOAD16_WORD_SWAP( "568.p1", 0, 0x100000, CRC(770cd3ce) SHA1(2be787b7fd877e15a3cd252b9a8d69a1bfa27d0c) )
 
 	NEO_SFIX_128K( "568.s1", CRC(c522cdfd) SHA1(11fb2cd3279753724779573e9ac2593e369f64ab) )
 
@@ -3443,7 +3443,7 @@ ROM_START( fantzonen )
 ROM_END
 
 
-// 570: Ninja Gaiden / Shadow Warriors (1.0.0) port by Bendk97
+// 570: Ninja Gaiden / Shadow Warriors (1.0.3) port by Bendk97
 ROM_START( gaidenn )
 	ROM_REGION( 0x200000, "maincpu", 0 )
 	ROM_LOAD16_WORD_SWAP( "570.p1", 0, 0x100000, CRC(1fcee80c) SHA1(dcb2adcd7138d5a0fc15aae851591e5dc9129f00) )
@@ -3462,11 +3462,11 @@ ROM_START( gaidenn )
 ROM_END
 
 
-// 571: Another World (0.10.3) by Bendk97
+// 571: Another World (0.12.3) by Bendk97
 ROM_START( another )
 	ROM_REGION( 0x900000, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "571.p1", 0x000000, 0x100000, CRC(0dda8860) SHA1(d2fc1791a1be49c14ec003684166c938a10b9c6c) )
-	ROM_LOAD16_WORD_SWAP( "571.p2", 0x100000, 0x800000, CRC(c4ede6a2) SHA1(5c1fd55e8f72fe252e9b70b047b211e7d7e8b112) )
+	ROM_LOAD16_WORD_SWAP( "571.p1", 0x000000, 0x100000, CRC(ddaf488f) SHA1(674aa0c9009f4af9c4885c4e21dc63b3a814d078) )
+	ROM_LOAD16_WORD_SWAP( "571.p2", 0x100000, 0x800000, CRC(88852554) SHA1(a543dc9dfe93980cd451513e33fb7d1ff34602e7) )
 
 	NEO_SFIX_128K( "571.s1", CRC(75022a94) SHA1(9f13c1818385b6b6df844be2fc642795ded5207e) )
 
@@ -3476,8 +3476,8 @@ ROM_START( another )
 	ROM_LOAD( "571.v1", 0, 0x1000000, CRC(e56450fe) SHA1(b9295ac553ed19e7d3ec3641b2c67ce9f0d303f5) )
 
 	ROM_REGION( 0x2000000, "sprites", 0 )
-	ROM_LOAD16_BYTE( "571.c1", 0, 0x1000000, CRC(563cb975) SHA1(35ad150533098cea6c90401e21a1b8fc3e7f0369) )
-	ROM_LOAD16_BYTE( "571.c2", 1, 0x1000000, CRC(910148f7) SHA1(b13d3394facc4fdca60d12c17f795e8d285334da) )
+	ROM_LOAD16_BYTE( "571.c1", 0, 0x1000000, CRC(3ff5350e) SHA1(180f24d3d154e61a9d64db179f4116e5c61bf949) )
+	ROM_LOAD16_BYTE( "571.c2", 1, 0x1000000, CRC(dfaceabb) SHA1(b201759a8f477d9bc2dcfa00669de7bf38f936c4) )
 ROM_END
 
 
@@ -4842,7 +4842,7 @@ GAME( 2026, fantzonen,    neogeo,   neogeo,          neogeo,  neogeo_state, init
 GAME( 2026, ffightn,      neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Vendza", "Final Fight Neo (beta-1.0.9)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, fixfelix,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT270, "Zanac79", "Fix-it Felix Jr (Neo-Geo port, 2026-11-23)", MACHINE_SUPPORTS_SAVE )
 GAME( 2025, foodfn,       neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "iq_132", "Food Fight (Neo-Geo port)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, gaidenn,      neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Ninja Gaiden/Shadow Warriors (Neo-Geo port, v1.0.0)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, gaidenn,      neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Ninja Gaiden/Shadow Warriors (Neo-Geo port, v1.0.3)", MACHINE_SUPPORTS_SAVE )
 GAME( 2023, galaxiann,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT270, "tcdev", "Galaxians (beta 1, 2023-05-31)", MACHINE_SUPPORTS_SAVE )
 GAME( 2023, galaxiann2,   galaxiann,neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT270, "tcdev", "Galaxians (beta 2, 2023-06-23)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, galpanicn,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Format-c", "Gals Panic (Neo-Geo port)", MACHINE_SUPPORTS_SAVE )
@@ -4861,9 +4861,9 @@ GAME( 2026, paprium,      neogeo,   neogeo,          neogeo,  neogeo_state, init
 GAME( 2026, parodiusn,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Halebop17", "Parodius (Neo-Geo port)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, polepos2n,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Pole Position II (Neo-Geo port, v1.0.2)", MACHINE_SUPPORTS_SAVE )
 //GAME( 2026, prehislen,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "F.C Team", "Prehistoric Isle in 1930 (Neo-Geo port, demo-v2)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, psychosn,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Psycho Soldier (Neo-Geo port, v1.0.1)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, psychosn,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Psycho Soldier (Neo-Geo port, v1.0.2)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, pulirulan,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "PuLiRuLa (Neo-Geo port, v1.0.0)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, rastann,      neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Rastan (Neo-Geo port, v1.0.5)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, rastann,      neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Rastan (Neo-Geo port, v1.0.9)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, robocopn,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Teo Tormo", "Robocop (Neo-Geo port, v13)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, rtypen,       neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "R-Type (Neo-Geo port, v1.4.9)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, shdancern,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "ShinobiZ", "Shadow Dancer (Neo-Geo port)", MACHINE_SUPPORTS_SAVE )
@@ -4895,7 +4895,7 @@ GAME( 2023, 240ptest1,    neogeo,   neogeo,          neogeo,  neogeo_state, init
 GAME( 2021, abyssal,      neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Kako Eimon", "Abyssal Infants", MACHINE_SUPPORTS_SAVE )
 GAME( 2021, abyssal1,     abyssal,  neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Kako Eimon", "Abyssal Infants (newer version)", MACHINE_SUPPORTS_SAVE )
 GAME( 2016, akiradmo,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "HP Man", "Akira Demo", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, another,      neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Another World (v0.12.1)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, another,      neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Another World (v0.12.3)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, arena2,       neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Delarfab", "Arena 2", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, asteborg,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Neofid Studio", "Demons of Asteborg DX (demo)", MACHINE_SUPPORTS_SAVE )
 GAME( 2017, badapple,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "BEY", "Bad Apple demo (v1)", MACHINE_SUPPORTS_SAVE )

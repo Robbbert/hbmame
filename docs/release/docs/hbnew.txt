@@ -13,8 +13,11 @@ New Games
 
 Updated Games
 ---------------------------------
-- [another]             Another World (v0.12.1)
+- [another]             Another World (v0.12.3)
+- [gaidenn]             Ninja Gaiden/Shadow Warriors (Neo-Geo port, v1.0.3)
 - [mk3trlgy]            Mortal Kombat Trilogy (Backport, 2026-12-20)
+- [psychosn]            Psycho Soldier (Neo-Geo port, v1.0.2)
+- [rastann]             Rastan (Neo-Geo port, v1.0.9)
 - [sfa3max]             Street Fighter Alpha 3 MAX (060207U, Backport, 2026-12-20)
 - [sfa3up]              Street Fighter Alpha 3 Upper (060613U, Backport, 2026-12-20)
 - [sfz3dup]             Street Fighter Zero 3 Double Upper (060119J, Backport, 2026-12-20)
