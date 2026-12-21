@@ -7,6 +7,8 @@
 
 New Games
 ---------------------------------
+- [daimakair01]         Daimakaimura (Old Man Full Disguise)
+- [daimakair02]         Daimakaimura (Old Man Slow-Shot)
 - [fixfelix]            Fix-it Felix Jr (Neo-Geo port, 2026-11-23)
 - [xmvsfplus]           X-Men Vs. Street Fighter PLUS (Euro 961004, v1.5)
 

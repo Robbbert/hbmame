@@ -886,6 +886,56 @@ ROM_START( daimakaik )
 	ROM_LOAD( "daimakai.key", 0x00, 0x80, CRC(4d1e621d) SHA1(c3636962bee035aa0a26125d8af4826bf7f148e8) )
 ROM_END
 
+ROM_START( daimakair01 )
+	ROM_REGION( CODE_SIZE, "maincpu", 0 )
+	ROM_LOAD16_WORD_SWAP( "s01.c02jr.p1", 0x00000, 0x80000, CRC(2ba6b56f) SHA1(02221334effa4985fd9e66fd5c14609169e8f3d7) )
+	ROM_LOAD16_WORD_SWAP( "c02jr.p5", 0x80000, 0x80000, CRC(595ff2f3) SHA1(ac14b81e15f2c340526a03acbb4c28181d94d5b9) )
+
+	ROM_REGION( 0x400000, "gfx", 0 )
+	ROM_LOAD64_WORD( "c02.c01",    0x000000, 0x80000, CRC(0ba9c0b0) SHA1(c4945b603115f32b7346d72426571dc2d361159f) )
+	ROM_LOAD64_WORD( "c02.c03",    0x000002, 0x80000, CRC(5d760ab9) SHA1(212176947933fcfef991bc80ad5bd91718689ffe) )
+	ROM_LOAD64_WORD( "c02.c05",    0x000004, 0x80000, CRC(4ba90b59) SHA1(35bc9dec5ddbf064c30c951627581c16764456ac) )
+	ROM_LOAD64_WORD( "c02.c07",    0x000006, 0x80000, CRC(4bdee9de) SHA1(7d0c4736f16577afe9966447a18f039728f6fbdf) )
+	ROM_LOAD64_WORD( "c02jr.c17",  0x200000, 0x80000, CRC(7dc61b94) SHA1(7796bae7555c541b3c80aacfa24788aeb2ccdfd5) )
+	ROM_LOAD64_WORD( "c02jr.c19",  0x200002, 0x80000, CRC(fde89758) SHA1(9a6192f629cd1e74e225ef7426338c2816c6b977) )
+	ROM_LOAD64_WORD( "c02jr.c21",  0x200004, 0x80000, CRC(ec351d78) SHA1(1005a83be4b5577612143ae7f64ca4a08aae7959) )
+	ROM_LOAD64_WORD( "c02jr.c23",  0x200006, 0x80000, CRC(ee2acc1e) SHA1(4628a9b2447266349d97132003992a21e2bb423a) )
+
+	ROM_REGION( 0x28000, "audiocpu", 0 )
+	ROM_LOAD( "c02jr.m1",    0x00000, 0x08000, CRC(0656ff53) SHA1(063a8124dbe73d014b11f72007f1b877afd1a661) )
+	ROM_CONTINUE(            0x10000, 0x18000 )
+
+	ROM_REGION( 0x40000, "oki", ROMREGION_ERASEFF )
+
+	ROM_REGION( 0x80, "control", 0 )
+	ROM_LOAD( "daimakair.key", 0x00, 0x80, CRC(8b8cdff4) SHA1(69e750171817d9507c8f86db8a79b25d8dae5001) )
+ROM_END
+
+ROM_START( daimakair02 )
+	ROM_REGION( CODE_SIZE, "maincpu", 0 )
+	ROM_LOAD16_WORD_SWAP( "s02.c02jr.p1", 0x00000, 0x80000, CRC(c0ac1583) SHA1(b4a64ab08f6ffa424eb9d0740375e670d32dbce8) )
+	ROM_LOAD16_WORD_SWAP( "c02jr.p5", 0x80000, 0x80000, CRC(595ff2f3) SHA1(ac14b81e15f2c340526a03acbb4c28181d94d5b9) )
+
+	ROM_REGION( 0x400000, "gfx", 0 )
+	ROM_LOAD64_WORD( "c02.c01",    0x000000, 0x80000, CRC(0ba9c0b0) SHA1(c4945b603115f32b7346d72426571dc2d361159f) )
+	ROM_LOAD64_WORD( "c02.c03",    0x000002, 0x80000, CRC(5d760ab9) SHA1(212176947933fcfef991bc80ad5bd91718689ffe) )
+	ROM_LOAD64_WORD( "c02.c05",    0x000004, 0x80000, CRC(4ba90b59) SHA1(35bc9dec5ddbf064c30c951627581c16764456ac) )
+	ROM_LOAD64_WORD( "c02.c07",    0x000006, 0x80000, CRC(4bdee9de) SHA1(7d0c4736f16577afe9966447a18f039728f6fbdf) )
+	ROM_LOAD64_WORD( "c02jr.c17",  0x200000, 0x80000, CRC(7dc61b94) SHA1(7796bae7555c541b3c80aacfa24788aeb2ccdfd5) )
+	ROM_LOAD64_WORD( "c02jr.c19",  0x200002, 0x80000, CRC(fde89758) SHA1(9a6192f629cd1e74e225ef7426338c2816c6b977) )
+	ROM_LOAD64_WORD( "c02jr.c21",  0x200004, 0x80000, CRC(ec351d78) SHA1(1005a83be4b5577612143ae7f64ca4a08aae7959) )
+	ROM_LOAD64_WORD( "c02jr.c23",  0x200006, 0x80000, CRC(ee2acc1e) SHA1(4628a9b2447266349d97132003992a21e2bb423a) )
+
+	ROM_REGION( 0x28000, "audiocpu", 0 )
+	ROM_LOAD( "c02jr.m1",    0x00000, 0x08000, CRC(0656ff53) SHA1(063a8124dbe73d014b11f72007f1b877afd1a661) )
+	ROM_CONTINUE(            0x10000, 0x18000 )
+
+	ROM_REGION( 0x40000, "oki", ROMREGION_ERASEFF )
+
+	ROM_REGION( 0x80, "control", 0 )
+	ROM_LOAD( "daimakair.key", 0x00, 0x80, CRC(8b8cdff4) SHA1(69e750171817d9507c8f86db8a79b25d8dae5001) )
+ROM_END
+
 ROM_START( ghoulsf2 )
 	ROM_REGION( CODE_SIZE, "maincpu", 0 )
 	ROM_LOAD16_WORD_SWAP( "c02sf2.p1", 0x00000, 0x80000, CRC(a633f99f) SHA1(2f176d390d62dd17c0ccc8df9f570193c1e3c085) )
@@ -3847,6 +3897,8 @@ GAME( 1995, rockmank,      megaman,  cps1_12MHz, rockmanj, cps_state, init_cps1,
 // Daimakaimura
 GAME( 1993, daimakb,       ghouls,   daimakb,    daimakai, cps_state, init_cps1,     ROT0, "bootleg", "Dai Makai-Mura (Japan, bootleg)" , MACHINE_SUPPORTS_SAVE )
 GAME( 1993, daimakaik,     ghouls,   cps1_10MHz, daimakai, cps_state, init_cps1,     ROT0, "hack", "Dai Makai-Mura (Korea)" , MACHINE_SUPPORTS_SAVE )
+GAME( 2026, daimakair01,   ghouls,   cps1_12MHz, daimakai, cps_state, init_cps1,     ROT0, "Mogue Customs", "Daimakaimura (Old Man Full Disguise)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, daimakair02,   ghouls,   cps1_12MHz, daimakai, cps_state, init_cps1,     ROT0, "Mogue Customs", "Daimakaimura (Old Man Slow-Shot)", MACHINE_SUPPORTS_SAVE )
 GAME( 2017, ghoulsf2,      ghouls,   cps1_12MHz, daimakai, cps_state, init_cps1,     ROT0, "Arcadefixer", "Ghouls'n Ghosts (SF2 conversion)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, ghoulsmaiden,  ghouls,   cps1_10MHz, ghouls,   cps_state, init_cps1,     ROT0, "GoodLuckTrying", "Ghouls'n Ghosts - Maiden Artoria Edition (World)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, ghoulsknight,  ghouls,   cps1_10MHz, ghouls,   cps_state, init_cps1,     ROT0, "GoodLuckTrying", "Ghouls'n Ghosts - Knight Artoria Edition (World)", MACHINE_SUPPORTS_SAVE )
