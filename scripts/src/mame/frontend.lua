@@ -177,6 +177,8 @@ files {
 	MAME_DIR .. "src/frontend/mame/ui/sliders.h",
 	MAME_DIR .. "src/frontend/mame/ui/slotopt.cpp",
 	MAME_DIR .. "src/frontend/mame/ui/slotopt.h",
+	MAME_DIR .. "src/frontend/mame/ui/soundtrack.cpp",
+	MAME_DIR .. "src/frontend/mame/ui/soundtrack.h",
 	MAME_DIR .. "src/frontend/mame/ui/sndmenu.cpp",
 	MAME_DIR .. "src/frontend/mame/ui/sndmenu.h",
 	MAME_DIR .. "src/frontend/mame/ui/state.cpp",

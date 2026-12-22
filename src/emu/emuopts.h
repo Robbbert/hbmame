@@ -34,6 +34,7 @@
 #define OPTION_MEDIAPATH            "rompath"
 #define OPTION_HASHPATH             "hashpath"
 #define OPTION_SAMPLEPATH           "samplepath"
+#define OPTION_SOUNDTRACKPATH       "soundtrackpath"
 #define OPTION_ARTPATH              "artpath"
 #define OPTION_CTRLRPATH            "ctrlrpath"
 #define OPTION_INIPATH              "inipath"
@@ -125,6 +126,7 @@
 #define OPTION_SAMPLERATE           "samplerate"
 #define OPTION_SAMPLES              "samples"
 #define OPTION_VOLUME               "volume"
+#define OPTION_SOUNDTRACK           "soundtrack"
 
 // core input options
 #define OPTION_COIN_LOCKOUT         "coin_lockout"
@@ -319,6 +321,7 @@ public:
 	const char *media_path() const { return value(OPTION_MEDIAPATH); }
 	const char *hash_path() const { return value(OPTION_HASHPATH); }
 	const char *sample_path() const { return value(OPTION_SAMPLEPATH); }
+	const char *soundtrack_path() const { return value(OPTION_SOUNDTRACKPATH); }
 	const char *art_path() const { return value(OPTION_ARTPATH); }
 	const char *ctrlr_path() const { return value(OPTION_CTRLRPATH); }
 	const char *ini_path() const { return value(OPTION_INIPATH); }
@@ -410,6 +413,7 @@ public:
 	int sample_rate() const { return int_value(OPTION_SAMPLERATE); }
 	bool samples() const { return bool_value(OPTION_SAMPLES); }
 	int volume() const { return int_value(OPTION_VOLUME); }
+	const char *soundtrack() const { return value(OPTION_SOUNDTRACK); }
 
 	// core input options
 	bool coin_lockout() const { return bool_value(OPTION_COIN_LOCKOUT); }

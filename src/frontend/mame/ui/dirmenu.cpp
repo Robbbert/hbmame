@@ -39,6 +39,7 @@ const folders_entry f_folders[] =
 	{ N_p("path-option", "ROMs"),               OPTION_MEDIAPATH          },
 	{ N_p("path-option", "Software Media"),     OPTION_SWPATH             },
 	{ N_p("path-option", "Sound Samples"),      OPTION_SAMPLEPATH         },
+	{ N_p("path-option", "Soundtracks"),        OPTION_SOUNDTRACKPATH     },
 	{ N_p("path-option", "Artwork"),            OPTION_ARTPATH            },
 	{ N_p("path-option", "Crosshairs"),         OPTION_CROSSHAIRPATH      },
 	{ N_p("path-option", "Cheat Files"),        OPTION_CHEATPATH          },
