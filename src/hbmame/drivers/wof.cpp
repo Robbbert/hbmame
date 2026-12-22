@@ -451,6 +451,10 @@ void wof_class::sk2h1q(machine_config &config)
 	qsound_device &qsound(QSOUND(config, "qsound"));
 	qsound.add_route(0, "lspeaker", 1.0);
 	qsound.add_route(1, "rspeaker", 1.0);
+
+	CPSPLUS_SOUNDTRACK(config, m_soundtrack).set_family(cpsplus_soundtrack_device::CPS15);
+	m_soundtrack->add_route(0, "lspeaker", 1.0);
+	m_soundtrack->add_route(1, "rspeaker", 1.0);
 }
 
 #if 0

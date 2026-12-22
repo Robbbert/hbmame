@@ -99,6 +99,8 @@ struct CPS1config
 };
 
 
+#include "cpsplus_soundtrack.h"
+
 class cps2_state : public driver_device
 {
 public:
@@ -109,6 +111,7 @@ public:
 		m_cps_a_regs(*this, "cps_a_regs"),
 		m_cps_b_regs(*this, "cps_b_regs"),
 		m_qsound_sharedram1(*this, "qsound_ram1"),
+		m_soundtrack(*this, "soundtrack"),
 		m_qsound_sharedram2(*this, "qsound_ram2"),
 		m_objram1(*this, "objram1"),
 		m_objram2(*this, "objram2"),
@@ -174,6 +177,7 @@ public:
 	u16 *     m_other = nullptr;
 	std::unique_ptr<u16[]>     m_buffered_obj{};
 	optional_shared_ptr<u8> m_qsound_sharedram1;
+	optional_device<cpsplus_soundtrack_device> m_soundtrack;
 	optional_shared_ptr<u8> m_qsound_sharedram2;
 	std::unique_ptr<u8[]> m_decrypt_kabuki{};
 	// cps2

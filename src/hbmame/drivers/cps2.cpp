@@ -841,7 +841,12 @@ u16 cps2_state::qsound_sharedram1_r(offs_t offset)
 void cps2_state::qsound_sharedram1_w(offs_t offset, u16 data, u16 mem_mask)
 {
 	if (ACCESSING_BITS_0_7)
+	{
+		// CPS+ withholds a command that a pack replaces.
+		if (m_soundtrack && !m_soundtrack->qsound_write(offset, u8(data)))
+			return;
 		m_qsound_sharedram1[offset] = data;
+	}
 }
 
 u16 cps2_state::qsound_sharedram2_r(offs_t offset)
@@ -1591,6 +1596,10 @@ void cps2_state::dead_cps2(machine_config &config)
 	QSOUND(config, m_qsound);
 	m_qsound->add_route(0, "lspeaker", 1.0);
 	m_qsound->add_route(1, "rspeaker", 1.0);
+
+	CPSPLUS_SOUNDTRACK(config, m_soundtrack).set_family(cpsplus_soundtrack_device::CPS2);
+	m_soundtrack->add_route(0, "lspeaker", 1.0);
+	m_soundtrack->add_route(1, "rspeaker", 1.0);
 }
 
 

@@ -152,10 +152,11 @@ void cps_state::cps1_oki_pin7_w(u8 data)
 
 void cps_state::cps1_soundlatch_w(offs_t offset, u16 data, u16 mem_mask)
 {
-	if (ACCESSING_BITS_0_7)
-		m_soundlatch->write(data & 0xff);
-	else
-		m_soundlatch->write(data >> 8);
+	u8 const value = ACCESSING_BITS_0_7 ? u8(data) : u8(data >> 8);
+	// CPS+ sees every latch write; the Z80 read is the device's.
+	if (m_soundtrack)
+		m_soundtrack->latch_write(value);
+	m_soundlatch->write(value);
 }
 
 void cps_state::cps1_soundlatch2_w(offs_t offset, u16 data, u16 mem_mask)
@@ -244,7 +245,12 @@ u16 cps_state::qsound_sharedram1_r(offs_t offset)
 void cps_state::qsound_sharedram1_w(offs_t offset, u16 data, u16 mem_mask)
 {
 	if (ACCESSING_BITS_0_7)
+	{
+		// CPS+ withholds a command that a pack replaces.
+		if (m_soundtrack && !m_soundtrack->qsound_write(offset, u8(data)))
+			return;
 		m_qsound_sharedram1[offset] = data;
+	}
 }
 
 u16 cps_state::qsound_sharedram2_r(offs_t offset)
@@ -3357,6 +3363,10 @@ void cps_state::cps1_10MHz(machine_config &config)
 	ym2151.add_route(1, "mono", 0.35);
 
 	OKIM6295(config, m_oki, XTAL(16'000'000)/4/4, okim6295_device::PIN7_HIGH).add_route(ALL_OUTPUTS, "mono", 0.30); // pin 7 can be changed by the game code, see f006 on z80
+
+	CPSPLUS_SOUNDTRACK(config, m_soundtrack).set_family(cpsplus_soundtrack_device::CPS1);
+	m_soundtrack->add_route(0, "mono", 0.5);
+	m_soundtrack->add_route(1, "mono", 0.5);
 }
 
 void cps_state::forgottn(machine_config &config)
@@ -3422,6 +3432,11 @@ void cps_state::qsound(machine_config &config)
 	qsound_device &qsound(QSOUND(config, "qsound"));
 	qsound.add_route(0, "lspeaker", 1.0);
 	qsound.add_route(1, "rspeaker", 1.0);
+
+	m_soundtrack->set_family(cpsplus_soundtrack_device::CPS15);
+	m_soundtrack->reset_routes();
+	m_soundtrack->add_route(0, "lspeaker", 1.0);
+	m_soundtrack->add_route(1, "rspeaker", 1.0);
 }
 
 void cps_state::wofhfh(machine_config &config)
