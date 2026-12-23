@@ -543,6 +543,12 @@ ROM_START( sd_shadowlf ) // #0781
 	ROM_LOAD( "shadowlf.neo", 0, 0x1b41000, CRC(9138a0e7) SHA1(fdca9a3da1b59a209592a49eea9f39e88693428c) )
 ROM_END
 
+ROM_START( sd_sslamjam ) // #0079
+	NEOSD_BASE
+	ROM_REGION( 0x1941000, "user", 0 )
+	ROM_LOAD( "sslamjam.neo", 0, 0x1941000, CRC(081c99ab) SHA1(4033c017dd498fb9bd488827baf7b4b768fc9781) )
+ROM_END
+
 ROM_START( sd_streetsm ) // #0555
 	NEOSD_BASE
 	ROM_REGION( 0xa61000, "user", 0 )
@@ -588,6 +594,7 @@ GAME( 2026, sd_perfectf,  neogeo,   neogeo,   neogeo,  neosd_class,  init_neosd,
 GAME( 2026, sd_pulstarx,  neogeo,   neogeo,   neogeo,  neosd_class,  init_neosd,  ROT0, "Nasprich", "Pulstar X", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, sd_samsho2x,  neogeo,   neogeo,   neogeo,  neosd_class,  init_neosd,  ROT0, "Nasprich", "Samurai Shodown II X", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, sd_shadowlf,  neogeo,   neogeo,   neogeo,  neosd_class,  init_neosd,  ROT0, "Eagle Software", "Shadow League Fighting (v3.1)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, sd_sslamjam,  neogeo,   neogeo,   neogeo,  neosd_class,  init_neosd,  ROT0, "FourCo-OpPOP", "Sreet Slam, Jam Edition (v1.13)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, sd_streetsm,  neogeo,   neogeo,   neogeo,  neosd_class,  init_neosd,  ROT0, "PepAlacant", "Street Smart (Neo-Geo port)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, sd_tigeroad,  neogeo,   neogeo,   neogeo,  neosd_class,  init_neosd,  ROT0, "PepAlacant", "Tiger Road (Neo-Geo port)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, sd_warriorm,  neogeo,   neogeo,   neogeo,  neosd_class,  init_neosd,  ROT0, "NK Home Entertainment", "Warrior Man (v6)", MACHINE_SUPPORTS_SAVE )

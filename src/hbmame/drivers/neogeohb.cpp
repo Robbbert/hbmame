@@ -284,6 +284,8 @@ NUM GAME YEAR COMPANY                 TITLE
 574 1990 2026 Halebop17               Parodius (port) (https://halebop17.itch.io/)
 575 077C 2026 Nicoklem                Legend of Hero Tonma (port) (https://kanjinan.github.io/)
 576 0FE1 2026 Zanac79                 Fix-it Felix Jr (port) (https://zanac79.github.io/)
+577 0983 2026 Bendk97                 Dragon's Lair (port) (https://bendk97.itch.io/)
+578 0539 2026 PinballArcadeDruid      Great Giana Sisters (demo)
 
 
 ********************** Non-playable demos (600-699) ************************
@@ -3443,7 +3445,7 @@ ROM_START( fantzonen )
 ROM_END
 
 
-// 570: Ninja Gaiden / Shadow Warriors (1.0.3) port by Bendk97
+// 570: Ninja Gaiden / Shadow Warriors (1.0.5) port by Bendk97
 ROM_START( gaidenn )
 	ROM_REGION( 0x200000, "maincpu", 0 )
 	ROM_LOAD16_WORD_SWAP( "570.p1", 0, 0x100000, CRC(1fcee80c) SHA1(dcb2adcd7138d5a0fc15aae851591e5dc9129f00) )
@@ -3462,11 +3464,11 @@ ROM_START( gaidenn )
 ROM_END
 
 
-// 571: Another World (0.12.3) by Bendk97
+// 571: Another World (0.12.5) by Bendk97
 ROM_START( another )
 	ROM_REGION( 0x900000, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "571.p1", 0x000000, 0x100000, CRC(ddaf488f) SHA1(674aa0c9009f4af9c4885c4e21dc63b3a814d078) )
-	ROM_LOAD16_WORD_SWAP( "571.p2", 0x100000, 0x800000, CRC(88852554) SHA1(a543dc9dfe93980cd451513e33fb7d1ff34602e7) )
+	ROM_LOAD16_WORD_SWAP( "571.p1", 0x000000, 0x100000, CRC(906fb74c) SHA1(fc19e5bdc13e7731dbd9de4813ffd876bc64991e) )
+	ROM_LOAD16_WORD_SWAP( "571.p2", 0x100000, 0x800000, CRC(cda1ad76) SHA1(c976a7541b231f39f8edd117d3117d3c80caa503) )
 
 	NEO_SFIX_128K( "571.s1", CRC(75022a94) SHA1(9f13c1818385b6b6df844be2fc642795ded5207e) )
 
@@ -3476,8 +3478,8 @@ ROM_START( another )
 	ROM_LOAD( "571.v1", 0, 0x1000000, CRC(e56450fe) SHA1(b9295ac553ed19e7d3ec3641b2c67ce9f0d303f5) )
 
 	ROM_REGION( 0x2000000, "sprites", 0 )
-	ROM_LOAD16_BYTE( "571.c1", 0, 0x1000000, CRC(3ff5350e) SHA1(180f24d3d154e61a9d64db179f4116e5c61bf949) )
-	ROM_LOAD16_BYTE( "571.c2", 1, 0x1000000, CRC(dfaceabb) SHA1(b201759a8f477d9bc2dcfa00669de7bf38f936c4) )
+	ROM_LOAD16_BYTE( "571.c1", 0, 0x1000000, CRC(6639e845) SHA1(4e951d23a17734f839d02f9ceda0f318b26b437d) )
+	ROM_LOAD16_BYTE( "571.c2", 1, 0x1000000, CRC(e27306d2) SHA1(b353a208449dc9af506748826637f02460985ea0) )
 ROM_END
 
 
@@ -3568,8 +3570,45 @@ ROM_START( fixfelix )
 	ROM_LOAD( "576.v1", 0, 0x200000, CRC(155e48bc) SHA1(697e07fadf851738ff6cdcc7b3e59eff30e4d3fb) )
 
 	ROM_REGION( 0x200000, "sprites", 0 )
-	ROM_LOAD16_BYTE( "575.c1", 0, 0x100000, CRC(7a877af9) SHA1(d5fc1f6ce68ee233543ddb9df0184c4e10bbfa9b) )
-	ROM_LOAD16_BYTE( "575.c2", 1, 0x100000, CRC(00281fba) SHA1(5dc53bed99f0d6e1a06629c25476f3abf0e7d70b) )
+	ROM_LOAD16_BYTE( "576.c1", 0, 0x100000, CRC(7a877af9) SHA1(d5fc1f6ce68ee233543ddb9df0184c4e10bbfa9b) )
+	ROM_LOAD16_BYTE( "576.c2", 1, 0x100000, CRC(00281fba) SHA1(5dc53bed99f0d6e1a06629c25476f3abf0e7d70b) )
+ROM_END
+
+
+// 577: Dragon's Lair (0.2.1) port by Bendk97
+ROM_START( dlairn )
+	ROM_REGION( 0x500000, "maincpu", 0 )
+	ROM_LOAD16_WORD_SWAP( "577.p1", 0x000000, 0x100000, CRC(75d49924) SHA1(93d50afd14e3c806e6be4185a220d46b0be35ed8) )
+	ROM_LOAD16_WORD_SWAP( "577.p2", 0x100000, 0x400000, CRC(f673513d) SHA1(a4ed99767283abd6c08aa76ef4b45deb3f99cfdc) )
+
+	NEO_SFIX_128K( "577.s1", CRC(15cf302f) SHA1(77e5c7e55c7f11943c2b5dfffb74d1ebeb033c78) )
+
+	NEO_BIOS_AUDIO_128K( "577.m1", CRC(24e84f3c) SHA1(ca038d98adb179579c739b63302c4e75451db4e0) )
+
+	ROM_REGION( 0x1000000, "ymsnd:adpcma", 0 )
+	ROM_LOAD( "577.v1", 0, 0x1000000, CRC(d0759d20) SHA1(9f7f3b9babddac831af428089da2c919da6646a1) )
+
+	ROM_REGION( 0x4000000, "sprites", 0 )
+	ROM_LOAD16_BYTE( "577.c1", 0, 0x2000000, CRC(1887f7cc) SHA1(15aadb3749bb166a03c607e8235a61cd6f5f895c) )
+	ROM_LOAD16_BYTE( "577.c2", 1, 0x2000000, CRC(d0df94cb) SHA1(258efd3c51c157fa7709ad2949afb7942c30b7ec) )
+ROM_END
+
+
+// 578:  Great Giana Sisters demo by PinballArcadeDruid
+ROM_START( gianadem )
+	ROM_REGION( 0x100000, "maincpu", 0 )
+	ROM_LOAD16_WORD_SWAP( "578.p1", 0, 0x80000, CRC(8bd8327a) SHA1(966ae72974d7a9c68b4e329447ddb891276a6636) )
+
+	NEO_SFIX_MT_128K
+
+	NEO_BIOS_AUDIO_128K( "578.m1", CRC(eaa8d0bd) SHA1(dc170cf0664a22431f8b7a4628f3cebcda7c3db9) )
+
+	ROM_REGION( 0x80000, "ymsnd:adpcma", 0 )
+	ROM_LOAD( "578.v1", 0, 0x80000, CRC(506109a7) SHA1(0cacf7845707392f54c46d312eb43e0f9837c039) )
+
+	ROM_REGION( 0x200000, "sprites", 0 )
+	ROM_LOAD16_BYTE( "578.c1", 0, 0x100000, CRC(8d343ee4) SHA1(ed59a26a15d1afc6174ea1cc200e15c070234979) )
+	ROM_LOAD16_BYTE( "578.c2", 1, 0x100000, CRC(8c5cc574) SHA1(abc83356d5bcd96f481c74d2797a44ab2ee3199f) )
 ROM_END
 
 
@@ -4838,14 +4877,16 @@ GAME( 2000, columnsncd,   columnsn, neogeo,          neogeo,  neogeo_state, init
 GAME( 2026, cosmogngn,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Cosmo Gang the video (Neo-Geo port, v1.1.5)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, dbzbr,        neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Denymetanol", "Dragon Ball Z L'Appel du Destin (Neo-Geo port)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, dinon,        neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Teo Tormo", "Cadillacs and Dinosaurs (Neo-Geo port, test-47)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, dlairn,       neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Dragon's Lair (Neo-Geo port, v0.2.1)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, fantzonen,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Halebop17", "Fantasy Zone (Neo-Geo port, beta-3)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, ffightn,      neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Vendza", "Final Fight Neo (beta-1.0.9)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, fixfelix,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT270, "Zanac79", "Fix-it Felix Jr (Neo-Geo port, 2026-11-23)", MACHINE_SUPPORTS_SAVE )
 GAME( 2025, foodfn,       neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "iq_132", "Food Fight (Neo-Geo port)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, gaidenn,      neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Ninja Gaiden/Shadow Warriors (Neo-Geo port, v1.0.3)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, gaidenn,      neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Ninja Gaiden/Shadow Warriors (Neo-Geo port, v1.0.5)", MACHINE_SUPPORTS_SAVE )
 GAME( 2023, galaxiann,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT270, "tcdev", "Galaxians (beta 1, 2023-05-31)", MACHINE_SUPPORTS_SAVE )
 GAME( 2023, galaxiann2,   galaxiann,neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT270, "tcdev", "Galaxians (beta 2, 2023-06-23)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, galpanicn,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Format-c", "Gals Panic (Neo-Geo port)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, gianadem,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "PinballArcadeDruid", "Great Giana Sisters Remake (demo)", MACHINE_SUPPORTS_SAVE )
 GAME( 2025, goldaxen,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "H0ffman", "Golden Axe (Neo-Geo port)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, hangonn,      neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "ShinobiZ", "Hang On (Neo-Geo port, v2.1)", MACHINE_SUPPORTS_SAVE )
 GAME( 2022, horekidb3,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT270, "iq_132", "Kid no Hore Hore Daisakusen (Neo-Geo port)", MACHINE_SUPPORTS_SAVE )
@@ -4895,7 +4936,7 @@ GAME( 2023, 240ptest1,    neogeo,   neogeo,          neogeo,  neogeo_state, init
 GAME( 2021, abyssal,      neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Kako Eimon", "Abyssal Infants", MACHINE_SUPPORTS_SAVE )
 GAME( 2021, abyssal1,     abyssal,  neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Kako Eimon", "Abyssal Infants (newer version)", MACHINE_SUPPORTS_SAVE )
 GAME( 2016, akiradmo,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "HP Man", "Akira Demo", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, another,      neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Another World (v0.12.3)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, another,      neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Another World (v0.12.5)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, arena2,       neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Delarfab", "Arena 2", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, asteborg,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Neofid Studio", "Demons of Asteborg DX (demo)", MACHINE_SUPPORTS_SAVE )
 GAME( 2017, badapple,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "BEY", "Bad Apple demo (v1)", MACHINE_SUPPORTS_SAVE )

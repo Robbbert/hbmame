@@ -9,14 +9,17 @@ New Games
 ---------------------------------
 - [daimakair01]         Daimakaimura (Old Man Full Disguise)
 - [daimakair02]         Daimakaimura (Old Man Slow-Shot)
+- [dlairn]              Dragon's Lair (Neo-Geo port, v0.2.1)
 - [fixfelix]            Fix-it Felix Jr (Neo-Geo port, 2026-11-23)
+- [gianadem]            Great Giana Sisters Remake (demo)
+- [sd_sslamjam]         Street Slam, Jam Edition (v1.13)
 - [xmvsfplus]           X-Men Vs. Street Fighter PLUS (Euro 961004, v1.5)
 
 
 Updated Games
 ---------------------------------
-- [another]             Another World (v0.12.3)
-- [gaidenn]             Ninja Gaiden/Shadow Warriors (Neo-Geo port, v1.0.3)
+- [another]             Another World (v0.12.5)
+- [gaidenn]             Ninja Gaiden/Shadow Warriors (Neo-Geo port, v1.0.5)
 - [mk3trlgy]            Mortal Kombat Trilogy (Backport, 2026-12-20)
 - [psychosn]            Psycho Soldier (Neo-Geo port, v1.0.2)
 - [rastann]             Rastan (Neo-Geo port, v1.0.9)
