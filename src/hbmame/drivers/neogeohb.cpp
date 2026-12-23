@@ -3445,10 +3445,10 @@ ROM_START( fantzonen )
 ROM_END
 
 
-// 570: Ninja Gaiden / Shadow Warriors (1.0.5) port by Bendk97
+// 570: Ninja Gaiden / Shadow Warriors (1.0.6) port by Bendk97
 ROM_START( gaidenn )
 	ROM_REGION( 0x200000, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "570.p1", 0, 0x100000, CRC(1fcee80c) SHA1(dcb2adcd7138d5a0fc15aae851591e5dc9129f00) )
+	ROM_LOAD16_WORD_SWAP( "570.p1", 0, 0x100000, CRC(35188a63) SHA1(51b237584e2bfc95525b3d2b7a3c2392db64ad02) )
 
 	NEO_SFIX_128K( "570.s1", CRC(6de78d2d) SHA1(c6c14e1e9d944a17ddf50d92fa6bd5e14301e96a) )
 
@@ -4882,7 +4882,7 @@ GAME( 2026, fantzonen,    neogeo,   neogeo,          neogeo,  neogeo_state, init
 GAME( 2026, ffightn,      neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Vendza", "Final Fight Neo (beta-1.0.9)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, fixfelix,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT270, "Zanac79", "Fix-it Felix Jr (Neo-Geo port, 2026-11-23)", MACHINE_SUPPORTS_SAVE )
 GAME( 2025, foodfn,       neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "iq_132", "Food Fight (Neo-Geo port)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, gaidenn,      neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Ninja Gaiden/Shadow Warriors (Neo-Geo port, v1.0.5)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, gaidenn,      neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Ninja Gaiden/Shadow Warriors (Neo-Geo port, v1.0.6)", MACHINE_SUPPORTS_SAVE )
 GAME( 2023, galaxiann,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT270, "tcdev", "Galaxians (beta 1, 2023-05-31)", MACHINE_SUPPORTS_SAVE )
 GAME( 2023, galaxiann2,   galaxiann,neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT270, "tcdev", "Galaxians (beta 2, 2023-06-23)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, galpanicn,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Format-c", "Gals Panic (Neo-Geo port)", MACHINE_SUPPORTS_SAVE )

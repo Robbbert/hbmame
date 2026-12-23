@@ -19,7 +19,7 @@ New Games
 Updated Games
 ---------------------------------
 - [another]             Another World (v0.12.5)
-- [gaidenn]             Ninja Gaiden/Shadow Warriors (Neo-Geo port, v1.0.5)
+- [gaidenn]             Ninja Gaiden/Shadow Warriors (Neo-Geo port, v1.0.6)
 - [mk3trlgy]            Mortal Kombat Trilogy (Backport, 2026-12-20)
 - [psychosn]            Psycho Soldier (Neo-Geo port, v1.0.2)
 - [rastann]             Rastan (Neo-Geo port, v1.0.9)
