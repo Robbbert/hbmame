@@ -164,14 +164,7 @@ the decryption keys.
 
 *******************************************************************************/
 
-#include "emu.h"
 #include "cps2.h"
-#include "cpu/m68000/m68000.h"
-#include "cpu/z80/z80.h"
-#include "machine/eepromser.h"
-#include "sound/okim6295.h"
-#include "sound/qsound.h"
-#include "speaker.h"
 #include "ui/uimain.h"
 
 static const int fn1_groupA[8] = { 10, 4, 6, 7, 2, 13, 15, 14 };
@@ -12231,5 +12224,4 @@ GAME( 2001, pzloop2jd,  pzloop2,  dead_cps2,     pzloop2,   cps2_state, init_pzl
 GAME( 2004, hsf2d,      hsf2,     dead_cps2,     cps2_2p6b, cps2_state, init_cps2,     ROT0,   "bootleg", "Hyper Street Fighter II: The Anniversary Edition (Asia 040202 Phoenix Edition) (bootleg)",   MACHINE_SUPPORTS_SAVE )
 // HBMAME
 #include "cps2mis.cpp"
-#include "cps2plus.cpp"
 

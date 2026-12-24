@@ -6,8 +6,8 @@
 
 ***************************************************************************/
 
-#ifndef _CPS2_H_
-#define _CPS2_H_
+#ifndef HBMAME_CPS2_H
+#define HBMAME_CPS2_H
 
 #include "emu.h"
 #include "cpu/m68000/m68000.h"
@@ -45,6 +45,7 @@
 #define CPS_VTOTAL       (262)
 #define CPS_VBEND        (16)
 #define CPS_VBSTART      (240)
+#define QSOUND_SIZE 0x50000
 
 
 struct gfx_range
@@ -364,5 +365,6 @@ public:
 
 extern gfx_decode_entry const gfx_cps1[];
 INPUT_PORTS_EXTERN( cps2_2p6b );
+INPUT_PORTS_EXTERN( cybots );
 
 #endif

@@ -2730,6 +2730,24 @@ GAME( 2016, mvscrcp,    mvsc,     cps2,      cps2_2p6b, cps2_state, init_cps2, R
 GAME( 1998, mvscuh,     mvsc,     cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "EGCG", "Marvel Vs. Capcom: Clash of Super Heroes (Add Boss)", MACHINE_NOT_WORKING | MACHINE_SUPPORTS_SAVE )
 
 
+ROM_START( cps2xx )  // not working, bad tiles
+	ROM_REGION( CODE_SIZE, "maincpu", 0 )
+	ROM_LOAD( "cps2xx.68k",      0x000000, 0x010000, CRC(8414c946) SHA1(154f8dc8f86e1dd97f0455da6a1c72efa41a19e0) )
+
+	ROM_REGION( 0x400000, "gfx", 0 )
+	ROM_LOAD( "cps2xx.tile",     0x000000, 0x400000, CRC(eb9d5a2b) SHA1(61335ce00c2c6cec8a1302dbe6644f8cffc6ac9b) )
+
+	ROM_REGION( QSOUND_SIZE, "audiocpu", 0 )
+	ROM_LOAD( "cps2xx.z80",   0x00000, 0x08000, CRC(2d3b4220) SHA1(2b2d04d4282550fa9f6e1ad8528f20d1f2ac02eb) )
+	ROM_CONTINUE(             0x10000, 0x18000 )
+
+	ROM_REGION( 0x800000, "qsound", 0 )
+	ROM_LOAD( "cps2xx.qs", 0x000000, 0x400000, CRC(627be4da) SHA1(bf7c98ff6dc8921794c26a51846caf0cb834a3e9) )
+ROM_END
+
+GAME( 2008, cps2xx, 0, dead_cps2, cps2_2p2b, cps2_state, init_cps2nc, ROT0, "hack", "CPS2XX demo", MACHINE_NOT_WORKING | MACHINE_SUPPORTS_SAVE )
+
+
 // Unknown decryption key
 ROM_START( ddsomuds01 )   // ddsomap unknown decryption key
 	ROM_REGION( CODE_SIZE, "maincpu", 0 )
