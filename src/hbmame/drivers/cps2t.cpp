@@ -1,8 +1,31 @@
 // license:GPL_2.0
 // copyright-holders: same as cps2.cpp, plus Zero800
 /*******************************************************************************/
-
+#include "cps2.h"
 #include "sound/samples.h" //Zero800
+
+namespace {
+
+class cps2t_class : public cps2_state
+{
+public:
+	cps2t_class(const machine_config &mconfig, device_type type, const char *tag)
+		: cps2_state(mconfig, type, tag)
+		, m_samples_l(*this, "sfz3mix_l")   //Zero800
+		, m_samples_r(*this, "sfz3mix_r")   //Zero800
+	{ }
+
+	// CPS2TURBO by ZERO800 (c) 2023
+	void init_sfz3mix();
+	void cps2turbo(machine_config &config);
+private:
+	void cps2turbo_map(address_map &map);
+	void qsound_sharedram1_samples_w(offs_t offset, uint16_t data, uint16_t mem_mask = ~0);
+	optional_device<samples_device> m_samples_l;
+	optional_device<samples_device> m_samples_r;
+};
+
+
 
 //************** AUDIO SAMPLES ******************
 
@@ -149,7 +172,7 @@ const char *const samples_id_r[] =
 };
 
 // This function (c) Zero800, tidied by Robbbert
-void cps2_state::qsound_sharedram1_samples_w(offs_t offset, uint16_t data, uint16_t mem_mask) //allows you to write and signal when a new song is played
+void cps2t_class::qsound_sharedram1_samples_w(offs_t offset, uint16_t data, uint16_t mem_mask) //allows you to write and signal when a new song is played
 {
 	if (ACCESSING_BITS_0_7)
 	{
@@ -223,53 +246,53 @@ void cps2_state::qsound_sharedram1_samples_w(offs_t offset, uint16_t data, uint1
 }
 
 // (c) Zero800
-void cps2_state::cps2turbo_map(address_map &map)
+void cps2t_class::cps2turbo_map(address_map &map)
 {
 	map(0x000000, 0x5fffff).rom(); //+200000 extra                                                                                    // 68000 ROM
-	map(0x618000, 0x619fff).rw(FUNC(cps2_state::qsound_sharedram1_r), FUNC(cps2_state::qsound_sharedram1_samples_w));                 // Q RAM + Play samples condition
+	map(0x618000, 0x619fff).rw(FUNC(cps2t_class::qsound_sharedram1_r), FUNC(cps2t_class::qsound_sharedram1_samples_w));                 // Q RAM + Play samples condition
 	map(0x660000, 0x663fff).ram();                                                                                                    // When bit 14 of 0x804030 equals 0 this space is available. Many games store highscores and other info here if available.
 	map(0x664000, 0x664001).ram();                                                                                                    // Unknown - Only used if 0x660000-0x663fff available (could be RAM enable?)
 	map(0x665000, 0x66500b).ram().share("output"); //moved from 0x400000                                                              // CPS2 object output
-	map(0x700000, 0x701fff).w(FUNC(cps2_state::cps2_objram1_w)).share("objram1");                                                     // Object RAM, no game seems to use it directly
-	map(0x708000, 0x709fff).mirror(0x006000).rw(FUNC(cps2_state::cps2_objram2_r), FUNC(cps2_state::cps2_objram2_w)).share("objram2"); // Object RAM
-	map(0x800100, 0x80013f).w(FUNC(cps2_state::cps1_cps_a_w)).share("cps_a_regs");                                                    // Mirror (sfa)
-	map(0x800140, 0x80017f).rw(FUNC(cps2_state::cps1_cps_b_r), FUNC(cps2_state::cps1_cps_b_w)).share("cps_b_regs");                   // Mirror (sfa)
+	map(0x700000, 0x701fff).w(FUNC(cps2t_class::cps2_objram1_w)).share("objram1");                                                     // Object RAM, no game seems to use it directly
+	map(0x708000, 0x709fff).mirror(0x006000).rw(FUNC(cps2t_class::cps2_objram2_r), FUNC(cps2t_class::cps2_objram2_w)).share("objram2"); // Object RAM
+	map(0x800100, 0x80013f).w(FUNC(cps2t_class::cps1_cps_a_w)).share("cps_a_regs");                                                    // Mirror (sfa)
+	map(0x800140, 0x80017f).rw(FUNC(cps2t_class::cps1_cps_b_r), FUNC(cps2t_class::cps1_cps_b_w)).share("cps_b_regs");                   // Mirror (sfa)
 	map(0x804000, 0x804001).portr("IN0");                                                                                             // IN0
 	map(0x804010, 0x804011).portr("IN1");                                                                                             // IN1
 	map(0x804020, 0x804021).portr("IN2");                                                                                             // IN2 + EEPROM
-	map(0x804030, 0x804031).r(FUNC(cps2_state::cps2_qsound_volume_r));                                                                // Master volume. Also when bit 14=0 addon memory is present, when bit 15=0 network adapter present.
-	map(0x804040, 0x804041).w(FUNC(cps2_state::cps2_eeprom_port_w));                                                                  // EEPROM
+	map(0x804030, 0x804031).r(FUNC(cps2t_class::cps2_qsound_volume_r));                                                                // Master volume. Also when bit 14=0 addon memory is present, when bit 15=0 network adapter present.
+	map(0x804040, 0x804041).w(FUNC(cps2t_class::cps2_eeprom_port_w));                                                                  // EEPROM
 	map(0x8040a0, 0x8040a1).nopw();                                                                                                   // Unknown (reset once on startup)
-	map(0x8040b0, 0x8040b3).r(FUNC(cps2_state::kludge_r));                                                                            // Unknown (xmcotaj hangs if this is 0)
-	map(0x8040e0, 0x8040e1).w(FUNC(cps2_state::cps2_objram_bank_w));                                                                  // bit 0 = Object ram bank swap
-	map(0x804100, 0x80413f).w(FUNC(cps2_state::cps1_cps_a_w)).share("cps_a_regs");                                                    // CPS-A custom
-	map(0x804140, 0x80417f).rw(FUNC(cps2_state::cps1_cps_b_r), FUNC(cps2_state::cps1_cps_b_w));                                       // CPS-B custom
-	map(0x900000, 0x92ffff).ram().w(FUNC(cps2_state::cps1_gfxram_w)).share("gfxram");                                                 // Video RAM
+	map(0x8040b0, 0x8040b3).r(FUNC(cps2t_class::kludge_r));                                                                            // Unknown (xmcotaj hangs if this is 0)
+	map(0x8040e0, 0x8040e1).w(FUNC(cps2t_class::cps2_objram_bank_w));                                                                  // bit 0 = Object ram bank swap
+	map(0x804100, 0x80413f).w(FUNC(cps2t_class::cps1_cps_a_w)).share("cps_a_regs");                                                    // CPS-A custom
+	map(0x804140, 0x80417f).rw(FUNC(cps2t_class::cps1_cps_b_r), FUNC(cps2t_class::cps1_cps_b_w));                                       // CPS-B custom
+	map(0x900000, 0x92ffff).ram().w(FUNC(cps2t_class::cps1_gfxram_w)).share("gfxram");                                                 // Video RAM
 	map(0xff0000, 0xffffef).ram();                                                                                                    // RAM
 	map(0xfffff0, 0xfffffb).ram().share("output");                                                                                    // CPS2 output
 	map(0xfffffc, 0xffffff).ram();
 }
 
-void cps2_state::init_sfz3mix()
+void cps2t_class::init_sfz3mix()
 {
 	m_turbo = 1;
 	init_cps2nc();
 }
 
 // Modified by Zero800
-void cps2_state::cps2turbo(machine_config &config)
+void cps2t_class::cps2turbo(machine_config &config)
 {
 	/* basic machine hardware */
 	M68000(config, m_maincpu, XTAL(32'000'000));
-	m_maincpu->set_addrmap(AS_PROGRAM, &cps2_state::cps2turbo_map);
+	m_maincpu->set_addrmap(AS_PROGRAM, &cps2t_class::cps2turbo_map);
 	//m_maincpu->disable_interrupt_mixer();
-	TIMER(config, "scantimer").configure_scanline(FUNC(cps2_state::cps2_interrupt), "screen", 0, 1);
+	TIMER(config, "scantimer").configure_scanline(FUNC(cps2t_class::cps2_interrupt), "screen", 0, 1);
 
 	Z80(config, m_audiocpu, XTAL(16'000'000));
-	m_audiocpu->set_addrmap(AS_PROGRAM, &cps2_state::qsound_sub_map);
-	m_audiocpu->set_periodic_int(FUNC(cps2_state::irq0_line_hold), attotime::from_hz(250));
+	m_audiocpu->set_addrmap(AS_PROGRAM, &cps2t_class::qsound_sub_map);
+	m_audiocpu->set_periodic_int(FUNC(cps2t_class::irq0_line_hold), attotime::from_hz(250));
 
-	MCFG_MACHINE_START_OVERRIDE(cps2_state, cps2)
+	MCFG_MACHINE_START_OVERRIDE(cps2t_class, cps2)
 
 	EEPROM_93C46_16BIT(config, "eeprom");
 
@@ -277,14 +300,14 @@ void cps2_state::cps2turbo(machine_config &config)
 	SCREEN(config, m_screen);
 	m_screen->set_video_attributes(VIDEO_UPDATE_BEFORE_VBLANK);
 	m_screen->set_raw(CPS_PIXEL_CLOCK, CPS_HTOTAL, 48, 464, CPS_VTOTAL, 12, 246);
-	m_screen->set_screen_update(FUNC(cps2_state::screen_update_cps1));
-	m_screen->screen_vblank().set(FUNC(cps2_state::screen_vblank_cps1));
+	m_screen->set_screen_update(FUNC(cps2t_class::screen_update_cps1));
+	m_screen->screen_vblank().set(FUNC(cps2t_class::screen_vblank_cps1));
 	m_screen->set_palette(m_palette);
 
 	GFXDECODE(config, m_gfxdecode, m_palette, gfx_cps1);
 	PALETTE(config, m_palette, palette_device::BLACK).set_entries(0xc00);
 
-	MCFG_VIDEO_START_OVERRIDE(cps2_state, cps2)
+	MCFG_VIDEO_START_OVERRIDE(cps2t_class, cps2)
 
 	/* sound hardware */
 	SPEAKER(config, "lspeaker").front_left();
@@ -502,17 +525,19 @@ ROM_START( sfz3mix ) // 0.32
 	ROM_LOAD( "sfz3mix.q1",   0x000000, 0x1000000, CRC(395edce2) SHA1(0f6a4be84ed1e1a13319a480b41c1f35b36f35fc) ) // 11m
 ROM_END
 
-GAME( 2023, sfz3mix20,  sfa3, cps2turbo, cps2_2p6b, cps2_state, init_sfz3mix, ROT0, "Zero800", "Street Fighter Zero 3 (Turbo Mix 0.20)", MACHINE_SUPPORTS_SAVE )
-GAME( 2023, sfz3mix21,  sfa3, cps2turbo, cps2_2p6b, cps2_state, init_sfz3mix, ROT0, "Zero800", "Street Fighter Zero 3 (Turbo Mix 0.21)", MACHINE_SUPPORTS_SAVE )
-GAME( 2023, sfz3mix22,  sfa3, cps2turbo, cps2_2p6b, cps2_state, init_sfz3mix, ROT0, "Zero800", "Street Fighter Zero 3 (Turbo Mix 0.22)", MACHINE_SUPPORTS_SAVE )
-GAME( 2023, sfz3mix23,  sfa3, cps2turbo, cps2_2p6b, cps2_state, init_sfz3mix, ROT0, "Zero800", "Street Fighter Zero 3 (Turbo Mix 0.23)", MACHINE_SUPPORTS_SAVE )
-GAME( 2024, sfz3mix24,  sfa3, cps2turbo, cps2_2p6b, cps2_state, init_sfz3mix, ROT0, "Zero800", "Street Fighter Zero 3 (Turbo Mix 0.24)", MACHINE_SUPPORTS_SAVE )
-GAME( 2024, sfz3mix25,  sfa3, cps2turbo, cps2_2p6b, cps2_state, init_sfz3mix, ROT0, "Zero800", "Street Fighter Zero 3 (Turbo Mix 0.25)", MACHINE_SUPPORTS_SAVE )
-GAME( 2024, sfz3mix26,  sfa3, cps2turbo, cps2_2p6b, cps2_state, init_sfz3mix, ROT0, "Zero800", "Street Fighter Zero 3 (Turbo Mix 0.26)", MACHINE_SUPPORTS_SAVE )
-GAME( 2024, sfz3mix27,  sfa3, cps2turbo, cps2_2p6b, cps2_state, init_sfz3mix, ROT0, "Zero800", "Street Fighter Zero 3 (Turbo Mix 0.27)", MACHINE_SUPPORTS_SAVE )
-GAME( 2024, sfz3mix28,  sfa3, cps2turbo, cps2_2p6b, cps2_state, init_sfz3mix, ROT0, "Zero800", "Street Fighter Zero 3 (Turbo Mix 0.28)", MACHINE_SUPPORTS_SAVE )
-GAME( 2024, sfz3mix29,  sfa3, cps2turbo, cps2_2p6b, cps2_state, init_sfz3mix, ROT0, "Zero800", "Street Fighter Zero 3 (Turbo Mix 0.29)", MACHINE_SUPPORTS_SAVE )
-GAME( 2024, sfz3mix30,  sfa3, cps2turbo, cps2_2p6b, cps2_state, init_sfz3mix, ROT0, "Zero800", "Street Fighter Zero 3 (Turbo Mix 0.30)", MACHINE_SUPPORTS_SAVE )
-GAME( 2024, sfz3mix31,  sfa3, cps2turbo, cps2_2p6b, cps2_state, init_sfz3mix, ROT0, "Zero800", "Street Fighter Zero 3 (Turbo Mix 0.31)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, sfz3mix,    sfa3, cps2turbo, cps2_2p6b, cps2_state, init_sfz3mix, ROT0, "Zero800", "Street Fighter Zero 3 (Turbo Mix 0.32)", MACHINE_SUPPORTS_SAVE )
+} // anonymous namespace
+
+GAME( 2023, sfz3mix20,  sfa3, cps2turbo, cps2_2p6b, cps2t_class, init_sfz3mix, ROT0, "Zero800", "Street Fighter Zero 3 (Turbo Mix 0.20)", MACHINE_SUPPORTS_SAVE )
+GAME( 2023, sfz3mix21,  sfa3, cps2turbo, cps2_2p6b, cps2t_class, init_sfz3mix, ROT0, "Zero800", "Street Fighter Zero 3 (Turbo Mix 0.21)", MACHINE_SUPPORTS_SAVE )
+GAME( 2023, sfz3mix22,  sfa3, cps2turbo, cps2_2p6b, cps2t_class, init_sfz3mix, ROT0, "Zero800", "Street Fighter Zero 3 (Turbo Mix 0.22)", MACHINE_SUPPORTS_SAVE )
+GAME( 2023, sfz3mix23,  sfa3, cps2turbo, cps2_2p6b, cps2t_class, init_sfz3mix, ROT0, "Zero800", "Street Fighter Zero 3 (Turbo Mix 0.23)", MACHINE_SUPPORTS_SAVE )
+GAME( 2024, sfz3mix24,  sfa3, cps2turbo, cps2_2p6b, cps2t_class, init_sfz3mix, ROT0, "Zero800", "Street Fighter Zero 3 (Turbo Mix 0.24)", MACHINE_SUPPORTS_SAVE )
+GAME( 2024, sfz3mix25,  sfa3, cps2turbo, cps2_2p6b, cps2t_class, init_sfz3mix, ROT0, "Zero800", "Street Fighter Zero 3 (Turbo Mix 0.25)", MACHINE_SUPPORTS_SAVE )
+GAME( 2024, sfz3mix26,  sfa3, cps2turbo, cps2_2p6b, cps2t_class, init_sfz3mix, ROT0, "Zero800", "Street Fighter Zero 3 (Turbo Mix 0.26)", MACHINE_SUPPORTS_SAVE )
+GAME( 2024, sfz3mix27,  sfa3, cps2turbo, cps2_2p6b, cps2t_class, init_sfz3mix, ROT0, "Zero800", "Street Fighter Zero 3 (Turbo Mix 0.27)", MACHINE_SUPPORTS_SAVE )
+GAME( 2024, sfz3mix28,  sfa3, cps2turbo, cps2_2p6b, cps2t_class, init_sfz3mix, ROT0, "Zero800", "Street Fighter Zero 3 (Turbo Mix 0.28)", MACHINE_SUPPORTS_SAVE )
+GAME( 2024, sfz3mix29,  sfa3, cps2turbo, cps2_2p6b, cps2t_class, init_sfz3mix, ROT0, "Zero800", "Street Fighter Zero 3 (Turbo Mix 0.29)", MACHINE_SUPPORTS_SAVE )
+GAME( 2024, sfz3mix30,  sfa3, cps2turbo, cps2_2p6b, cps2t_class, init_sfz3mix, ROT0, "Zero800", "Street Fighter Zero 3 (Turbo Mix 0.30)", MACHINE_SUPPORTS_SAVE )
+GAME( 2024, sfz3mix31,  sfa3, cps2turbo, cps2_2p6b, cps2t_class, init_sfz3mix, ROT0, "Zero800", "Street Fighter Zero 3 (Turbo Mix 0.31)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, sfz3mix,    sfa3, cps2turbo, cps2_2p6b, cps2t_class, init_sfz3mix, ROT0, "Zero800", "Street Fighter Zero 3 (Turbo Mix 0.32)", MACHINE_SUPPORTS_SAVE )
 

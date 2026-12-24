@@ -10,17 +10,19 @@
 #define _CPS2_H_
 
 #include "emu.h"
-#include "sound/msm5205.h"
-#include "sound/qsound.h"
-#include "sound/okim6295.h"
-#include "sound/samples.h" //Zero800
+#include "cpu/m68000/m68000.h"
+#include "cpu/z80/z80.h"
+#include "machine/eepromser.h"
 #include "machine/gen_latch.h"
 #include "machine/timekpr.h"
 #include "machine/timer.h"
-#include "cpu/m68000/m68000.h"
-#include "tilemap.h"
+#include "sound/msm5205.h"
+#include "sound/okim6295.h"
+#include "sound/qsound.h"
 #include "emupal.h"
 #include "screen.h"
+#include "speaker.h"
+#include "tilemap.h"
 
 // Video raw params
 // measured clocks:
@@ -105,39 +107,37 @@ class cps2_state : public driver_device
 {
 public:
 	cps2_state(const machine_config &mconfig, device_type type, const char *tag)
-		: driver_device(mconfig, type, tag),
-		m_mainram(*this, "mainram"),
-		m_gfxram(*this, "gfxram"),
-		m_cps_a_regs(*this, "cps_a_regs"),
-		m_cps_b_regs(*this, "cps_b_regs"),
-		m_qsound_sharedram1(*this, "qsound_ram1"),
-		m_soundtrack(*this, "soundtrack"),
-		m_qsound_sharedram2(*this, "qsound_ram2"),
-		m_objram1(*this, "objram1"),
-		m_objram2(*this, "objram2"),
-		m_output(*this, "output"),
-		m_io_in0(*this, "IN0"),
-		m_io_in1(*this, "IN1"),
-		m_cps2_dial_type(0),
-		m_ecofghtr_dial_direction0(0),
-		m_ecofghtr_dial_direction1(0),
-		m_ecofghtr_dial_last0(0),
-		m_ecofghtr_dial_last1(0),
-		m_maincpu(*this, "maincpu"),
-		m_audiocpu(*this, "audiocpu"),
-		m_oki(*this, "oki"),
-		m_m48t35(*this,"m48t35"),
-		m_gfxdecode(*this, "gfxdecode"),
-		m_screen(*this, "screen"),
-		m_palette(*this, "palette"),
-		m_soundlatch(*this, "soundlatch"),
-		m_soundlatch2(*this, "soundlatch2"),
-		m_decrypted_opcodes(*this, "decrypted_opcodes"),
-		m_region_key(*this, "key"),
-		m_region_stars(*this, "stars")
+		: driver_device(mconfig, type, tag)
+		, m_mainram(*this, "mainram")
+		, m_gfxram(*this, "gfxram")
+		, m_cps_a_regs(*this, "cps_a_regs")
+		, m_cps_b_regs(*this, "cps_b_regs")
+		, m_qsound_sharedram1(*this, "qsound_ram1")
+		, m_soundtrack(*this, "soundtrack")
+		, m_qsound_sharedram2(*this, "qsound_ram2")
+		, m_objram1(*this, "objram1")
+		, m_objram2(*this, "objram2")
+		, m_output(*this, "output")
+		, m_io_in0(*this, "IN0")
+		, m_io_in1(*this, "IN1")
+		, m_cps2_dial_type(0)
+		, m_ecofghtr_dial_direction0(0)
+		, m_ecofghtr_dial_direction1(0)
+		, m_ecofghtr_dial_last0(0)
+		, m_ecofghtr_dial_last1(0)
+		, m_maincpu(*this, "maincpu")
+		, m_audiocpu(*this, "audiocpu")
+		, m_oki(*this, "oki")
+		, m_m48t35(*this,"m48t35")
+		, m_gfxdecode(*this, "gfxdecode")
+		, m_screen(*this, "screen")
+		, m_palette(*this, "palette")
+		, m_soundlatch(*this, "soundlatch")
+		, m_soundlatch2(*this, "soundlatch2")
+		, m_decrypted_opcodes(*this, "decrypted_opcodes")
+		, m_region_key(*this, "key")
+		, m_region_stars(*this, "stars")
 		, m_qsound(*this, "qsound")
-		, m_samples_l(*this, "sfz3mix_l")   //Zero800
-		, m_samples_r(*this, "sfz3mix_r")   //Zero800
 	{ }
 
 	//HBMAME start
@@ -236,7 +236,7 @@ public:
 	int          m_palette_align = 0;
 	int          m_palette_size = 0;
 	int          m_stars_rom_size = 0;
-	u8     m_empty_tile[32*32]{};
+	u8           m_empty_tile[32*32]{};
 	int          m_cps_version = 0;
 
 	/* devices */
@@ -358,18 +358,11 @@ public:
 	void qsound_sub_map_common(address_map &map);
 	void sound_map(address_map &map);
 	void sub_map(address_map &map);
-
-	// CPS2TURBO by ZERO800 (c) 2023
-	void init_sfz3mix();
-	void qsound_sharedram1_samples_w(offs_t offset, uint16_t data, uint16_t mem_mask = ~0);
-	void cps2turbo(machine_config &config);
-	void cps2turbo_map(address_map &map);
-	optional_device<samples_device> m_samples_l;
-	optional_device<samples_device> m_samples_r;
 };
 
-/*----------- defined in drivers/cps1.c -----------*/
+/*----------- defined in drivers/cps2.cpp -----------*/
 
 extern gfx_decode_entry const gfx_cps1[];
+INPUT_PORTS_EXTERN( cps2_2p6b );
 
 #endif
