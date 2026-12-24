@@ -12,7 +12,8 @@
     b00000..bfffff are unreachable padding. An 8 MiB set maps neither.
     64 MiB graphics: object-write alias A14 selects the extra 32 MiB;
     scroll attribute bit 9 selects that half after native bank mapping.
-    256 KiB, 512 KiB or 1 MiB Z80 program/sequence ROM; up to 32 MiB QSound samples, with the original DSP and Z80 protocol.
+    256 KiB, 512 KiB or 1 MiB Z80 program/sequence ROM; up to 32 MiB QSound samples,
+      with the original DSP and Z80 protocol.
 
     CPU/video clocks, palettes, priorities, object-list format, DSP program,
     sound voices and digital volume remain those of CPS-2. HLE and DSP are
@@ -25,6 +26,8 @@
 
 #include "cps2.h"
 #include "machine/bankdev.h"
+
+namespace {
 
 // qsound.h aliases the DSP type to HLE by default. Use the actual DSP type
 // locally without changing the stock driver's finder or its configuration.
@@ -44,11 +47,11 @@ public:
 	{ }
 
 	void cps2plus(machine_config &config);
-	void cps2plus_dsp(machine_config &config);
+	//void cps2plus_dsp(machine_config &config);
 	void cps2plus_16(machine_config &config);
-	void cps2plus_16_dsp(machine_config &config);
-	void cps2plus_8(machine_config &config);
-	void cps2plus_8_dsp(machine_config &config);
+	//void cps2plus_16_dsp(machine_config &config);
+	//void cps2plus_8(machine_config &config);
+	//void cps2plus_8_dsp(machine_config &config);
 	void init_cps2plus();
 
 private:
@@ -126,11 +129,11 @@ void cps2plus_state::configure(machine_config &config, u8 sample_bits, bool dsp)
 }
 
 void cps2plus_state::cps2plus(machine_config &config) { configure(config, 25, false); }
-void cps2plus_state::cps2plus_dsp(machine_config &config) { configure(config, 25, true); }
+//void cps2plus_state::cps2plus_dsp(machine_config &config) { configure(config, 25, true); }
 void cps2plus_state::cps2plus_16(machine_config &config) { configure(config, 24, false); }
-void cps2plus_state::cps2plus_16_dsp(machine_config &config) { configure(config, 24, true); }
-void cps2plus_state::cps2plus_8(machine_config &config) { configure(config, 23, false); }
-void cps2plus_state::cps2plus_8_dsp(machine_config &config) { configure(config, 23, true); }
+//void cps2plus_state::cps2plus_16_dsp(machine_config &config) { configure(config, 24, true); }
+//void cps2plus_state::cps2plus_8(machine_config &config) { configure(config, 23, false); }
+//void cps2plus_state::cps2plus_8_dsp(machine_config &config) { configure(config, 23, true); }
 
 void cps2plus_state::program_map(address_map &map)
 {
@@ -957,6 +960,8 @@ ROM_START( vsav2s06 )
 	ROM_REGION( 0x20, "key", 0 )
 	ROM_LOAD( "vsav2.key", 0x0000000, 0x000014, CRC(289028ce) SHA1(35779f0284dc15591493c8ec75ecda801148f3e0) )
 ROM_END
+
+} // anonymous namespace
 
 // Cyberbots
 GAME( 2026, cybotsex,   cybots,   cps2plus,    cybots,    cps2plus_state, init_cps2plus, ROT0, "strygo", "Cyberbots EX (950420U, 2026-12-02)", MACHINE_SUPPORTS_SAVE )
