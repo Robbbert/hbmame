@@ -155,16 +155,38 @@ ROM_START( sfexp01 )
 ROM_END
 
 
-/*    YEAR  NAME          PARENT  MACHINE      INPUT     CLASS           INIT       MONITOR COMPANY      FULLNAME FLAGS */
+ /************************
+ Tondemo Crisis
+***************************/
+ROM_START( tondemo01 ) // T-Eng
+	TECMO_TPS_SYSTEM_BIOS
+
+	ROM_REGION32_LE( 0x2800000, "bankedroms", 0 )
+	ROM_LOAD16_BYTE( "u0119.s01", 0x0000001, 0x100000, CRC(24c3f3b2) SHA1(c00aa6449b888787c6029833dd5ebde39b19e629) )
+	ROM_LOAD16_BYTE( "u0120.s01", 0x0000000, 0x100000, CRC(2e1f3ddb) SHA1(9c8b98603643cf52ac93bc7e3e0eb1caee5be09f) )
+	ROM_LOAD( "tca-0.217",        0x0800000, 0x400000, CRC(ef175910) SHA1(b77aa9016804172d433d97d5fdc242a1361e941c) )
+	ROM_LOAD( "tca-1.218",        0x0c00000, 0x400000, CRC(c3474e8a) SHA1(46dd0ae7cd2e54c639fe39d6965ef71ce6a1b921) )
+	ROM_LOAD( "tca-2.219",        0x1000000, 0x400000, CRC(89b8e1a8) SHA1(70c5f0f2d0a7869e29b62b32fa485f941b683678) )
+	ROM_LOAD( "tca-3.220",        0x1400000, 0x400000, CRC(4fcf8032) SHA1(3ea815548c3bda32b1d4e88454c29e5025431b1c) )
+	ROM_LOAD( "tca-4.221",        0x1800000, 0x400000, CRC(c9e23f25) SHA1(145d4e7f0cb67d2552559ce90305a56802a253f9) )
+
+	ROM_REGION( 0x000008, "cat702_2", 0 )
+	ROM_LOAD( "mg09", 0x000000, 0x000008, CRC(bb4a157c) SHA1(8ea729c3c2694bee12292b9654b86ff6a9e45f94) ) // matches et05
+ROM_END
+
+
+/*    YEAR  NAME          PARENT   MACHINE      INPUT     CLASS            INIT       MONITOR COMPANY      FULLNAME FLAGS */
 // Dead Or Alive ++
-GAME( 1998, doapp01,      doapp,  coh1002m,    zn2p,     tecmo_zn_state, empty_init, ROT0, "Yumeji", "Dead Or Alive ++ (Enable Hidden Characters)", 0 )
-GAME( 1998, doapp02,      doapp,  coh1002m,    zn2p,     tecmo_zn_state, empty_init, ROT0, "Yumeji", "Dead Or Alive ++ (Kasumi Sexy Hack)", 0 )
+GAME( 1998, doapp01,      doapp,   coh1002m,    zn2p,     tecmo_zn_state,  empty_init, ROT0, "Yumeji", "Dead Or Alive ++ (Enable Hidden Characters)", MACHINE_SUPPORTS_SAVE )
+GAME( 1998, doapp02,      doapp,   coh1002m,    zn2p,     tecmo_zn_state,  empty_init, ROT0, "Yumeji", "Dead Or Alive ++ (Kasumi Sexy Hack)", MACHINE_SUPPORTS_SAVE )
 // Street Fighter EX
-GAME( 1996, sfex01,       sfex,   coh1002c,    capcom6b, capcom_zn_state,      empty_init, ROT0, "Yumeji", "Street Fighter EX (Enable Hidden Characters)", 0 )
+GAME( 1996, sfex01,       sfex,    coh1002c,    capcom6b, capcom_zn_state, empty_init, ROT0, "Yumeji", "Street Fighter EX (Enable Hidden Characters)", MACHINE_SUPPORTS_SAVE )
 // Street Fighter EX2
-GAME( 1998, sfex2s01,     sfex2,  coh3002c,    capcom6b, capcom_zn_state,      empty_init, ROT0, "Yumeji", "Street Fighter EX2 (Enable Hidden Characters)", 0 )
+GAME( 1998, sfex2s01,     sfex2,   coh3002c,    capcom6b, capcom_zn_state, empty_init, ROT0, "Yumeji", "Street Fighter EX2 (Enable Hidden Characters)", MACHINE_SUPPORTS_SAVE )
 // Street Fighter EX2 Plus
-GAME( 1999, sfex2p01,     sfex2p, coh3002c,    capcom6b, capcom_zn_state,      empty_init, ROT0, "Yumeji", "Street Fighter EX2 Plus (Enable Hidden Characters)", 0 )
+GAME( 1999, sfex2p01,     sfex2p,  coh3002c,    capcom6b, capcom_zn_state, empty_init, ROT0, "Yumeji", "Street Fighter EX2 Plus (Enable Hidden Characters)", MACHINE_SUPPORTS_SAVE )
 // Street Fighter EX Plus
-GAME( 1997, sfexp01,      sfexp,  coh1002c,    capcom6b, capcom_zn_state,      empty_init, ROT0, "Yumeji", "Street Fighter EX Plus (Enable Hidden Characters)", 0 )
+GAME( 1997, sfexp01,      sfexp,   coh1002c,    capcom6b, capcom_zn_state, empty_init, ROT0, "Yumeji", "Street Fighter EX Plus (Enable Hidden Characters)", MACHINE_SUPPORTS_SAVE )
+// Tondemo Crisis
+GAME( 2026, tondemo01,    tondemo, coh1002m,    zn1p,     tecmo_zn_state,  empty_init, ROT0, "Kyle22", "Incredible Crisis", MACHINE_SUPPORTS_SAVE )
 

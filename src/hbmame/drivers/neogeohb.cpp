@@ -286,6 +286,7 @@ NUM GAME YEAR COMPANY                 TITLE
 576 0FE1 2026 Zanac79                 Fix-it Felix Jr (port) (https://zanac79.github.io/)
 577 0983 2026 Bendk97                 Dragon's Lair (port) (https://bendk97.itch.io/)
 578 0539 2026 PinballArcadeDruid      Great Giana Sisters (demo)
+579 0950 2026 Bendk97                 NBA Jam (port) (https://bendk97.itch.io/)
 
 
 ********************** Non-playable demos (600-699) ************************
@@ -2878,21 +2879,21 @@ ROM_START( sotbn )
 ROM_END
 
 
-// 541: Out Run (v1.0.4) port by Bendk97
+// 541: Out Run (v2.0.1) port by Bendk97
 ROM_START( outrunn )
 	ROM_REGION( 0x800000, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "541.p1", 0, 0x800000, CRC(f573fa43) SHA1(4cea52879a61a175b043f4ad3452440b13cd342e) )
+	ROM_LOAD16_WORD_SWAP( "541.p1", 0, 0x800000, CRC(c7a7c8fe) SHA1(c33c3c84926f0a784c6f9f4fe7a849c82e967a1b) )
 
-	NEO_SFIX_128K( "541.s1", CRC(2971c0df) SHA1(c22a07266d334d7b16e685739b16b70c9dae8035) )
+	NEO_SFIX_128K( "541.s1", CRC(9eab4664) SHA1(f01f0a370406da0fe6ad5194889f82276e4d2721) )
 
-	NEO_BIOS_AUDIO_128K( "541.m1", CRC(08d861cf) SHA1(3cf123513a8ef8953a97702e456f818bc30277ec) )
+	NEO_BIOS_AUDIO_128K( "541.m1", CRC(d61708da) SHA1(0403040c54694ed1714a573aa18c406db418a806) )
 
 	ROM_REGION( 0x1000000, "ymsnd:adpcma", 0 )
-	ROM_LOAD( "541.v1", 0, 0x1000000, CRC(f3aee52a) SHA1(e03bf55fcc2a00d5fca527896df83e1a3f1ded16) )
+	ROM_LOAD( "541.v1", 0, 0x1000000, CRC(58972a59) SHA1(ffc53209b17d9b85e0cd4006c9d5e55c234a4f87) )
 
 	ROM_REGION( 0x4000000, "sprites", 0 )
-	ROM_LOAD16_BYTE( "541.c1", 0, 0x2000000, CRC(4a01f4bd) SHA1(3ab362b53270be049ea9413a9e8ae20c8116469f) )
-	ROM_LOAD16_BYTE( "541.c2", 1, 0x2000000, CRC(95896759) SHA1(d115434822d7756bb76d2f3b219d9391c11193aa) )
+	ROM_LOAD16_BYTE( "541.c1", 0, 0x2000000, CRC(b9632d47) SHA1(594166bee4abf226d1afe246f105d531bea98275) )
+	ROM_LOAD16_BYTE( "541.c2", 1, 0x2000000, CRC(5a23a872) SHA1(2544d5944b6d015ecff0215c43f5d949d1a94638) )
 ROM_END
 
 
@@ -3610,6 +3611,25 @@ ROM_START( gianan )
 	ROM_REGION( 0x200000, "sprites", 0 )
 	ROM_LOAD16_BYTE( "578.c1", 0, 0x100000, CRC(7b21c5e5) SHA1(1e5c9ff93d6fc290f914fa8d64aefe222eb21431) )
 	ROM_LOAD16_BYTE( "578.c2", 1, 0x100000, CRC(d0d575c7) SHA1(56bb92d2a28d6361e71f8963ee2cc0c3f9ed3d54) )
+ROM_END
+
+
+// 579: NBA Jam (0.1.0) port by Bendk97
+ROM_START( nbajamn )
+	ROM_REGION( 0x800000, "maincpu", 0 )
+	ROM_LOAD16_WORD_SWAP( "579.p1", 0x000000, 0x100000, CRC(bd9d3b68) SHA1(62a83a2c8fce8ba35c64a7c6d1e1738b45716244) )
+	ROM_LOAD16_WORD_SWAP( "579.p2", 0x100000, 0x700000, CRC(3bbe9366) SHA1(3decccd2d1ab58173e193bfb3cac7c4dd7e1050f) )
+
+	NEO_SFIX_128K( "579.s1", CRC(1ce70a4f) SHA1(5ab57798c2cb173c046f242a9e9952bad53b90e7) )
+
+	NEO_BIOS_AUDIO_128K( "579.m1", CRC(b12ec8f7) SHA1(ed990f36095c7add612f5cc824af6e5f545a062c) )
+
+	ROM_REGION( 0x1000000, "ymsnd:adpcma", 0 )
+	ROM_LOAD( "579.v1", 0, 0x1000000, CRC(459e4553) SHA1(d94e8b5d13fa7b6e8423f5c14aa7b1022481d773) )
+
+	ROM_REGION( 0x2000000, "sprites", 0 )
+	ROM_LOAD16_BYTE( "579.c1", 0, 0x1000000, CRC(7f3595e6) SHA1(30b56c0415fd5b1c7e913e2296f5542c4f3f1082) )
+	ROM_LOAD16_BYTE( "579.c2", 1, 0x1000000, CRC(e8cdc52c) SHA1(d36c5b3b0db87bd71aabbb11907ff9615d7f6741) )
 ROM_END
 
 
@@ -4898,8 +4918,9 @@ GAME( 2026, knightsn,     neogeo,   neogeo,          neogeo,  neogeo_state, init
 GAME( 2026, kodn,         neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Teo Tormo", "King of Dragons, the (Neo-Geo port, beta 16)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, lohtn,        neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Nicoklem", "Legend of Hero Tonma (Neo-Geo port, v1.1)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, mysticrin,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Mystic Riders (Neo-Geo port, v2.1.1)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, nbajamn,      neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "NBA Jam (Neo-Geo port, v0.1.0)", MACHINE_SUPPORTS_SAVE )
 GAME( 2020, nblktiger,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "OzzyOuzo", "Neo Black Tiger", MACHINE_IS_INCOMPLETE | MACHINE_SUPPORTS_SAVE )
-GAME( 2026, outrunn,      neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Out Run (Neo-Geo port, v1.0.4)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, outrunn,      neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Out Run (Neo-Geo port, v2.0.1)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, paprium,      neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Happy-Ferret", "Paprium Vertical Slice (Neo-Geo port)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, parodiusn,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Halebop17", "Parodius (Neo-Geo port)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, polepos2n,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Pole Position II (Neo-Geo port, v1.0.2)", MACHINE_SUPPORTS_SAVE )
