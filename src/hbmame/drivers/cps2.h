@@ -367,14 +367,13 @@ public:
 /*----------- defined in drivers/cps2.cpp -----------*/
 
 extern gfx_decode_entry const gfx_cps1[];
+INPUT_PORTS_EXTERN( cps2_2p2b );
 INPUT_PORTS_EXTERN( cps2_2p3b );
 INPUT_PORTS_EXTERN( cps2_2p6b );
-INPUT_PORTS_EXTERN( cps2_2p2b );
 INPUT_PORTS_EXTERN( cps2_2p6bt );
-//INPUT_PORTS_EXTERN( cps2_2p6bt );
-//INPUT_PORTS_EXTERN( cps2_2p6bt );
-//INPUT_PORTS_EXTERN( cps2_2p6bt );
-//INPUT_PORTS_EXTERN( cps2_2p6bt );
+INPUT_PORTS_EXTERN( cps2_3p3b );
+INPUT_PORTS_EXTERN( cps2_4p2b );
+INPUT_PORTS_EXTERN( cps2_4p4b );
 INPUT_PORTS_EXTERN( cybots );
 
 #endif

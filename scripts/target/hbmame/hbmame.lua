@@ -318,6 +318,7 @@ files {
 	MAME_DIR .. "src/hbmame/drivers/wof.cpp",
 	MAME_DIR .. "src/hbmame/drivers/cps2.cpp",
 	MAME_DIR .. "src/hbmame/drivers/cps2t.cpp",
+	MAME_DIR .. "src/hbmame/drivers/cps2mis.cpp",
 	MAME_DIR .. "src/hbmame/drivers/cps2plus.cpp",
 	MAME_DIR .. "src/hbmame/drivers/sfa.cpp",
 	MAME_DIR .. "src/hbmame/drivers/cpsplus_soundtrack.cpp",

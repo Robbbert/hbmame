@@ -1,6 +1,7 @@
 // license:GPL_2.0
 // copyright-holders:Robbbert
 
+#include "cps2.h"
 /**********************************
 Dungeons & Dragons: Tower of Doom
 ***********************************/
