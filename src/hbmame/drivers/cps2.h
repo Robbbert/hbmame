@@ -46,6 +46,9 @@
 #define CPS_VBEND        (16)
 #define CPS_VBSTART      (240)
 #define QSOUND_SIZE 0x50000
+/* Maximum 68000 code size */
+#undef  CODE_SIZE
+#define CODE_SIZE   0x0400000
 
 
 struct gfx_range
@@ -364,7 +367,14 @@ public:
 /*----------- defined in drivers/cps2.cpp -----------*/
 
 extern gfx_decode_entry const gfx_cps1[];
+INPUT_PORTS_EXTERN( cps2_2p3b );
 INPUT_PORTS_EXTERN( cps2_2p6b );
+INPUT_PORTS_EXTERN( cps2_2p2b );
+INPUT_PORTS_EXTERN( cps2_2p6bt );
+//INPUT_PORTS_EXTERN( cps2_2p6bt );
+//INPUT_PORTS_EXTERN( cps2_2p6bt );
+//INPUT_PORTS_EXTERN( cps2_2p6bt );
+//INPUT_PORTS_EXTERN( cps2_2p6bt );
 INPUT_PORTS_EXTERN( cybots );
 
 #endif

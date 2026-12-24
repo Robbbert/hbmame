@@ -819,13 +819,6 @@ void cps2_state::init_cps2crypt(u32 length)
  *
  *************************************/
 
-/* Maximum size of Q Sound Z80 region */
-#define QSOUND_SIZE 0x50000
-
-/* Maximum 680000 code size */
-#undef  CODE_SIZE
-#define CODE_SIZE   0x0400000
-
 u16 cps2_state::qsound_sharedram1_r(offs_t offset)
 {
 	return m_qsound_sharedram1[offset] | 0xff00;
