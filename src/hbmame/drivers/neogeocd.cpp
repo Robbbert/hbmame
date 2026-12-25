@@ -4,10 +4,10 @@
 
 namespace {
 
-class ngcd_hb : public ngcd_state
+class ngcd_class : public ngcd_state
 {
 public:
-	ngcd_hb(const machine_config &mconfig, device_type type, const char *tag)
+	ngcd_class(const machine_config &mconfig, device_type type, const char *tag)
 		: ngcd_state(mconfig, type, tag)
 		, m_cdrom(*this, "cdrom")
 	{ }
@@ -19,26 +19,26 @@ private:
 };
 
 
-void ngcd_hb::neocd_hb(machine_config &config)
+void ngcd_class::neocd_hb(machine_config &config)
 {
 	neogeo_base(config);
 	neogeo_stereo(config);
 
-	m_maincpu->set_addrmap(AS_PROGRAM, &ngcd_hb::neocd_main_map);
-	m_maincpu->set_addrmap(m68000_base_device::AS_CPU_SPACE, &ngcd_hb::neocd_vector_map);
+	m_maincpu->set_addrmap(AS_PROGRAM, &ngcd_class::neocd_main_map);
+	m_maincpu->set_addrmap(m68000_base_device::AS_CPU_SPACE, &ngcd_class::neocd_vector_map);
 
-	m_audiocpu->set_addrmap(AS_PROGRAM, &ngcd_hb::neocd_audio_map);
-	m_audiocpu->set_addrmap(AS_IO, &ngcd_hb::neocd_audio_io_map);
+	m_audiocpu->set_addrmap(AS_PROGRAM, &ngcd_class::neocd_audio_map);
+	m_audiocpu->set_addrmap(AS_IO, &ngcd_class::neocd_audio_io_map);
 
-	m_screen->set_screen_update(FUNC(ngcd_hb::screen_update));
+	m_screen->set_screen_update(FUNC(ngcd_class::screen_update));
 
 	// temporary until things are cleaned up
 	LC89510_TEMP(config, m_tempcdc); // cd controller
 	m_tempcdc->set_cdrom_tag("cdrom");
 	m_tempcdc->set_is_neoCD(true);
-	m_tempcdc->set_type1_interrupt_callback(FUNC(ngcd_hb::interrupt_callback_type1));
-	m_tempcdc->set_type2_interrupt_callback(FUNC(ngcd_hb::interrupt_callback_type2));
-	m_tempcdc->set_type3_interrupt_callback(FUNC(ngcd_hb::interrupt_callback_type3));
+	m_tempcdc->set_type1_interrupt_callback(FUNC(ngcd_class::interrupt_callback_type1));
+	m_tempcdc->set_type2_interrupt_callback(FUNC(ngcd_class::interrupt_callback_type2));
+	m_tempcdc->set_type3_interrupt_callback(FUNC(ngcd_class::interrupt_callback_type3));
 
 	NVRAM(config, "saveram", nvram_device::DEFAULT_ALL_0);
 
@@ -48,7 +48,7 @@ void ngcd_hb::neocd_hb(machine_config &config)
 	CDROM(config, m_cdrom).set_interface("cdrom");
 	m_cdrom->add_region("cdrom");
 
-	m_ym->set_addrmap(0, &ngcd_hb::neocd_ym_map);
+	m_ym->set_addrmap(0, &ngcd_class::neocd_ym_map);
 }
 
 
@@ -68,7 +68,7 @@ void ngcd_hb::neocd_hb(machine_config &config)
 
 ROM_START( cd_alice )
 	NEOCDZ_BASE
-	DISK_IMAGE_READONLY( "819", 0, SHA1(a9dfafadc121be3ea991a0a85377622d9a3a535f) )
+	DISK_IMAGE_READONLY( "alice", 0, SHA1(a9dfafadc121be3ea991a0a85377622d9a3a535f) )
 ROM_END
 
 ROM_START( cd_altbeast )
@@ -88,12 +88,12 @@ ROM_END
 
 ROM_START( cd_diff )
 	NEOCDZ_BASE
-	DISK_IMAGE_READONLY( "820", 0, SHA1(04594dcd984f21203bb5489c4612d28a93d6c7cd) )
+	DISK_IMAGE_READONLY( "diff", 0, SHA1(04594dcd984f21203bb5489c4612d28a93d6c7cd) )
 ROM_END
 
 ROM_START( cd_eira )
 	NEOCDZ_BASE
-	DISK_IMAGE_READONLY( "817", 0, SHA1(c441932e9566f0647888ceeff3229622ae9609a8) )
+	DISK_IMAGE_READONLY( "eira", 0, SHA1(c441932e9566f0647888ceeff3229622ae9609a8) )
 ROM_END
 
 ROM_START( cd_eswat )
@@ -108,7 +108,7 @@ ROM_END
 
 ROM_START( cd_fukkireta )
 	NEOCDZ_BASE
-	DISK_IMAGE_READONLY( "822", 0, SHA1(57fd82eb079a4e3951b769bd6cc9afa84394aaaa) )
+	DISK_IMAGE_READONLY( "fukkireta", 0, SHA1(57fd82eb079a4e3951b769bd6cc9afa84394aaaa) )
 ROM_END
 
 ROM_START( cd_gaxe )
@@ -123,7 +123,7 @@ ROM_END
 
 ROM_START( cd_natademo )
 	NEOCDZ_BASE
-	DISK_IMAGE_READONLY( "818", 0, SHA1(22ac0c741defe9d792b9f38cd48dd0742140ec0a) )
+	DISK_IMAGE_READONLY( "natademo", 0, SHA1(22ac0c741defe9d792b9f38cd48dd0742140ec0a) )
 ROM_END
 
 ROM_START( cd_neotris2 )
@@ -133,27 +133,27 @@ ROM_END
 
 ROM_START( cd_ngdark )
 	NEOCDZ_BASE
-	DISK_IMAGE_READONLY( "805", 0, SHA1(940b8b162ddf98cafebbd0bd7a3e43fae455d0cf) )
+	DISK_IMAGE_READONLY( "ngdark", 0, SHA1(940b8b162ddf98cafebbd0bd7a3e43fae455d0cf) )
 ROM_END
 
 ROM_START( cd_noneon )
 	NEOCDZ_BASE
-	DISK_IMAGE_READONLY( "823", 0, SHA1(daa286dc1e9c651e3f54802fd632f03dce10f3e4) )
+	DISK_IMAGE_READONLY( "noneon", 0, SHA1(daa286dc1e9c651e3f54802fd632f03dce10f3e4) )
 ROM_END
 
 ROM_START( cd_ntris3d )
 	NEOCDZ_BASE
-	DISK_IMAGE_READONLY( "825", 0, SHA1(a06e149504f62dc94ecfe46d0d094bb9ca9f79a7) )
+	DISK_IMAGE_READONLY( "ntris3d", 0, SHA1(a06e149504f62dc94ecfe46d0d094bb9ca9f79a7) )
 ROM_END
 
 ROM_START( cd_phoenix )
 	NEOCDZ_BASE
-	DISK_IMAGE_READONLY( "815", 0, SHA1(109fa573867236750396fcbf1037d47a90027415) )
+	DISK_IMAGE_READONLY( "phoenix", 0, SHA1(109fa573867236750396fcbf1037d47a90027415) )
 ROM_END
 
 ROM_START( cd_pong )
 	NEOCDZ_BASE
-	DISK_IMAGE_READONLY( "827", 0, SHA1(5f2a993bce41f18e6562e0c113cc08fd7bc8060f) )
+	DISK_IMAGE_READONLY( "pong", 0, SHA1(5f2a993bce41f18e6562e0c113cc08fd7bc8060f) )
 ROM_END
 
 ROM_START( cd_pow )
@@ -164,12 +164,6 @@ ROM_END
 ROM_START( cd_pow2 )
 	NEOCDZ_BASE
 	DISK_IMAGE_READONLY( "pow2", 0, SHA1(9017ead20ecbfeb25c6c36282423c90375403b32) )
-ROM_END
-
-ROM_START( cd_robocop )
-	NEOCDZ_BASE
-	//DISK_IMAGE_READONLY( "robocop", 0, SHA1(917157311d62b31d06956c3f773808f6d5b2ff94) ) // older
-	DISK_IMAGE_READONLY( "robocop", 0, SHA1(141885638f9a42b5c6cb6aa9e3106d254bf2c3e2) ) // v17
 ROM_END
 
 ROM_START( cd_sdodgeb )
@@ -200,30 +194,25 @@ ROM_START( cd_shinobiarr )
 	DISK_IMAGE_READONLY( "shinobiarr", 0, SHA1(3f93364dc54a91eadeddf52675a7043b191675ba) )
 ROM_END
 
-ROM_START( cd_snowbros )
-	NEOCDZ_BASE
-	DISK_IMAGE_READONLY( "snowbros", 0, SHA1(19cce31aee4c3c4f0050374764a70610c2400515) )
-ROM_END
-
 ROM_START( cd_speedball )
 	NEOCDZ_BASE
-	DISK_IMAGE_READONLY( "829", 0, SHA1(550726ee523e6dc32a961e4cdbc63a6c2e2a4bc8) )
+	DISK_IMAGE_READONLY( "speedball", 0, SHA1(550726ee523e6dc32a961e4cdbc63a6c2e2a4bc8) )
 ROM_END
 
 ROM_START( cd_ssrpg )
 	NEOCDZ_BASE
-	//DISK_IMAGE_READONLY( "828_v10", 0, SHA1(2bc6a30d305c52e9189efe9840d34370ed260300) )
-	DISK_IMAGE_READONLY( "828_v11", 0, SHA1(e00cd4c12cd8d6b07d93f8e271337389af442f7d) )
+	//DISK_IMAGE_READONLY( "ssrpg_v10", 0, SHA1(2bc6a30d305c52e9189efe9840d34370ed260300) )
+	DISK_IMAGE_READONLY( "ssrpg_v11", 0, SHA1(e00cd4c12cd8d6b07d93f8e271337389af442f7d) )
 ROM_END
 
 ROM_START( cd_subspecies )
 	NEOCDZ_BASE
-	DISK_IMAGE_READONLY( "824", 0, SHA1(59a23f8a30d8b0422734f8609f3ebea251de94e1) )
+	DISK_IMAGE_READONLY( "subspec", 0, SHA1(59a23f8a30d8b0422734f8609f3ebea251de94e1) )
 ROM_END
 
 ROM_START( cd_visualnovel )
 	NEOCDZ_BASE
-	DISK_IMAGE_READONLY( "821", 0, SHA1(70cde7435cec39241ff5f5d704f9f58193c6f1ac) )
+	DISK_IMAGE_READONLY( "visual", 0, SHA1(70cde7435cec39241ff5f5d704f9f58193c6f1ac) )
 ROM_END
 
 } // anonymous namespace
@@ -231,37 +220,36 @@ ROM_END
 // Bios
 CONS( 1996, neocdz_bios, 0, 0, neocd_ntsc, neocd, ngcd_state, init_neocdz, "SNK", "Neo-Geo CDZ bios", MACHINE_IS_BIOS_ROOT )
 
+// Non-playable demos
+GAME( 2016, cd_alice,       neocdz_bios, neocd_hb, neocd, ngcd_class, init_neocdz, ROT0, "Blastar", "We Love Alice demo[CD]", 0 )
+GAME( 2016, cd_diff,        neocdz_bios, neocd_hb, neocd, ngcd_class, init_neocdz, ROT0, "Citavia", "DIFF demo v1.1[CD]", 0 )
+GAME( 2015, cd_eira,        neocdz_bios, neocd_hb, neocd, ngcd_class, init_neocdz, ROT0, "Resistance", "Eira demo[CD]", 0 )
+GAME( 2017, cd_fukkireta,   neocdz_bios, neocd_hb, neocd, ngcd_class, init_neocdz, ROT0, "Visy", "Neo Fukkireta demo[CD]", 0 )
+GAME( 2016, cd_natademo,    neocdz_bios, neocd_hb, neocd, ngcd_class, init_neocdz, ROT0, "BEY", "NATADEMO Rel.05[CD]", 0 )
+GAME( 2019, cd_noneon,      neocdz_bios, neocd_hb, neocd, ngcd_class, init_neocdz, ROT0, "Citavia", "No Neo - No Party demo[CD]", 0 )
+GAME( 2020, cd_subspecies,  neocdz_bios, neocd_hb, neocd, ngcd_class, init_neocdz, ROT0, "Blastar", "Subspecies_Unfinished demo[CD]", 0 )
+GAME( 2016, cd_visualnovel, neocdz_bios, neocd_hb, neocd, ngcd_class, init_neocdz, ROT0, "Trilobit", "Visual Novel demo (2016-03-31)[CD]", 0 )
+// Playable demos
+GAME( 2026, cd_neotris2,    neocdz_bios, neocd_hb, neocd, ngcd_class, init_neocdz, ROT0, "Chips On Steroids", "Neotris 2 Proto[CD]", 0 )
+GAME( 2011, cd_ngdark,      neocdz_bios, neocd_hb, neocd, ngcd_class, init_neocdz, ROT0, "NGD::Devgroup", "NGD::ARK(2012-05-04)[CD]", 0 )
+GAME( 2021, cd_ntris3d,     neocdz_bios, neocd_hb, neocd, ngcd_class, init_neocdz, ROT0, "Blastar", "N*tris3D Techdemo[CD]", 0 )
+GAME( 2016, cd_phoenix,     neocdz_bios, neocd_hb, neocd, ngcd_class, init_neocdz, ROT0, "BEY", "Phoenix(v013)[CD]", MACHINE_IS_INCOMPLETE )
+GAME( 2023, cd_pong,        neocdz_bios, neocd_hb, neocd, ngcd_class, init_neocdz, ROT0, "David Vandensteen", "Pong[CD]", 0 )
+GAME( 2026, cd_speedball,   neocdz_bios, neocd_hb, neocd, ngcd_class, init_neocdz, ROT0, "Z-team", "Speedball2 v1.0.0 demo[CD]", 0 )
 // Games
-GAME( 2016, cd_alice,       neocdz_bios,  neocd_hb, neocd,  ngcd_hb,  init_neocdz,  ROT0, "Blastar", "We Love Alice demo[CD]", 0 )
-GAME( 2026, cd_altbeast,    neocdz_bios,  neocd_hb, neocd,  ngcd_hb,  init_neocdz,  ROT0, "Teo Tormo", "Altered Beast (Neo-Geo port)[CD]", 0 )
-GAME( 2026, cd_biolab,      neocdz_bios,  neocd_hb, neocd,  ngcd_hb,  init_neocdz,  ROT0, "Blastar / Citavia", "Biolab Hazard: Zero [CD]", 0 )
-GAME( 2024, cd_chelnov,     neocdz_bios,  neocd_hb, neocd,  ngcd_hb,  init_neocdz,  ROT0, "iq_132", "Atomic Runner Chelnov (Neo-Geo port)[CD]", 0 )
-GAME( 2016, cd_diff,        neocdz_bios,  neocd_hb, neocd,  ngcd_hb,  init_neocdz,  ROT0, "Citavia", "DIFF demo[CD]", 0 )
-GAME( 2015, cd_eira,        neocdz_bios,  neocd_hb, neocd,  ngcd_hb,  init_neocdz,  ROT0, "Resistance", "Eira demo[CD]", 0 )
-GAME( 2026, cd_eswat,       neocdz_bios,  neocd_hb, neocd,  ngcd_hb,  init_neocdz,  ROT0, "Teo Tormo", "Cyber Police ESWAT (Neo-Geo port)[CD]", 0 )
-GAME( 2023, cd_ffury,       neocdz_bios,  neocd_hb, neocd,  ngcd_hb,  init_neocdz,  ROT0, "[unk]", "Fatal Fury - Album Edition[CD]", 0 )
-GAME( 2017, cd_fukkireta,   neocdz_bios,  neocd_hb, neocd,  ngcd_hb,  init_neocdz,  ROT0, "Visy", "Neo Fukkireta demo[CD]", 0 )
-GAME( 2025, cd_gaxe,        neocdz_bios,  neocd_hb, neocd,  ngcd_hb,  init_neocdz,  ROT0, "h0ffman", "Golden Axe (Neo-Geo port)[CD]", 0 )
-GAME( 2025, cd_gaxearr,     neocdz_bios,  neocd_hb, neocd,  ngcd_hb,  init_neocdz,  ROT0, "h0ffman", "Golden Axe (v1.0) (PS2 Sega Ages Arranged)[CD]", 0 )
-GAME( 2016, cd_natademo,    neocdz_bios,  neocd_hb, neocd,  ngcd_hb,  init_neocdz,  ROT0, "BEY", "NATADEMO Rel.05[CD]", 0 )
-GAME( 2026, cd_neotris2,    neocdz_bios,  neocd_hb, neocd,  ngcd_hb,  init_neocdz,  ROT0, "Chips On Steroids", "Neotris 2 Proto[CD]", 0 )
-GAME( 2011, cd_ngdark,      neocdz_bios,  neocd_hb, neocd,  ngcd_hb,  init_neocdz,  ROT0, "NGD::Devgroup", "NGD::ARK(2012-05-04)[CD]", 0 )
-GAME( 2019, cd_noneon,      neocdz_bios,  neocd_hb, neocd,  ngcd_hb,  init_neocdz,  ROT0, "Citavia", "No Neo - No Party demo[CD]", 0 )
-GAME( 2021, cd_ntris3d,     neocdz_bios,  neocd_hb, neocd,  ngcd_hb,  init_neocdz,  ROT0, "Blastar", "N*tris3D Techdemo[CD]", 0 )
-GAME( 2016, cd_phoenix,     neocdz_bios,  neocd_hb, neocd,  ngcd_hb,  init_neocdz,  ROT0, "BEY", "Phoenix(v013)[CD]", 0 )
-GAME( 2023, cd_pong,        neocdz_bios,  neocd_hb, neocd,  ngcd_hb,  init_neocdz,  ROT0, "David Vandensteen", "Pong[CD]", 0 )
-GAME( 2024, cd_pow,         neocdz_bios,  neocd_hb, neocd,  ngcd_hb,  init_neocdz,  ROT0, "iq_132", "P.O.W. (Neo-Geo port)[CD]", 0 )
-GAME( 2025, cd_pow2,        neocdz_bios,  neocd_hb, neocd,  ngcd_hb,  init_neocdz,  ROT0, "iq_132", "P.O.W. (update)[CD]", 0 )
-GAME( 2026, cd_robocop,     neocdz_bios,  neocd_hb, neocd,  ngcd_hb,  init_neocdz,  ROT0, "Teo Tormo", "Robocop (Neo-Geo port v17)[CD]", 0 )
-GAME( 2026, cd_sdodgeb,     neocdz_bios,  neocd_hb, neocd,  ngcd_hb,  init_neocdz,  ROT0, "Teo Tormo", "Super Dodge Ball (v0.99 beta)[CD]", 0 )
-GAME( 2026, cd_sf2ce,       neocdz_bios,  neocd_hb, neocd,  ngcd_hb,  init_neocdz,  ROT0, "Teo Tormo", "Street Fighter II' Champion Edition (Neo-Geo port, v1)[CD]", 0 )
-GAME( 2026, cd_sf2coll,     neocdz_bios,  neocd_hb, neocd,  ngcd_hb,  init_neocdz,  ROT0, "Teo Tormo", "Street Fighter II' Collection (Neo-Geo port, v1.1)[CD]", 0 )
-GAME( 2026, cd_shangon,     neocdz_bios,  neocd_hb, neocd,  ngcd_hb,  init_neocdz,  ROT0, "ShinobiZ", "Super Hang-On v1.0 (Neo-Geo port)[CD]", 0 )
-GAME( 2026, cd_shinobiarr,  neocdz_bios,  neocd_hb, neocd,  ngcd_hb,  init_neocdz,  ROT0, "H0ffman", "Shinobi Arranged v1.1 (Neo-Geo port)[CD]", 0 )
-GAME( 2026, cd_snowbros,    neocdz_bios,  neocd_hb, neocd,  ngcd_hb,  init_neocdz,  ROT0, "Bendk97", "Snow Bros (Neo-Geo port, beta 0.3)[CD]", 0 )
-GAME( 2026, cd_speedball,   neocdz_bios,  neocd_hb, neocd,  ngcd_hb,  init_neocdz,  ROT0, "Z-team", "Speedball2 v1.0.0 demo[CD]", 0 )
-GAME( 2024, cd_ssrpg,       neocdz_bios,  neocd_hb, neocd,  ngcd_hb,  init_neocdz,  ROT0, "Jeff Nussbaum", "Samurai Spirits RPG (English)[CD]", 0 )
-GAME( 2020, cd_subspecies,  neocdz_bios,  neocd_hb, neocd,  ngcd_hb,  init_neocdz,  ROT0, "Blastar", "Subspecies_Unfinished demo[CD]", 0 )
-GAME( 2016, cd_visualnovel, neocdz_bios,  neocd_hb, neocd,  ngcd_hb,  init_neocdz,  ROT0, "Trilobit", "Visual Novel demo (2016-03-31)[CD]", 0 )
-
+GAME( 2026, cd_altbeast,    neocdz_bios, neocd_hb, neocd, ngcd_class, init_neocdz, ROT0, "Teo Tormo", "Altered Beast (Neo-Geo port)[CD]", 0 )
+GAME( 2026, cd_biolab,      neocdz_bios, neocd_hb, neocd, ngcd_class, init_neocdz, ROT0, "Blastar / Citavia", "Biolab Hazard: Zero [CD]", 0 )
+GAME( 2024, cd_chelnov,     neocdz_bios, neocd_hb, neocd, ngcd_class, init_neocdz, ROT0, "iq_132", "Atomic Runner Chelnov (Neo-Geo port)[CD]", 0 )
+GAME( 2026, cd_eswat,       neocdz_bios, neocd_hb, neocd, ngcd_class, init_neocdz, ROT0, "Teo Tormo", "Cyber Police ESWAT (Neo-Geo port)[CD]", 0 )
+GAME( 2023, cd_ffury,       neocdz_bios, neocd_hb, neocd, ngcd_class, init_neocdz, ROT0, "[unk]", "Fatal Fury - Album Edition[CD]", 0 )
+GAME( 2025, cd_gaxe,        neocdz_bios, neocd_hb, neocd, ngcd_class, init_neocdz, ROT0, "h0ffman", "Golden Axe (Neo-Geo port)[CD]", 0 )
+GAME( 2025, cd_gaxearr,     neocdz_bios, neocd_hb, neocd, ngcd_class, init_neocdz, ROT0, "h0ffman", "Golden Axe (v1.0) (PS2 Sega Ages Arranged)[CD]", 0 )
+GAME( 2024, cd_pow,         neocdz_bios, neocd_hb, neocd, ngcd_class, init_neocdz, ROT0, "iq_132", "P.O.W. (Neo-Geo port)[CD]", 0 )
+GAME( 2025, cd_pow2,        neocdz_bios, neocd_hb, neocd, ngcd_class, init_neocdz, ROT0, "iq_132", "P.O.W. (update)[CD]", 0 )
+GAME( 2026, cd_sdodgeb,     neocdz_bios, neocd_hb, neocd, ngcd_class, init_neocdz, ROT0, "Teo Tormo", "Super Dodge Ball (v0.99 beta)[CD]", 0 )
+GAME( 2026, cd_sf2ce,       neocdz_bios, neocd_hb, neocd, ngcd_class, init_neocdz, ROT0, "Teo Tormo", "Street Fighter II' Champion Edition (Neo-Geo port, v1)[CD]", 0 )
+GAME( 2026, cd_sf2coll,     neocdz_bios, neocd_hb, neocd, ngcd_class, init_neocdz, ROT0, "Teo Tormo", "Street Fighter II' Collection (Neo-Geo port, v1.1)[CD]", 0 )
+GAME( 2026, cd_shangon,     neocdz_bios, neocd_hb, neocd, ngcd_class, init_neocdz, ROT0, "ShinobiZ", "Super Hang-On v1.0 (Neo-Geo port)[CD]", 0 )
+GAME( 2026, cd_shinobiarr,  neocdz_bios, neocd_hb, neocd, ngcd_class, init_neocdz, ROT0, "H0ffman", "Shinobi Arranged v1.1 (Neo-Geo port)[CD]", 0 )
+GAME( 2024, cd_ssrpg,       neocdz_bios, neocd_hb, neocd, ngcd_class, init_neocdz, ROT0, "Jeff Nussbaum", "Samurai Spirits RPG (English)[CD]", 0 )
 
