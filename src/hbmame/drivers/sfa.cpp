@@ -1435,10 +1435,10 @@ ROM_END
 // Street Fighter Alpha / Zero EX
 ROM_START( sfaex )
 	ROM_REGION( CODE_SIZE, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "sfzj.03c", 0x000000, 0x80000, CRC(ab214870) SHA1(075d5b74e3f46c2b60b2818f26520b5bbb386d04) )
+	ROM_LOAD16_WORD_SWAP( "sfzj.03c", 0x000000, 0x80000, CRC(431d0d35) SHA1(f29e57b8d7f0ba6a86a27bab52d5bea5925c9957) )
 	ROM_LOAD16_WORD_SWAP( "sfz.04b",  0x080000, 0x80000, CRC(8d9b2480) SHA1(405305c1572908d00eab735f28676fbbadb4fac6) )
 	ROM_LOAD16_WORD_SWAP( "sfz.05a",  0x100000, 0x80000, CRC(850f4a9e) SHA1(ba5a1918f4bb0f9ccb048b573edbac2e2f7e0fcc) )
-	ROM_LOAD16_WORD_SWAP( "sfz.06",   0x180000, 0x80000, CRC(0619f32d) SHA1(366a91813942a83fe85b9b673585d7ce199dc4b7) )
+	ROM_LOAD16_WORD_SWAP( "sfz.06",   0x180000, 0x80000, CRC(de47c37d) SHA1(a96d94e86383b9161b988f677380a243123dfce2) )
 
 	ROM_REGION( 0x1000000, "gfx", ROMREGION_ERASE00 )
 	ROM_LOAD64_WORD( "sfz.14m",  0x800000, 0x200000, CRC(ff2ac658) SHA1(a1fbc5936789069008ed826486356adbe5fe20e6) )
@@ -1461,10 +1461,10 @@ ROM_END
 
 ROM_START( sfzexj )
 	ROM_REGION( CODE_SIZE, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "sfzj.03c", 0x000000, 0x80000, CRC(43765233) SHA1(bb2a9ce509299d0e7dbab7e9f353129c49615bd1) )
+	ROM_LOAD16_WORD_SWAP( "sfzj.03c", 0x000000, 0x80000, CRC(feb4c046) SHA1(7c5fcc0f2c33936407a67e7738b9a10c8f40a7f6) )
 	ROM_LOAD16_WORD_SWAP( "sfz.04b",  0x080000, 0x80000, CRC(8d9b2480) SHA1(405305c1572908d00eab735f28676fbbadb4fac6) )
 	ROM_LOAD16_WORD_SWAP( "sfz.05a",  0x100000, 0x80000, CRC(fa9ceda6) SHA1(3b2adb12fc379e9e555c22bd24d2987bb7220bb0) )
-	ROM_LOAD16_WORD_SWAP( "sfz.06",   0x180000, 0x80000, CRC(e58ed63e) SHA1(47a3d29a2a75686d9bcd0a73df062e6cd6b1826a) )
+	ROM_LOAD16_WORD_SWAP( "sfz.06",   0x180000, 0x80000, CRC(c2d922a3) SHA1(996566afcc9686d5af1d36613b6358b6b461f59b) )
 
 	ROM_REGION( 0x1000000, "gfx", ROMREGION_ERASE00 )
 	ROM_LOAD64_WORD( "sfz.14m",  0x800000, 0x200000, CRC(b57cc34f) SHA1(52c47b888cca5216031201a1363eefb7c55f93ac) )
@@ -1487,10 +1487,10 @@ ROM_END
 
 ROM_START( sfzexa )
 	ROM_REGION( CODE_SIZE, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "sfzj.03c", 0x000000, 0x80000, CRC(892e3275) SHA1(0c1e16766fc535dfa985d27128ec3832ef2b52e9) )
+	ROM_LOAD16_WORD_SWAP( "sfzj.03c", 0x000000, 0x80000, CRC(61127730) SHA1(7856bfbe9cac3a710fa8134dd41d03576d5b854f) )
 	ROM_LOAD16_WORD_SWAP( "sfz.04b",  0x080000, 0x80000, CRC(8d9b2480) SHA1(405305c1572908d00eab735f28676fbbadb4fac6) )
 	ROM_LOAD16_WORD_SWAP( "sfz.05a",  0x100000, 0x80000, CRC(850f4a9e) SHA1(ba5a1918f4bb0f9ccb048b573edbac2e2f7e0fcc) )
-	ROM_LOAD16_WORD_SWAP( "sfz.06",   0x180000, 0x80000, CRC(dcc3e92f) SHA1(60d55dc7fe67fe25c1b3cc546a1f517715016693) )
+	ROM_LOAD16_WORD_SWAP( "sfz.06",   0x180000, 0x80000, CRC(049dd97f) SHA1(acfac50c7b31cedf764508f1f170a8696d524125) )
 
 	ROM_REGION( 0x1000000, "gfx", ROMREGION_ERASE00 )
 	ROM_LOAD64_WORD( "sfz.14m",  0x800000, 0x200000, CRC(c2bfe98d) SHA1(56757823175bd040d692b7138b37a00815d63f8b) )
@@ -5049,9 +5049,9 @@ GAME( 1995, sfz07,      sfa,      cps2,      cps2_2p6b, cps2_state, init_cps2, R
 GAME( 1995, sfz08,      sfa,      cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "hack", "Street Fighter Zero (950727, Korea)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, sfzrej,     sfa,      cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Street Fighter Zero (950727J, English Restoration, 2026-12-01)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, sfzrea,     sfa,      cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Street Fighter Zero (950727A, English Restoration, 2026-12-01)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, sfaex,      sfa,      cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Street Fighter Alpha EX (950727U, Enhanced, 2026-12-11)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, sfzexj,     sfa,      cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Street Fighter Zero EX (950727J, Enhanced, 2026-12-11)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, sfzexa,     sfa,      cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Street Fighter Zero EX (950727A, Enhanced, 2026-12-11)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, sfaex,      sfa,      cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Street Fighter Alpha EX (950727U, Enhanced, 2026-12-27)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, sfzexj,     sfa,      cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Street Fighter Zero EX (950727J, Enhanced, 2026-12-27)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, sfzexa,     sfa,      cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Street Fighter Zero EX (950727A, Enhanced, 2026-12-27)", MACHINE_SUPPORTS_SAVE )
 // Street Fighter Alpha 2
 GAME( 2016, sfa2s01,    sfa2,     cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "DDJ", "Street Fighter Alpha 2 (960229E, Easy Move, 2016-11-18)", MACHINE_SUPPORTS_SAVE )
 GAME( 2016, sfa2s02,    sfa2,     cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "DDJ", "Street Fighter Alpha 2 (960229E, Full Power, 2016-09-05)", MACHINE_SUPPORTS_SAVE )
