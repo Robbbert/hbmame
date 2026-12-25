@@ -748,6 +748,40 @@ ROM_START( cybots02 ) // cybotsam - see https://archive.org/details/cybotsAM for
 	ROM_LOAD( "cybots.key",   0x00, 0x14, CRC(9bbcbef3) SHA1(ec7a322c8dceb16c98f7c2837679e91b738fdd0a) )
 ROM_END
 
+ROM_START( cybotsre )
+	ROM_REGION( CODE_SIZE, "maincpu", 0 )
+	ROM_LOAD16_WORD_SWAP( "cybre.03", 0x000000, 0x80000, CRC(028c5299) SHA1(4c2e08c90cd4bfb9867cc01fd47ee12977a44308) )
+	ROM_LOAD16_WORD_SWAP( "cybre.04", 0x080000, 0x80000, CRC(105592c5) SHA1(ea82cb37fc921bdad0b0513d7cb4091feca708fc) )
+	ROM_LOAD16_WORD_SWAP( "cyb.05", 0x100000, 0x80000, CRC(ec40408e) SHA1(dd611c1708e7ef86e4f7cac4b7b0dff7baaee5ed) )
+	ROM_LOAD16_WORD_SWAP( "cyb.06", 0x180000, 0x80000, CRC(1ad0bed2) SHA1(2ea005f3e73b05f8f0ec006cd9e95f7731a73897) )
+	ROM_LOAD16_WORD_SWAP( "cyb.07", 0x200000, 0x80000, CRC(6245a39a) SHA1(4f607e733e2dea80211497522be6d0f09571928d) )
+	ROM_LOAD16_WORD_SWAP( "cyb.08", 0x280000, 0x80000, CRC(4b48e223) SHA1(9714579a7a78b9716e44bca6c18bf1a93aa4e482) )
+	ROM_LOAD16_WORD_SWAP( "cyb.09", 0x300000, 0x80000, CRC(e15238f6) SHA1(16abd92ebed921a6a7e8eac4b098dc61f7e5485c) )
+	ROM_LOAD16_WORD_SWAP( "cybre.10", 0x380000, 0x80000, CRC(463c24d7) SHA1(a89b69da0458c4c83780514c2f0bfcafaa3379e2) )
+
+	ROM_REGION( 0x2000000, "gfx", 0 )
+	ROM_LOAD64_WORD( "cybre.13m", 0x0000000, 0x400000, CRC(c0e53c31) SHA1(606378cad5f5b33291e9639e4e1fbacbdda84052) )
+	ROM_LOAD64_WORD( "cybre.15m", 0x0000002, 0x400000, CRC(28437e3f) SHA1(fc5f56182cba2dfea435b4a32ecd1cdf320cb5ee) )
+	ROM_LOAD64_WORD( "cybre.17m", 0x0000004, 0x400000, CRC(b1c5db8c) SHA1(e75c5263415a1315638f9b7154fe1cd1200b9b2f) )
+	ROM_LOAD64_WORD( "cybre.19m", 0x0000006, 0x400000, CRC(afcac21f) SHA1(8cb6c7f8e00eff92193e2856cde0605fb2e4401d) )
+	ROM_LOAD64_WORD( "cybre.14m", 0x1000000, 0x400000, CRC(d34cf2ae) SHA1(577fce84a886accbcf5058e616f8328b295cff4b) )
+	ROM_LOAD64_WORD( "cybre.16m", 0x1000002, 0x400000, CRC(edb473b0) SHA1(43bebbd8cc3f2fd0036fe90f716ba73c80c02e00) )
+	ROM_LOAD64_WORD( "cybre.18m", 0x1000004, 0x400000, CRC(f8680b78) SHA1(a330dc266ac6805824bb63146d16405d929481fe) )
+	ROM_LOAD64_WORD( "cybre.20m", 0x1000006, 0x400000, CRC(548f798f) SHA1(c10d1cce441e863962b66b0a13526037d1e9ab4f) )
+
+	ROM_REGION( QSOUND_SIZE, "audiocpu", 0 )
+	ROM_LOAD( "cyb.01", 0x00000, 0x08000, CRC(9c0fb079) SHA1(06d260875a76da08d56ea2b2ae277e8c2dbae6e3) )
+	ROM_CONTINUE(         0x10000, 0x18000 )
+	ROM_LOAD( "cyb.02", 0x28000, 0x20000, CRC(51cb0c4e) SHA1(c322957558d8d3e9dad090aebbe485978cbce8f5) )
+
+	ROM_REGION( 0x400000, "qsound", 0 )
+	ROM_LOAD16_WORD_SWAP( "cyb.11m", 0x000000, 0x200000, CRC(362ccab2) SHA1(28e537067d4846f22657ee37166d18b8f05f4da1) )
+	ROM_LOAD16_WORD_SWAP( "cyb.12m", 0x200000, 0x200000, CRC(7066e9cc) SHA1(eb6a9d4998b3311344d73bae88d661d81609c492) )
+
+	ROM_REGION( 0x20, "key", 0 )
+	ROM_LOAD( "cybotsj.key", 0x00, 0x14, CRC(d4d560b7) SHA1(66f2d85a25140ab9071a0e192ee40e750381bffc) )
+ROM_END
+
 
  /*******************
  Marvel Super Heroes
@@ -3224,6 +3258,7 @@ GAME( 1997, csclub02,   csclub,   cps2,      cps2_2p3b, cps2_state, init_cps2, R
 // Cyberbots Fullmetal Madness
 GAME( 1995, cybots01,   cybots,   cps2,      cybots,    cps2_state, init_cps2, ROT0, "Pipi899", "Cyberbots: Fullmetal Madness (950420J, Get Maximum Power On Attack)", MACHINE_SUPPORTS_SAVE )
 GAME( 2022, cybots02,   cybots,   cps2,      cybots,    cps2_state, init_cps2, ROT0, "KyleW", "Cyberbots: Fullmetal Madness (950424E, Access Mod)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, cybotsre,   cybots,   cps2,      cybots,    cps2_state, init_cps2, ROT0, "strygo", "Cyberbots: Fullmetal Madness (950420J, English Restoration, 2026-12-27)", MACHINE_SUPPORTS_SAVE )
 // Dungeons & Dragons Shadow over Mystara
 GAME( 2017, ddsom01,    ddsom,    cps2,      cps2_4p4b, cps2_state, init_cps2, ROT0, "Mushroom Chick", "Dungeons & Dragons: Shadow over Mystara (960619J, Chinese, 2017-04-26)", MACHINE_SUPPORTS_SAVE )
 GAME( 2020, ddsom02,    ddsom,    cps2,      cps2_4p4b, cps2_state, init_cps2, ROT0, "hack", "Dungeons & Dragons: Shadow over Mystara (960619J, Full Attack Edition, 2020-08-31)", MACHINE_SUPPORTS_SAVE )

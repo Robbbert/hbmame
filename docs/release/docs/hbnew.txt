@@ -7,6 +7,7 @@
 
 New Games
 ---------------------------------
+- [cybotsre]            Cyberbots: Fullmetal Madness (950420J, English Restoration, 2026-12-27)
 - [daimakair01]         Daimakaimura (Old Man Full Disguise)
 - [daimakair02]         Daimakaimura (Old Man Slow-Shot)
 - [dlairn]              Dragon's Lair (Neo-Geo port, v0.2.2)
