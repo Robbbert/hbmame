@@ -67,9 +67,10 @@ Updated Games
 - [sfzexj]              Street Fighter Zero EX (950727J, Enhanced, 2026-12-27)
 - [sfzrea]              Street Fighter Zero (950727A, English Restoration, 2026-12-01) - was sfzra
 - [sfzrej]              Street Fighter Zero (950727J, English Restoration, 2026-12-01) - was sfzrj
+- [ssf2tuc]             Super Street Fighter II EX: The Ultimate Championship (940223U, 2026-12-12)
 - [ssf2xucj]            Super Street Fighter II EX: The Ultimate Championship (940223J, 2026-12-12) - was ssf2xuc
-- [vhunt2arj]           Vampire Hunter 2 Arrange (970929J, 2026-12-07) - was vhunt2s03
-- [vhunt2aru]           Night Warriors 2 Arrange (970929J, English, 2026-12-07) - was vhunt2s02
+- [vhunt2arj]           Vampire Hunter 2 Arrange (970929J, 2026-12-27) - was vhunt2s03
+- [vhunt2aru]           Night Warriors 2 Arrange (970929J, English, 2026-12-27) - was vhunt2s02
 - [vhunt2te]            Night Warriors 2: Darkstalkers Revenge (970929J, English, 2026-12-07) - was vhunt2s01
 - [vsav2arj]            Vampire Savior 2 Arrange (970913J, 2026-12-27) - was vsav2s06
 - [vsav2aru]            Vampire Savior 2 Arrange (970913J, English, 2026-12-27) - was vsav2s05
