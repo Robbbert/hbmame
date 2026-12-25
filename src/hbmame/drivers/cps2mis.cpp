@@ -266,14 +266,14 @@ ROM_END
 
 ROM_START( dstlkex )
 	ROM_REGION( CODE_SIZE, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "vamex.03a", 0x000000, 0x80000, CRC(4632ccd9) SHA1(8393bf8f7e690a7fe2ac48bfdb6b597b5ce4c186) )
-	ROM_LOAD16_WORD_SWAP( "vamex.04b", 0x080000, 0x80000, CRC(02ff804f) SHA1(f8941b57529f16ad309eeb346d8afe2902cdf70a) )
+	ROM_LOAD16_WORD_SWAP( "vamex.03a", 0x000000, 0x80000, CRC(24f95fc3) SHA1(99f8d9e7130d8a35e85b72cf102c0a122e6739f3) )
+	ROM_LOAD16_WORD_SWAP( "vamex.04b", 0x080000, 0x80000, CRC(413deabe) SHA1(06b1eab183054c7f3c4f2a7beb4093dfd439700f) )
 	ROM_LOAD16_WORD_SWAP( "vamex.05a", 0x100000, 0x80000, CRC(45304bd3) SHA1(8eed8d4ed7efac8ca7c8de9596cb5134372ce4f2) )
 	ROM_LOAD16_WORD_SWAP( "vamex.06a", 0x180000, 0x80000, CRC(23afa78b) SHA1(75fd2bd1b7d15ac51e2fa60c94b08463c47449b6) )
 	ROM_LOAD16_WORD_SWAP( "vamex.07a", 0x200000, 0x80000, CRC(cc6f6d00) SHA1(feaa3f14959e6e6bdb0928cf0b2eb1ca897cba77) )
 	ROM_LOAD16_WORD_SWAP( "c53j.p6", 0x280000, 0x80000, CRC(4b89f41f) SHA1(bd78f33a6d448655eecf7448921d282b302fa4cb) )
 	ROM_LOAD16_WORD_SWAP( "vamex.09a", 0x300000, 0x80000, CRC(30b930f3) SHA1(348c7f37a1b47620d1b5372a084d09cd97b578bc) )
-	ROM_LOAD16_WORD_SWAP( "vamex.10a", 0x380000, 0x80000, CRC(74d3dcc8) SHA1(bbb1e3c95b6d030bc391e56604f6617225b95176) )
+	ROM_LOAD16_WORD_SWAP( "vamex.10a", 0x380000, 0x80000, CRC(e3ff152a) SHA1(d0899266b6f46de0c24b5ab4165b44e89121a70d) )
 
 	ROM_REGION( 0x1400000, "gfx", 0 )
 	ROM_LOAD64_WORD( "vamex.13m",   0x0000000, 0x400000, CRC(a0d67452) SHA1(9de5d95a63e9d19425a8b9d3321544d6a2b6ac1e) )
@@ -300,14 +300,14 @@ ROM_END
 
 ROM_START( dstlkexj )
 	ROM_REGION( CODE_SIZE, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "vamexj.03a", 0x000000, 0x80000, CRC(390fc7b4) SHA1(78e6cf2c5d4d15c5168d5b6bf55cd4cad21c3549) )
-	ROM_LOAD16_WORD_SWAP( "vamexj.04b", 0x080000, 0x80000, CRC(88689ec0) SHA1(b8c3311bd4d71616ed29069a0e212881d6b16796) )
+	ROM_LOAD16_WORD_SWAP( "vamexj.03a", 0x000000, 0x80000, CRC(a5ca9907) SHA1(7020dc908d9842f0900d24176b5cb0530c763243) )
+	ROM_LOAD16_WORD_SWAP( "vamexj.04b", 0x080000, 0x80000, CRC(cbaaf431) SHA1(1f6612f860b6678d05870ae841b75bfabcf5dcd9) )
 	ROM_LOAD16_WORD_SWAP( "vamex.05a", 0x100000, 0x80000, CRC(45304bd3) SHA1(8eed8d4ed7efac8ca7c8de9596cb5134372ce4f2) )
 	ROM_LOAD16_WORD_SWAP( "vamex.06a", 0x180000, 0x80000, CRC(23afa78b) SHA1(75fd2bd1b7d15ac51e2fa60c94b08463c47449b6) )
 	ROM_LOAD16_WORD_SWAP( "vamex.07a", 0x200000, 0x80000, CRC(cc6f6d00) SHA1(feaa3f14959e6e6bdb0928cf0b2eb1ca897cba77) )
 	ROM_LOAD16_WORD_SWAP( "c53j.p6", 0x280000, 0x80000, CRC(4b89f41f) SHA1(bd78f33a6d448655eecf7448921d282b302fa4cb) )
 	ROM_LOAD16_WORD_SWAP( "vamexj.09a", 0x300000, 0x80000, CRC(188d6ef0) SHA1(6f73c6c68e67dfe6caac0206e45f0e23f36d18df) )
-	ROM_LOAD16_WORD_SWAP( "vamexj.10a", 0x380000, 0x80000, CRC(69246ff0) SHA1(f2baabc74f0fbdf5f7eb76fca19413a985327a92) )
+	ROM_LOAD16_WORD_SWAP( "vamexj.10a", 0x380000, 0x80000, CRC(fe08a612) SHA1(3a46b5dd1785426630fa88b330cb92632e5a12be) )
 
 	ROM_REGION( 0x1400000, "gfx", 0 )
 	ROM_LOAD64_WORD( "vamexj.13m",   0x0000000, 0x400000, CRC(58da88f7) SHA1(6dae5e6c251d59686eb5ee93da922e49ed81a9f8) )
@@ -3240,8 +3240,8 @@ GAME( 2020, ddtod01,    ddtod,    cps2,      cps2_4p4b, cps2_state, init_cps2, R
 GAME( 2018, ddtod02,    ddtod,    dead_cps2, cps2_4p4b, cps2_state, init_cps2, ROT0, "hack", "Dungeons & Dragons: Tower of Doom (940412E, Plus)", MACHINE_SUPPORTS_SAVE )
 // Darkstalkers: The Night Warriors
 GAME( 2016, dstlk01,    dstlk,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "hack", "Darkstalkers: The Night Warriors (940705E, Simplify Edition, 2016-12-06)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, dstlkex,    dstlk,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Darkstalkers: The Night Warriors EX (940705U, 2026-12-04)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, dstlkexj,   dstlk,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Vampire: The Night Warriors EX (940705J, 2026-12-04)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, dstlkex,    dstlk,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Darkstalkers: The Night Warriors EX (940705U, 2026-12-27)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, dstlkexj,   dstlk,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Vampire: The Night Warriors EX (940705J, 2026-12-27)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, vamprest,   dstlk,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Darkstalkers: The Night Warriors (940705U, English Restoration, 2026-12-01)", MACHINE_SUPPORTS_SAVE )
 // Vampire The Night Warriors
 GAME( 2006, vampj01,    dstlk,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "Yumeji", "Vampire: The Night Warriors (940705J, Enable hidden characters, 2006-05-31)", MACHINE_SUPPORTS_SAVE )
