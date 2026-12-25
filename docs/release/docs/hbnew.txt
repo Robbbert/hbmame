@@ -34,6 +34,8 @@ Updated Games
 - [mk3trlgy]            Mortal Kombat Trilogy (Backport, 2026-12-20)
 - [mshvsfre]            Marvel Super Heroes Vs. Street Fighter (970625U, English Restoration, 2026-09-17) - was mshvsfru
 - [mshvsfrej]           Marvel Super Heroes Vs. Street Fighter (970707J, Restoration, 2026-09-17) - was mshvsfrj
+- [nwarrex]             Night Warriors: Darkstalkers' Revenge EX (950316U, 2026-12-27)
+- [nwarrexj]            Vampire Hunter: Darkstalkers' Revenge EX (950316J, 2026-12-27)
 - [nwarrre]             Night Warriors: Darkstalkers' Revenge (950316U, English Restoration, 2026-12-01) - was nwarrru
 - [outrunn]             Out Run (Neo-Geo port, v2.2.0)
 - [psychosn]            Psycho Soldier (Neo-Geo port, v1.0.2)

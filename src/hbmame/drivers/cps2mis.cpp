@@ -2339,14 +2339,14 @@ ROM_END
 
 ROM_START( nwarrex )
 	ROM_REGION( CODE_SIZE, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "vphex.03f", 0x000000, 0x80000, CRC(4c672835) SHA1(f591b6ccc958bf8ba506e020602d0607371a3a21) )
+	ROM_LOAD16_WORD_SWAP( "vphex.03f", 0x000000, 0x80000, CRC(d896fb4d) SHA1(200c1d08d69632f37177a377b2a15afc35fa6e4a) )
 	ROM_LOAD16_WORD_SWAP( "vphex.04c", 0x080000, 0x80000, CRC(53f8f199) SHA1(2c31fa9e5e0169603dc8689d0a0136e4bc45a0ff) )
 	ROM_LOAD16_WORD_SWAP( "vphex.05d", 0x100000, 0x80000, CRC(7a4c77c7) SHA1(4dfcdce39710130a844c8ff99ef9406a43c8f8d6) )
 	ROM_LOAD16_WORD_SWAP( "vphj.06c", 0x180000, 0x80000, CRC(ac3bd3d5) SHA1(c0aa04c43dba2876d97d95fffd4766a28193b300) )
 	ROM_LOAD16_WORD_SWAP( "vphj.07b", 0x200000, 0x80000, CRC(0761309f) SHA1(7c6f9ec4d93ea9dbd634142558baaaf170cd4c76) )
 	ROM_LOAD16_WORD_SWAP( "vphj.08b", 0x280000, 0x80000, CRC(5a5c2bf5) SHA1(296c6a5a0062b58bc71a297bc8b27eea099c8518) )
 	ROM_LOAD16_WORD_SWAP( "vphex.09b", 0x300000, 0x80000, CRC(d39f8352) SHA1(3826a81e83fb6ee2f62a632dc84e0ed6ef8dde5a) )
-	ROM_LOAD16_WORD_SWAP( "vphex.10b", 0x380000, 0x80000, CRC(b2b30682) SHA1(3b02eb6846a9f630c386eb221f37ac475fce7fd3) )
+	ROM_LOAD16_WORD_SWAP( "vphex.10b", 0x380000, 0x80000, CRC(b2f96cb6) SHA1(9a89b2d552f61ddc15e142197e2a37bae6ee4b94) )
 
 	ROM_REGION( 0x2000000, "gfx", 0 )
 	ROM_LOAD64_WORD( "vphex.13m", 0x0000000, 0x400000, CRC(da6e5f0d) SHA1(9a6b6ab7d4409e8e682e6d09a8b9fbc13cc0b40c) )
@@ -2373,7 +2373,7 @@ ROM_END
 
 ROM_START( nwarrexj )
 	ROM_REGION( CODE_SIZE, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "vphexj.03f", 0x000000, 0x80000, CRC(dfe33ad6) SHA1(71d61bf5c6da9546a5874cbcd10ac3f45dcf04b0) )
+	ROM_LOAD16_WORD_SWAP( "vphexj.03f", 0x000000, 0x80000, CRC(8c6951cc) SHA1(09a02ad94cc1f4552f6e655b9aba6d02e76445a0) )
 	ROM_LOAD16_WORD_SWAP( "vphexj.04c", 0x080000, 0x80000, CRC(6c6ce49c) SHA1(878e3d3307390f36580fe20ff85d234016ce4426) )
 	ROM_LOAD16_WORD_SWAP( "vphexj.05d", 0x100000, 0x80000, CRC(53fd4b31) SHA1(442bfbd57f352778a476761298cb79de788532ef) )
 	ROM_LOAD16_WORD_SWAP( "vphj.06c", 0x180000, 0x80000, CRC(ac3bd3d5) SHA1(c0aa04c43dba2876d97d95fffd4766a28193b300) )
@@ -3293,8 +3293,8 @@ GAME( 2015, suicide,    0,        dead_cps2, cps2_2p2b, cps2_state, init_cps2, R
 GAME( 2015, suicide2,   suicide,  dead_cps2, cps2_2p2b, cps2_state, init_cps2, ROT0, "Razoola", "Suicide Test v2", MACHINE_SUPPORTS_SAVE )
 // Night Warriors: Darkstalkers' Revenge
 GAME( 2026, nwarrre,    nwarr,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Night Warriors: Darkstalkers' Revenge (950316U, English Restoration, 2026-12-01)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, nwarrex,    nwarr,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Night Warriors: Darkstalkers' Revenge EX (950316U, 2026-12-11)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, nwarrexj,   nwarr,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Vampire Hunter: Darkstalkers' Revenge EX (950316J, 2026-12-11)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, nwarrex,    nwarr,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Night Warriors: Darkstalkers' Revenge EX (950316U, 2026-12-27)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, nwarrexj,   nwarr,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Vampire Hunter: Darkstalkers' Revenge EX (950316J, 2026-12-27)", MACHINE_SUPPORTS_SAVE )
 // Vampire Hunter 2 Darkstalkers Revenge
 GAME( 2026, vhunt2te,   vhunt2,   cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Night Warriors 2: Darkstalkers Revenge (970929J, English, 2026-12-07)", MACHINE_SUPPORTS_SAVE )
 // Vampire Savior The Lord of Vampire
