@@ -2090,7 +2090,7 @@ ROM_START( mshvsf08 )
 	ROM_LOAD( "mshvsfj.key",  0x00, 0x14, CRC(565eeebb) SHA1(762844b59b2fcf529a26ad3dde8282415db926b3) )
 ROM_END
 
-ROM_START( mshvsfru )
+ROM_START( mshvsfre )
 	ROM_REGION( CODE_SIZE, "maincpu", 0 ) // 68000 code
 	ROM_LOAD16_WORD_SWAP( "mvsj.03i", 0x000000, 0x80000, CRC(4de13b47) SHA1(d3e72471be88c81f2b9d209c598db6f277348eda) )
 	ROM_LOAD16_WORD_SWAP( "mvsj.04i", 0x080000, 0x80000, CRC(0908cb52) SHA1(052745e86a8326e6248f91f5ee9471814f5b0d9b) )
@@ -2124,7 +2124,7 @@ ROM_START( mshvsfru )
 	ROM_LOAD( "mshvsfj.key",  0x000000, 0x000014, CRC(565eeebb) SHA1(762844b59b2fcf529a26ad3dde8282415db926b3) )
 ROM_END
 
-ROM_START( mshvsfrj )
+ROM_START( mshvsfrej )
 	ROM_REGION( CODE_SIZE, "maincpu", 0 ) // 68000 code
 	ROM_LOAD16_WORD_SWAP( "mvsj.03i", 0x000000, 0x80000, CRC(fa080b10) SHA1(d5d482f233e31975c7ed4dbb4a48c805d57a49a6) )
 	ROM_LOAD16_WORD_SWAP( "mvsj.04i", 0x080000, 0x80000, CRC(0908cb52) SHA1(052745e86a8326e6248f91f5ee9471814f5b0d9b) )
@@ -2303,7 +2303,7 @@ ROM_END
  /************************************
  Night Warriors: Darkstalkers' Revenge
 ***************************************/
-ROM_START( nwarrru )
+ROM_START( nwarrre )
 	ROM_REGION( CODE_SIZE, "maincpu", 0 )
 	ROM_LOAD16_WORD_SWAP( "vphj.03f", 0x000000, 0x80000, CRC(6b0dc5c2) SHA1(167ccc93125e6b4c90b68ebdeeab813f9228d866) )
 	ROM_LOAD16_WORD_SWAP( "vphj.04c", 0x080000, 0x80000, CRC(949779aa) SHA1(7ae416dd770ac769694fa62a9f0fbee322291fcc) )
@@ -2409,7 +2409,7 @@ ROM_END
  /************************************
  Vampire Hunter 2 Darkstalkers Revenge
 ***************************************/
-ROM_START( vhunt2s01 )
+ROM_START( vhunt2te )
 	ROM_REGION( CODE_SIZE, "maincpu", 0 )
 	ROM_LOAD16_WORD_SWAP( "c75s01.p1", 0x000000, 0x80000, CRC(ab14a9a1) SHA1(cc35ca98ea8707852d5e3a7c717be6330735be31) )
 	ROM_LOAD16_WORD_SWAP( "c75s01.p2", 0x080000, 0x80000, CRC(767452c0) SHA1(56a4896a2f32f4f68a03d84e529978341727b7b6) )
@@ -2446,7 +2446,7 @@ ROM_END
  /**********************************
  Vampire Savior The Lord of Vampire
 *************************************/
-ROM_START( vsavru )
+ROM_START( vsavre )
 	ROM_REGION( CODE_SIZE, "maincpu", 0 ) // 68000 code
 	ROM_LOAD16_WORD_SWAP( "vm3j.03d", 0x000000, 0x80000, CRC(c772cfba) SHA1(898634e74c10c57b94c6c9e174261fd52c57ff19) )
 	ROM_LOAD16_WORD_SWAP( "vm3j.04d", 0x080000, 0x80000, CRC(5d6ee266) SHA1(03d21de9fdfbcb68fc356e95cf2f2ad25d938070) )
@@ -2585,7 +2585,7 @@ ROM_START( vsav2s03 )
 	ROM_LOAD( "vsav2.key",    0x00, 0x14, CRC(289028ce) SHA1(35779f0284dc15591493c8ec75ecda801148f3e0) )
 ROM_END
 
-ROM_START( vsav2s04 )
+ROM_START( vsav2te )
 	ROM_REGION( CODE_SIZE, "maincpu", 0 )
 	ROM_LOAD16_WORD_SWAP( "c76s04.p1", 0x000000, 0x80000, CRC(44d0aadf) SHA1(3683622d5ab4f3fb9895931369b751b9c80f1b8e) )
 	ROM_LOAD16_WORD_SWAP( "c76s04.p2", 0x080000, 0x80000, CRC(b34fe51b) SHA1(60da0a215fc60a9a0097e2685cfe1a65c8dd791e) )
@@ -3272,8 +3272,8 @@ GAME( 2015, mshvsf05,   mshvsf,   cps2,      cps2_2p6b, cps2_state, init_cps2, R
 GAME( 2009, mshvsf06,   mshvsf,   cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "Blackheart", "Marvel Super Heroes Vs. Street Fighter (970707J, Easy Moves, 2009-04-23)", MACHINE_SUPPORTS_SAVE )
 GAME( 1997, mshvsf07,   mshvsf,   cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "Yumeji", "Marvel Super Heroes Vs. Street Fighter (970707J, Enable Hidden Characters)", MACHINE_SUPPORTS_SAVE )
 GAME( 1997, mshvsf08,   mshvsf,   cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "Pipi899", "Marvel Super Heroes Vs. Street Fighter (970707J, Get maximum power on attack)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, mshvsfru,   mshvsf,   cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Marvel Super Heroes Vs. Street Fighter (970625U, English Restoration, 2026-09-17)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, mshvsfrj,   mshvsf,   cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Marvel Super Heroes Vs. Street Fighter (970707J, Restoration, 2026-09-17)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, mshvsfre,   mshvsf,   cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Marvel Super Heroes Vs. Street Fighter (970625U, English Restoration, 2026-09-17)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, mshvsfrej,  mshvsf,   cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Marvel Super Heroes Vs. Street Fighter (970707J, Restoration, 2026-09-17)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, mshvsfex,   mshvsf,   cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Marvel Super Heroes Vs. Street Fighter EX (970625U, 2026-12-14)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, mshvsfexj,  mshvsf,   cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Marvel Super Heroes Vs. Street Fighter EX (970707J, 2026-12-14)", MACHINE_SUPPORTS_SAVE )
 // Marvel Vs. Capcom Clash of Super Heroes
@@ -3292,18 +3292,18 @@ GAME( 2016, progear02,  progear,  dead_cps2, cps2_2p3b, cps2_state, init_cps2, R
 GAME( 2015, suicide,    0,        dead_cps2, cps2_2p2b, cps2_state, init_cps2, ROT0, "Razoola", "Suicide Test", MACHINE_SUPPORTS_SAVE )
 GAME( 2015, suicide2,   suicide,  dead_cps2, cps2_2p2b, cps2_state, init_cps2, ROT0, "Razoola", "Suicide Test v2", MACHINE_SUPPORTS_SAVE )
 // Night Warriors: Darkstalkers' Revenge
-GAME( 2026, nwarrru,    nwarr,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Night Warriors: Darkstalkers' Revenge (950316U, English Restoration, 2026-12-01)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, nwarrre,    nwarr,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Night Warriors: Darkstalkers' Revenge (950316U, English Restoration, 2026-12-01)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, nwarrex,    nwarr,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Night Warriors: Darkstalkers' Revenge EX (950316U, 2026-12-11)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, nwarrexj,   nwarr,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Vampire Hunter: Darkstalkers' Revenge EX (950316J, 2026-12-11)", MACHINE_SUPPORTS_SAVE )
 // Vampire Hunter 2 Darkstalkers Revenge
-GAME( 2026, vhunt2s01,  vhunt2,   cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Night Warriors 2: Darkstalkers Revenge (970929J, English, 2026-12-07)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, vhunt2te,   vhunt2,   cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Night Warriors 2: Darkstalkers Revenge (970929J, English, 2026-12-07)", MACHINE_SUPPORTS_SAVE )
 // Vampire Savior The Lord of Vampire
-GAME( 2026, vsavru,     vsav,     cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Vampire Savior: The Lord of Vampire (970519U, English Restoration, 2026-12-07)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, vsavre,     vsav,     cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Vampire Savior: The Lord of Vampire (970519U, English Restoration, 2026-12-07)", MACHINE_SUPPORTS_SAVE )
 // Vampire Savior 2 The Lord of Vampire
 GAME( 2008, vsav2s01,   vsav2,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "Pipi899", "Vampire Savior 2: The Lord of Vampire (970913J, Command Change, 2008-04-19)", MACHINE_SUPPORTS_SAVE )
 GAME( 2008, vsav2s02,   vsav2,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "Pipi899", "Vampire Savior 2: The Lord of Vampire (970913J, Infinite Power, 2008-07-28)", MACHINE_SUPPORTS_SAVE )
 GAME( 2009, vsav2s03,   vsav2,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "Blackheart", "Vampire Savior 2: The Lord of Vampire (970913J, Vampire Kingdom Study Order Simplification, 2009-04-30)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, vsav2s04,   vsav2,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Vampire Savior 2: The Lord of Vampire (970913J, English, 2026-12-07)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, vsav2te,    vsav2,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Vampire Savior 2: The Lord of Vampire (970913J, English, 2026-12-07)", MACHINE_SUPPORTS_SAVE )
 // X-Men Children of the Atom
 GAME( 1994, xmcota01,   xmcota,   cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "Yumeji", "X-Men: Children of the Atom (941219J, Enable Hidden Characters)", MACHINE_SUPPORTS_SAVE )
 GAME( 2013, xmcota02,   xmcota,   cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "hack", "X-Men: Children of the Atom (941219J, Enhanced Edition, 2013-01-09)", MACHINE_SUPPORTS_SAVE )

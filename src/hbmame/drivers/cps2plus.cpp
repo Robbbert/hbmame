@@ -705,7 +705,7 @@ ROM_START( dstlkcexj )
 	ROM_LOAD( "vsav2.key", 0x0000000, 0x000014, CRC(289028ce) SHA1(35779f0284dc15591493c8ec75ecda801148f3e0) )
 ROM_END
 
-ROM_START( vhunt2s02 )
+ROM_START( vhunt2aru )
 	ROM_REGION( 0x800000, "maincpu", 0 )
 	ROM_LOAD16_WORD_SWAP( "c75s02.p1", 0x0000000, 0x080000, CRC(0f0b1d71) SHA1(28d30c4b5e17dac4b3d047260488760c8ceac7e0) )
 	ROM_LOAD16_WORD_SWAP( "c75s02.p2", 0x0080000, 0x080000, CRC(c57e024e) SHA1(1b9d1f051adfc24b15f3059a7db9f05530bcdb3a) )
@@ -747,7 +747,7 @@ ROM_START( vhunt2s02 )
 	ROM_LOAD( "vhunt2.key", 0x0000000, 0x000014, CRC(61306b20) SHA1(f72cf44837f6d934dd6bc877c3c98db388e72a67) )
 ROM_END
 
-ROM_START( vhunt2s03 )
+ROM_START( vhunt2arj )
 	ROM_REGION( 0x800000, "maincpu", 0 )
 	ROM_LOAD16_WORD_SWAP( "c75s03.p1", 0x0000000, 0x080000, CRC(8ba248c5) SHA1(99bebbe92e9f6e2428f921425b1d6cc9b36a6cab) )
 	ROM_LOAD16_WORD_SWAP( "c75s03.p2", 0x0080000, 0x080000, CRC(1f354b44) SHA1(999cadb1f7c604f830712e7e70c8323030794e7a) )
@@ -789,7 +789,7 @@ ROM_START( vhunt2s03 )
 	ROM_LOAD( "vhunt2.key", 0x0000000, 0x000014, CRC(61306b20) SHA1(f72cf44837f6d934dd6bc877c3c98db388e72a67) )
 ROM_END
 
-ROM_START( vsav01 )
+ROM_START( vsavaru )
 	ROM_REGION( 0x800000, "maincpu", 0 )
 	ROM_LOAD16_WORD_SWAP( "c71s01.p1", 0x0000000, 0x080000, CRC(33aaf198) SHA1(6bbfe3c3c31b267751253b51f8846244f316702f) )
 	ROM_LOAD16_WORD_SWAP( "c71s01.p2", 0x0080000, 0x080000, CRC(2ac53b27) SHA1(b179017c422be8f5ceaef4350ce0d61762afdb80) )
@@ -831,7 +831,7 @@ ROM_START( vsav01 )
 	ROM_LOAD( "vsavj.key", 0x0000000, 0x000014, CRC(36d28ab8) SHA1(7de11dbe4a7ea0e8b68ab332f80e32cb6c1bf48e) )
 ROM_END
 
-ROM_START( vsav02 )
+ROM_START( vsavarj )
 	ROM_REGION( 0x800000, "maincpu", 0 )
 	ROM_LOAD16_WORD_SWAP( "c71s02.p1", 0x0000000, 0x080000, CRC(05a12c78) SHA1(671d563428b6071d6681801f58e43ee4f8b4a6b3) )
 	ROM_LOAD16_WORD_SWAP( "c71s02.p2", 0x0080000, 0x080000, CRC(2ac3ba3d) SHA1(66deb68427bfe6a6815101a9c798d24a16df9ee9) )
@@ -873,7 +873,7 @@ ROM_START( vsav02 )
 	ROM_LOAD( "vsavj.key", 0x0000000, 0x000014, CRC(36d28ab8) SHA1(7de11dbe4a7ea0e8b68ab332f80e32cb6c1bf48e) )
 ROM_END
 
-ROM_START( vsav2s05 )
+ROM_START( vsav2aru )
 	ROM_REGION( 0x800000, "maincpu", 0 )
 	ROM_LOAD16_WORD_SWAP( "c76s05.p1", 0x0000000, 0x080000, CRC(1a7bf990) SHA1(5724efddabc6fc77307c422512d6215b616cc03d) )
 	ROM_LOAD16_WORD_SWAP( "c76s05.p2", 0x0080000, 0x080000, CRC(040899b2) SHA1(932a47517e42caba5ee87482a896dc681009b676) )
@@ -917,7 +917,7 @@ ROM_START( vsav2s05 )
 	ROM_LOAD( "vsav2.key", 0x0000000, 0x000014, CRC(289028ce) SHA1(35779f0284dc15591493c8ec75ecda801148f3e0) )
 ROM_END
 
-ROM_START( vsav2s06 )
+ROM_START( vsav2arj )
 	ROM_REGION( 0x800000, "maincpu", 0 )
 	ROM_LOAD16_WORD_SWAP( "c76s06.p1", 0x0000000, 0x080000, CRC(dac2f7a6) SHA1(0ffb96b6d5db9e76d51f67f1bf7440100f54690a) )
 	ROM_LOAD16_WORD_SWAP( "c76s06.p2", 0x0080000, 0x080000, CRC(6710ef3f) SHA1(15c56a353842ece81cdc627022122c539d3646f7) )
@@ -977,10 +977,10 @@ GAME( 2026, sfa3max,    sfa3,     cps2plus,    cps2_2p6b, cps2plus_state, init_c
 // Vampire stuff
 GAME( 2026, dstlkcex,   vsav2,    cps2plus_16, cps2_2p6b, cps2plus_state, init_cps2plus, ROT0, "strygo", "Darkstalkers Chronicle EX (970913U, 2026-12-08)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, dstlkcexj,  vsav2,    cps2plus_16, cps2_2p6b, cps2plus_state, init_cps2plus, ROT0, "strygo", "Vampire Chronicle EX (970913J, 2026-12-08)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, vhunt2s02,  vhunt2,   cps2plus_16, cps2_2p6b, cps2plus_state, init_cps2plus, ROT0, "strygo", "Night Warriors 2 Arrange (970929J, English, 2026-12-07)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, vhunt2s03,  vhunt2,   cps2plus_16, cps2_2p6b, cps2plus_state, init_cps2plus, ROT0, "strygo", "Vampire Hunter 2 Arrange (970929J, 2026-12-07)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, vsav01,     vsav,     cps2plus_16, cps2_2p6b, cps2plus_state, init_cps2plus, ROT0, "strygo", "Vampire Savior Arrange (970519J, English, 2026-12-07)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, vsav02,     vsav,     cps2plus_16, cps2_2p6b, cps2plus_state, init_cps2plus, ROT0, "strygo", "Vampire Savior Arrange (970519J, 2026-12-07)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, vsav2s05,   vsav2,    cps2plus_16, cps2_2p6b, cps2plus_state, init_cps2plus, ROT0, "strygo", "Vampire Savior 2 Arrange (970913J, English, 2026-12-07)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, vsav2s06,   vsav2,    cps2plus_16, cps2_2p6b, cps2plus_state, init_cps2plus, ROT0, "strygo", "Vampire Savior 2 Arrange (970913J, 2026-12-07)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, vhunt2aru,  vhunt2,   cps2plus_16, cps2_2p6b, cps2plus_state, init_cps2plus, ROT0, "strygo", "Night Warriors 2 Arrange (970929J, English, 2026-12-07)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, vhunt2arj,  vhunt2,   cps2plus_16, cps2_2p6b, cps2plus_state, init_cps2plus, ROT0, "strygo", "Vampire Hunter 2 Arrange (970929J, 2026-12-07)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, vsavaru,    vsav,     cps2plus_16, cps2_2p6b, cps2plus_state, init_cps2plus, ROT0, "strygo", "Vampire Savior Arrange (970519J, English, 2026-12-07)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, vsavarj,    vsav,     cps2plus_16, cps2_2p6b, cps2plus_state, init_cps2plus, ROT0, "strygo", "Vampire Savior Arrange (970519J, 2026-12-07)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, vsav2aru,   vsav2,    cps2plus_16, cps2_2p6b, cps2plus_state, init_cps2plus, ROT0, "strygo", "Vampire Savior 2 Arrange (970913J, English, 2026-12-07)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, vsav2arj,   vsav2,    cps2plus_16, cps2_2p6b, cps2plus_state, init_cps2plus, ROT0, "strygo", "Vampire Savior 2 Arrange (970913J, 2026-12-07)", MACHINE_SUPPORTS_SAVE )
 
