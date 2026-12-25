@@ -74,8 +74,8 @@ Updated Games
 - [vsav2arj]            Vampire Savior 2 Arrange (970913J, 2026-12-07) - was vsav2s06
 - [vsav2aru]            Vampire Savior 2 Arrange (970913J, English, 2026-12-07) - was vsav2s05
 - [vsav2te]             Vampire Savior 2: The Lord of Vampire (970913J, English, 2026-12-07) - was vsav2s04
-- [vsavarj]             Vampire Savior Arrange (970519J, 2026-12-07) - was vsavs02
-- [vsavaru]             Vampire Savior Arrange (970519J, English, 2026-12-07) - was vsavs01
+- [vsavarj]             Vampire Savior Arrange (970519J, 2026-12-27) - was vsavs02
+- [vsavaru]             Vampire Savior Arrange (970519J, English, 2026-12-27) - was vsavs01
 - [vsavre]              Vampire Savior: The Lord of Vampire (970519U, English Restoration, 2026-12-07) - was vsavru
 
 
