@@ -5810,11 +5810,11 @@ ngmvs                                  // multimvs support
 19yy01
 1stdef
 240ptest
-240ptest1
+240ptest01
 68kng
 7wonders
 abyssal
-abyssal1
+abyssal01
 adkw                                   // port
 akiradmo
 altbeastn
@@ -5823,8 +5823,8 @@ another
 asteborg
 atetrisn
 badapple
-badapplea
-badappleb
+badapple01
+badapple02
 baddudesn
 bbb2d1
 bbb2d2
@@ -5843,7 +5843,7 @@ cbarrel                                // HB
 centuryxi
 cheshire
 cndi		/* Chip n Dale Intro */
-cndia
+cndi01
 cnbe
 cnbe2018
 cphd
@@ -5855,7 +5855,7 @@ csw2
 csw2s01
 csw2s02
 cyborg
-cyborg1
+cyborg01
 dbzbr
 ddsprdmo
 didemo
@@ -5863,10 +5863,10 @@ dinon
 dlairn
 doomgeo
 doubled1
-dti			// Duck Tales Intro
-dtia		// Duck Tales Intro
-dwi			/* DarkWing Duck Intro */
-dwia
+dti
+dti01
+dwi
+dwi01
 fantzonen
 ffeast		// Frog Feast
 ffeastd		// Frog Feast demo
@@ -5933,7 +5933,7 @@ neogal2
 neonopon
 neopang
 neopong
-neoponga
+neopong01
 neoromjb
 neotest
 neothund
@@ -5947,7 +5947,7 @@ neopl
 ngem2k
 ngftdemo
 ngmontst
-ngmontst3
+ngmontst03
 ngtd2
 ngtetris
 ngym2610
@@ -5955,7 +5955,7 @@ nosignal
 nsmb
 nsmbd                 // unplayable demo
 nyan
-nyana
+nyan01
 outrunn
 paprium
 parodiusn
@@ -5963,8 +5963,8 @@ pcmademo
 pcmbdemo
 perfectf
 poknight              //Jeff M Kurtz
-poknightcd
-poknightfr
+poknight01
+poknight02
 polepos2n
 //prehislen    // stops after a few seconds
 projectz
@@ -6004,7 +6004,7 @@ thunderxn
 timesup
 timesupd	// CeL
 tmnti		/* TMNT intro */
-tmntia
+tmnti01
 tmntn
 totc		// Treasure of the Caribbean
 tumblepn
