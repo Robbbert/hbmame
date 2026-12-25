@@ -2305,14 +2305,14 @@ ROM_END
 ***************************************/
 ROM_START( nwarrre )
 	ROM_REGION( CODE_SIZE, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "vphj.03f", 0x000000, 0x80000, CRC(6b0dc5c2) SHA1(167ccc93125e6b4c90b68ebdeeab813f9228d866) )
+	ROM_LOAD16_WORD_SWAP( "vphj.03f", 0x000000, 0x80000, CRC(5403b5ba) SHA1(bed0d2787fee4d57fb68d56c3d366be0af66d756) )
 	ROM_LOAD16_WORD_SWAP( "vphj.04c", 0x080000, 0x80000, CRC(949779aa) SHA1(7ae416dd770ac769694fa62a9f0fbee322291fcc) )
 	ROM_LOAD16_WORD_SWAP( "vphj.05d", 0x100000, 0x80000, CRC(ca91a84e) SHA1(6360414c2703c01c1a81d9505cce7867dc968059) )
 	ROM_LOAD16_WORD_SWAP( "vphj.06c", 0x180000, 0x80000, CRC(ac3bd3d5) SHA1(c0aa04c43dba2876d97d95fffd4766a28193b300) )
 	ROM_LOAD16_WORD_SWAP( "vphj.07b", 0x200000, 0x80000, CRC(0761309f) SHA1(7c6f9ec4d93ea9dbd634142558baaaf170cd4c76) )
 	ROM_LOAD16_WORD_SWAP( "vphj.08b", 0x280000, 0x80000, CRC(5a5c2bf5) SHA1(296c6a5a0062b58bc71a297bc8b27eea099c8518) )
 	ROM_LOAD16_WORD_SWAP( "vphj.09b", 0x300000, 0x80000, CRC(d39f8352) SHA1(3826a81e83fb6ee2f62a632dc84e0ed6ef8dde5a) )
-	ROM_LOAD16_WORD_SWAP( "vphj.10b", 0x380000, 0x80000, CRC(36e38766) SHA1(61386e053b5fa6e5fe58e84048c0c70705f8a479) )
+	ROM_LOAD16_WORD_SWAP( "vphj.10b", 0x380000, 0x80000, CRC(36a9ed52) SHA1(2d0d36b61125784a8a6224e896690e9ea5d2ceda) )
 
 	ROM_REGION( 0x2000000, "gfx", 0 )
 	ROM_LOAD64_WORD( "vph.13m",   0x0000000, 0x400000, CRC(da6e5f0d) SHA1(9a6b6ab7d4409e8e682e6d09a8b9fbc13cc0b40c) )
@@ -3292,7 +3292,7 @@ GAME( 2016, progear02,  progear,  dead_cps2, cps2_2p3b, cps2_state, init_cps2, R
 GAME( 2015, suicide,    0,        dead_cps2, cps2_2p2b, cps2_state, init_cps2, ROT0, "Razoola", "Suicide Test", MACHINE_SUPPORTS_SAVE )
 GAME( 2015, suicide2,   suicide,  dead_cps2, cps2_2p2b, cps2_state, init_cps2, ROT0, "Razoola", "Suicide Test v2", MACHINE_SUPPORTS_SAVE )
 // Night Warriors: Darkstalkers' Revenge
-GAME( 2026, nwarrre,    nwarr,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Night Warriors: Darkstalkers' Revenge (950316U, English Restoration, 2026-12-01)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, nwarrre,    nwarr,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Night Warriors: Darkstalkers' Revenge (950316U, English Restoration, 2026-12-27)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, nwarrex,    nwarr,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Night Warriors: Darkstalkers' Revenge EX (950316U, 2026-12-27)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, nwarrexj,   nwarr,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Vampire Hunter: Darkstalkers' Revenge EX (950316J, 2026-12-27)", MACHINE_SUPPORTS_SAVE )
 // Vampire Hunter 2 Darkstalkers Revenge
