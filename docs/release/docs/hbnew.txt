@@ -12,7 +12,7 @@ New Games
 - [dlairn]              Dragon's Lair (Neo-Geo port, v0.2.2)
 - [fixfelix]            Fix-it Felix Jr (Neo-Geo port, 2026-11-23)
 - [gianan]              Great Giana Sisters Remake (3-level demo)
-- [nbajamn]             NBA Jam (Neo-Geo port, v0.1.0)
+- [nbajamn]             NBA Jam (Neo-Geo port, v0.2.3)
 - [sd_sslamjam]         Street Slam, Jam Edition (v1.13)
 - [tondemo01]           Incredible Crisis
 - [xmvsfplus]           X-Men Vs. Street Fighter PLUS (Euro 961004, v1.5)
@@ -21,9 +21,10 @@ New Games
 Updated Games
 ---------------------------------
 - [another]             Another World (v1.0.2)
-- [gaidenn]             Ninja Gaiden/Shadow Warriors (Neo-Geo port, v1.0.6)
+- [gaidenn]             Ninja Gaiden/Shadow Warriors (Neo-Geo port, v1.0.7)
+- [mysticrin]           Mystic Riders (Neo-Geo port, v2.2.0)
 - [mk3trlgy]            Mortal Kombat Trilogy (Backport, 2026-12-20)
-- [outrunn]             Out Run (Neo-Geo port, v2.0.1)
+- [outrunn]             Out Run (Neo-Geo port, v2.0.3)
 - [psychosn]            Psycho Soldier (Neo-Geo port, v1.0.2)
 - [rastann]             Rastan (Neo-Geo port, v1.0.9)
 - [sfa3max]             Street Fighter Alpha 3 MAX (060207U, Backport, 2026-12-20)
