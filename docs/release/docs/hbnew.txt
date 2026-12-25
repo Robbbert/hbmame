@@ -41,6 +41,7 @@ Updated Games
 - [psychosn]            Psycho Soldier (Neo-Geo port, v1.0.2)
 - [rastann]             Rastan (Neo-Geo port, v1.0.9)
 - [sfa2ds]              Street Fighter Alpha 2 Dash (960826, PS2 Backport, 2026-12-11) - was sfa2d
+- [sfa2ex]              Street Fighter Alpha 2 EX (960826, 2026-12-27)
 - [sfa2gl]              Street Fighter Alpha 2 Gold (960826, PS2 Backport, 2026-12-11) - was sfa2g
 - [sfa2re]              Street Fighter Alpha 2 (960430U, English Restoration, 2026-10-11) - was sfa2ru
 - [sfa3max]             Street Fighter Alpha 3 MAX (060207U, Backport, 2026-12-20)
@@ -51,7 +52,7 @@ Updated Games
 - [sfz2alre]            Street Fighter Zero 2 Alpha (960805A, English Restoration, 2026-10-11) - was sfz2alr
 - [sfz2dsa]             Street Fighter Zero 2 Dash (960826, English, PS2 Backport, 2026-12-11) - was sfz2da
 - [sfz2dsj]             Street Fighter Zero 2 Dash (960805J, PS2 Backport, 2026-12-11) - was sfz2d
-- [sfz2exj]             Street Fighter Zero 2 EX (960805J, 2026-12-11) - was sfz2ex
+- [sfz2exj]             Street Fighter Zero 2 EX (960805J, 2026-12-27) - was sfz2ex
 - [sfz2rea]             Street Fighter Zero 2 (960430A, English Restoration, 2026-10-11) - was sfz2ra
 - [sfz2rej]             Street Fighter Zero 2 (960430J, English Restoration, 2026-10-11) - was sfz2rj
 - [sfz3dup]             Street Fighter Zero 3 Double Upper (060119J, Backport, 2026-12-20)

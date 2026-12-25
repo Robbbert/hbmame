@@ -2898,12 +2898,12 @@ ROM_END
 **********************************************/
 ROM_START( sfa2ex )
 	ROM_REGION( CODE_SIZE, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "szaa.03", 0x000000, 0x80000, CRC(364acc47) SHA1(7a32cba9888bc35709e528a9337e653941165768) )
-	ROM_LOAD16_WORD_SWAP( "szaa.04", 0x080000, 0x80000, CRC(2dd78ce9) SHA1(17fd32b998a2c8df876f5c699fdb5b3030ea4e66) )
-	ROM_LOAD16_WORD_SWAP( "szaa.05", 0x100000, 0x80000, CRC(cce081ef) SHA1(6e193cc061ac7b2cdb7ea42f74cff2ae028268c2) )
+	ROM_LOAD16_WORD_SWAP( "szaa.03", 0x000000, 0x80000, CRC(7dd08c89) SHA1(c1c428e459eaa20b1c80aa0bcbe38cbe4def65c6) )
+	ROM_LOAD16_WORD_SWAP( "szaa.04", 0x080000, 0x80000, CRC(72d52cff) SHA1(127aa3ac1da101cc9b14671567bca23c31e78335) )
+	ROM_LOAD16_WORD_SWAP( "szaa.05", 0x100000, 0x80000, CRC(6b45a015) SHA1(b4cccb517e52ac4bbb517ad176b31e32b1603ac1) )
 	ROM_LOAD16_WORD_SWAP( "szaa.06", 0x180000, 0x80000, CRC(cfc0e7a8) SHA1(31ed58451c7a6ac88a8fccab369167694698f044) )
-	ROM_LOAD16_WORD_SWAP( "szaa.07", 0x200000, 0x80000, CRC(3871316e) SHA1(8d4bf23de933705c42a39949db0c136a4f2b9a87) )
-	ROM_LOAD16_WORD_SWAP( "szaa.08", 0x280000, 0x80000, CRC(21bed5de) SHA1(cd9876250122f6f8a59b5329cfbef87b7e8e8d2c) )
+	ROM_LOAD16_WORD_SWAP( "szaa.07", 0x200000, 0x80000, CRC(dadb758b) SHA1(1a6179ccb8c5934852deb98575c169ea26199281) )
+	ROM_LOAD16_WORD_SWAP( "szaa.08", 0x280000, 0x80000, CRC(8f407d51) SHA1(4889a3bbe7b4bada90968b8c2d99b203a13a1479) )
 
 	ROM_REGION( 0x1400000, "gfx", 0 )
 	ROM_LOAD64_WORD( "sza.13m",   0x0000000, 0x400000, CRC(e6916bd4) SHA1(650977dcafea9456784c76a29a23fc6ab99573ad) )
@@ -2930,11 +2930,11 @@ ROM_END
 
 ROM_START( sfz2exj )
 	ROM_REGION( CODE_SIZE, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "szaj.03a", 0x000000, 0x80000, CRC(ad429e06) SHA1(e1798b42d1bbb15c9c4b0228188d66667eb65e35) )
-	ROM_LOAD16_WORD_SWAP( "szaj.04a", 0x080000, 0x80000, CRC(e275e217) SHA1(e18bd9d533a1f8ba458ed0c38ba39caa795b955a) )
+	ROM_LOAD16_WORD_SWAP( "szaj.03a", 0x000000, 0x80000, CRC(fb6b0c56) SHA1(e96062cc4452094a818b3cac0e4750f6bcadf603) )
+	ROM_LOAD16_WORD_SWAP( "szaj.04a", 0x080000, 0x80000, CRC(319c1c47) SHA1(70b12ba99a4ceeb30a65ae596552c27d5e9e390d) )
 	ROM_LOAD16_WORD_SWAP( "szaj.05a", 0x100000, 0x80000, CRC(c88ebf88) SHA1(e37cf232fc70b9a3254dea99754e288232f04e25) )
 	ROM_LOAD16_WORD_SWAP( "szaj.06a", 0x180000, 0x80000, CRC(35ed5b7a) SHA1(b03cb92f594eb35fa374445f74930e9040a2baff) )
-	ROM_LOAD16_WORD_SWAP( "szaj.07a", 0x200000, 0x80000, CRC(53fb9b75) SHA1(0728817c75cfe493806f48ef973e636415d9a3df) )
+	ROM_LOAD16_WORD_SWAP( "szaj.07a", 0x200000, 0x80000, CRC(9c878c96) SHA1(2f0523e827baf442361b57caa473694da7adb2c3) )
 	ROM_LOAD16_WORD_SWAP( "szaj.08a", 0x280000, 0x80000, CRC(7b7ef8d5) SHA1(5e727aeff039bb9d69226108139e71d6fb5afdff) )
 
 	ROM_REGION( 0x1400000, "gfx", 0 )
@@ -5099,8 +5099,8 @@ GAME( 2026, sfz2dsj,    sfz2al,   cps2,      cps2_2p6b, cps2_state, init_cps2, R
 GAME( 2026, sfz2dsa,    sfz2al,   cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Street Fighter Zero 2 Dash (960826, English, PS2 Backport, 2026-12-11)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, sfz2alre,   sfz2al,   cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Street Fighter Zero 2 Alpha (960805A, English Restoration, 2026-10-11)", MACHINE_SUPPORTS_SAVE )
 // Street Fighter Alpha 2 EX / Zero 2 EX
-GAME( 2026, sfa2ex,     sfz2al,   cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Street Fighter Alpha 2 EX (960826, 2026-12-11)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, sfz2exj,    sfz2al,   cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Street Fighter Zero 2 EX (960805J, 2026-12-11)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, sfa2ex,     sfz2al,   cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Street Fighter Alpha 2 EX (960826, 2026-12-27)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, sfz2exj,    sfz2al,   cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Street Fighter Zero 2 EX (960805J, 2026-12-27)", MACHINE_SUPPORTS_SAVE )
 // Street Fighter Alpha 3
 GAME( 2009, sfa3s01,    sfa3,     cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "Pipi899", "Street Fighter Alpha 3 (980904E, Modified Version Of The Directive, 2009-05-10)", MACHINE_SUPPORTS_SAVE )
 GAME( 1998, sfa3s02,    sfa3,     cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "shiro", "Street Fighter Alpha 3 (980904E, Simplified)", MACHINE_SUPPORTS_SAVE )
