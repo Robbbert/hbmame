@@ -26,6 +26,8 @@ Updated Games
 ---------------------------------
 - [another]             Another World (v1.0.2)
 - [cosmogngn]           Cosmo Gang the video (Neo-Geo port, v1.2.1)
+- [cybotsex]            Cyberbots EX (950420U, 2026-12-27)
+- [cybotsexj]           Cyberbots EX (950420J, 2026-12-27)
 - [dstlkex]             Darkstalkers: The Night Warriors EX (940705U, 2026-12-27)
 - [dstlkexj]            Vampire: The Night Warriors EX (940705J, 2026-12-27)
 - [ffex2j]              Final Fight EX CPS2 (Japan, 2026-12-27)
