@@ -12,10 +12,12 @@ New Games
 - [dlairn]              Dragon's Lair (Neo-Geo port, v0.2.2)
 - [fixfelix]            Fix-it Felix Jr (Neo-Geo port, 2026-11-23)
 - [gianan]              Great Giana Sisters Remake (3-level demo)
+- [kurogane]            Kurogane 2092 demo (v0.1.2)
 - [nbajamn]             NBA Jam (Neo-Geo port, v0.2.3)
 - [pp2dx]               Pole Position II Deluxe (Neo-Geo port, v2.2.0)
 - [sd_sslamjam]         Street Slam, Jam Edition (v1.13)
 - [tondemo01]           Incredible Crisis
+- [transuni]            Transcendantal Universe demo (v1.0.1)
 - [xmvsfplus]           X-Men Vs. Street Fighter PLUS (Euro 961004, v1.5)
 
 

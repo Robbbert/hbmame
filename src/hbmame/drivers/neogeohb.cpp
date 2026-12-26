@@ -307,6 +307,8 @@ E12 07E1 2021 Blastar                 Neo Driftout Tech Demo
 E16 0202 2003 Charles Doty            Neogeo Demo
 E17 7777 2014 M.Priewe                Monitor Test Tool v1.0
 E17 0602 2022 M.Priewe                Monitor Test Tool v1.3
+E18 0970 2026 Bendk97                 Transcendantal Universe
+E19 0971 2026 Bendk97                 Kurogane 2092
 E20 1234 2004 BarfHappy               Neo Castlevania demo
 E21 0052 2012 Oxygene                 Neo 3D demo
 E24 0275 2012 NeoGeoFreak             Transparency demo
@@ -3748,6 +3750,42 @@ ROM_START( ngmontst03 ) // v1.3
 ROM_END
 
 
+// E18: Transcendantal Universe demo by Bendk97
+ROM_START( transuni )
+	ROM_REGION( 0x100000, "maincpu", 0 )
+	ROM_LOAD16_WORD_SWAP( "e18.p1", 0, 0x100000, CRC(bc4c771a) SHA1(479ec6763d175f1e3f3243c9e6d80241b03b39fd) )
+
+	NEO_SFIX_128K( "sfix.fix", CRC(c2ea0cfd) SHA1(fd4a618cdcdbf849374f0a50dd8efe9dbab706c3) )
+
+	NEO_BIOS_AUDIO_64K( "e18.m1", CRC(86500dec) SHA1(14df4a9ef08103d644674405bd21da887d9fada0) )
+
+	ROM_REGION( 0x100000, "ymsnd:adpcma", 0 )
+	ROM_LOAD( "e18.v1", 0, 0x100000, CRC(11f7250f) SHA1(7003c7c59b2b0682f68c6264c2b85bcc0ccb109b) )
+
+	ROM_REGION( 0x2000000, "sprites", 0 )
+	ROM_LOAD16_BYTE( "e18.c1", 0, 0x1000000, CRC(d2541d20) SHA1(4d2d9c386321e118be2d7f9eb0cf2fde7f2fef4f) )
+	ROM_LOAD16_BYTE( "e18.c2", 1, 0x1000000, CRC(ebda45f9) SHA1(6a6714722dfe6fa064a23e2a41535668d570b3f7) )
+ROM_END
+
+
+// E19: Kurogane 2092 demo by Bendk97
+ROM_START( kurogane )
+	ROM_REGION( 0x100000, "maincpu", 0 )
+	ROM_LOAD16_WORD_SWAP( "e19.p1", 0, 0x100000, CRC(9ef8ac76) SHA1(c23e4749a275d21a38da6de8404644b2f5b70f7a) )
+
+	NEO_SFIX_128K( "sfix.fix", CRC(c2ea0cfd) SHA1(fd4a618cdcdbf849374f0a50dd8efe9dbab706c3) )
+
+	NEO_BIOS_AUDIO_64K( "e19.m1", CRC(442ee605) SHA1(b7f6578147177fb3f7d25d9453cfe6aed7fed29b) )
+
+	ROM_REGION( 0x100000, "ymsnd:adpcma", 0 )
+	ROM_LOAD( "e19.v1",  0x000000, 0x100000, CRC(5125a51a) SHA1(61270013e851c6883da27dedc52171cab7e9296f) )
+
+	ROM_REGION( 0x4000000, "sprites", 0 )
+	ROM_LOAD16_BYTE( "e19.c1", 0, 0x2000000, CRC(54397e84) SHA1(085a715e2d88ec8146a40471fa2a73e823b18a98) )
+	ROM_LOAD16_BYTE( "e19.c2", 1, 0x2000000, CRC(d5964c04) SHA1(1bcd1e0f1217974cf588a132603079115e550dba) )
+ROM_END
+
+
 // E20: Castlevania demo by BarfHappy
 // No sound.
 ROM_START( neocstlv )
@@ -5036,6 +5074,7 @@ GAME( 2020, jumpnrund,    neogeo,   neogeo,          neogeo,  neogeo_state, init
 GAME( 2020, jumpnrund01,  neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Blastar", "Jump n Run Tech Demo (Dez 2020)", MACHINE_SUPPORTS_SAVE )
 GAME( 2025, jurl,         neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Tonsomo Entertainment", "Jurl (2025-06-14)", MACHINE_SUPPORTS_SAVE )
 GAME( 2014, knightsch,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Neobitz", "Knight's Chance", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, kurogane,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Kurogane 2092 demo (v0.1.2)", MACHINE_SUPPORTS_SAVE )
 GAME( 2018, lernit,       neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Vasily Familiya", "Team Lernit", MACHINE_IS_INCOMPLETE | MACHINE_SUPPORTS_SAVE )
 GAME( 2021, looptris,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Blastar", "Looptris (2021-12-26)", MACHINE_SUPPORTS_SAVE )
 GAME( 2022, looptrsp,     looptris, neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Blastar", "Looptris Plus (2022-12-24)", MACHINE_SUPPORTS_SAVE )
@@ -5111,6 +5150,7 @@ GAME( 2012, timesup,      neogeo,   neogeo,          neogeo,  neogeo_state, init
 GAME( 2012, timesupd,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "NGF Dev. Inc", "Time's Up! (Demo)", MACHINE_SUPPORTS_SAVE )
 GAME( 2009, tmnti,        neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "[Raregame]", "Teenage Mutant Ninja Turtles (Intro demo v1)", MACHINE_SUPPORTS_SAVE )
 GAME( 2009, tmnti01,      tmnti,    neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "[Raregame]", "Teenage Mutant Ninja Turtles (Intro demo v2)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, transuni,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Transcendantal Universe demo (v1.0.1)", MACHINE_SUPPORTS_SAVE )
 GAME( 2015, twister,      neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Blastar", "Twister in a mirror intro", MACHINE_SUPPORTS_SAVE )
 GAME( 2025, vaporous,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "TTE", "Vaporous intro", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, veilriot,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "TSS Homebrew Studios", "Veil Riot", MACHINE_SUPPORTS_SAVE )
