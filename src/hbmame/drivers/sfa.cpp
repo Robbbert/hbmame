@@ -594,11 +594,11 @@ ROM_END
 
 ROM_START( ssf2tuc )
 	ROM_REGION( CODE_SIZE, "maincpu", 0 ) // 68000 code
-	ROM_LOAD16_WORD_SWAP( "sfxj.03d", 0x000000, 0x80000, CRC(daed2584) SHA1(e05cabb3df6b216998b2a1cdc880326fe2118b10) )
-	ROM_LOAD16_WORD_SWAP( "sfxj.04a", 0x080000, 0x80000, CRC(3542cb34) SHA1(4dab7a52dee4064be1dbfbbfdef643930e5c975c) )
+	ROM_LOAD16_WORD_SWAP( "sfxj.03d", 0x000000, 0x80000, CRC(edc97c13) SHA1(d578f2e305bb66042bec632226575892ae1536a3) )
+	ROM_LOAD16_WORD_SWAP( "sfxj.04a", 0x080000, 0x80000, CRC(b11fa3f6) SHA1(79f35b06432c35c223a20216229d8fcc9aae480b) )
 	ROM_LOAD16_WORD_SWAP( "sfxj.05",  0x100000, 0x80000, CRC(477b0a5e) SHA1(30e2981dafa13bf169dcb244dbadeaaa8e4f9539) )
-	ROM_LOAD16_WORD_SWAP( "sfxj.06b", 0x180000, 0x80000, CRC(d82480c6) SHA1(e7eeaf1e205d9d8eeb21698378147539edc386ab) )
-	ROM_LOAD16_WORD_SWAP( "sfxj.07a", 0x200000, 0x80000, CRC(214661b4) SHA1(68d0a98bab6254d822ee68d7314c1b2a9766a6ce) )
+	ROM_LOAD16_WORD_SWAP( "sfxj.06b", 0x180000, 0x80000, CRC(326cba7d) SHA1(9c8a52dd7b0f3aecdb03fd10264b26595a8802d5) )
+	ROM_LOAD16_WORD_SWAP( "sfxj.07a", 0x200000, 0x80000, CRC(ffab195e) SHA1(e82fbbcbf462863949e42609574741271a874e74) )
 	ROM_LOAD16_WORD_SWAP( "sfxj.08",  0x280000, 0x80000, CRC(f7587a54) SHA1(72aa33ec06f196ae97671e2910fd5ad145686476) )
 	ROM_LOAD16_WORD_SWAP( "sfx.09",   0x300000, 0x80000, CRC(acf110a7) SHA1(3ef69256236a0712a458ae76db8fcb1e0fc33190) )
 
@@ -613,16 +613,16 @@ ROM_START( ssf2tuc )
 	ROM_LOAD64_WORD( "sfx.20m",   0x800006, 0x100000, CRC(2380f43c) SHA1(cf62bd37c5365aff2b8ba6f634c1dbcbee023bac) )
 	ROM_LOAD64_WORD( "sfx.21m",   0xc00000, 0x100000, CRC(325b3cbe) SHA1(2048d078478fc84bcf44bc9c095d47baefcb4a09) )
 	ROM_LOAD64_WORD( "sfx.23m",   0xc00002, 0x100000, CRC(28ef0016) SHA1(d21e4e3f01f7dcf6b85fdcb08b3791451b8c1610) )
-	ROM_LOAD64_WORD( "sfx.25m",   0xc00004, 0x100000, CRC(cf4b60d7) SHA1(2fdee6f5ea46bbfa4e9c721af838eac7cd9cc50c) )
-	ROM_LOAD64_WORD( "sfx.27m",   0xc00006, 0x100000, CRC(194efa52) SHA1(6b9f9b54eb679938ceb935b19e755ee5403a7e1f) )
+	ROM_LOAD64_WORD( "sfx.25m",   0xc00004, 0x100000, CRC(506c177a) SHA1(b104f39648e55056993961492b2bc9b4d5b417c5) )
+	ROM_LOAD64_WORD( "sfx.27m",   0xc00006, 0x100000, CRC(86698dff) SHA1(c39854a64e15358189508f6d63fb8d074abb4cbe) )
 
 	ROM_REGION( QSOUND_SIZE, "audiocpu", 0 ) // 64k for the audio CPU (+banks)
-	ROM_LOAD( "sfx.01",   0x00000, 0x08000, CRC(f5b8c12c) SHA1(f11d1672623800c1db48ea2aee33940a135755fe) )
+	ROM_LOAD( "sfx.01",   0x00000, 0x08000, CRC(8f2a48e8) SHA1(2a6ba3fd0c9b3167585da263bc1f32c6fecc5497) )
 	ROM_CONTINUE(         0x10000, 0x18000 )
-	ROM_LOAD( "sfx.02",   0x28000, 0x20000, CRC(0328f08c) SHA1(08be688329cdaa1bb223dac3b0660b28211de516) )
+	ROM_LOAD( "sfx.02",   0x28000, 0x20000, CRC(02cd863d) SHA1(74a7c671d146e6d9eec323a668e13c2ab1d60742) )
 
 	ROM_REGION( 0x400000, "qsound", 0 ) // QSound samples
-	ROM_LOAD16_WORD_SWAP( "sfx.11m",   0x000000, 0x200000, CRC(e33ef750) SHA1(dfe9cbde7d4681852d764eda8ec8704e5acf5cc6) )
+	ROM_LOAD16_WORD_SWAP( "sfx.11m",   0x000000, 0x200000, CRC(75b39290) SHA1(862ccb88fbf2f116cedd939f172c1e7ea6dbca02) )
 	ROM_LOAD16_WORD_SWAP( "sfx.12m",   0x200000, 0x200000, CRC(a05e3aab) SHA1(d4eb9cae66c74e956569fea8b815156fbd420f83) )
 
 	ROM_REGION( 0x20, "key", 0 )
@@ -631,11 +631,11 @@ ROM_END
 
 ROM_START( ssf2xucj )
 	ROM_REGION( CODE_SIZE, "maincpu", 0 ) // 68000 code
-	ROM_LOAD16_WORD_SWAP( "sfxj.03d", 0x000000, 0x80000, CRC(78fb0e53) SHA1(eb92ade43aa19981e729bcb1dfd786a6f256f09c) )
-	ROM_LOAD16_WORD_SWAP( "sfxj.04a", 0x080000, 0x80000, CRC(1c25e0ba) SHA1(1dc20534dddb226898345acb1694f4020ae2c56f) )
+	ROM_LOAD16_WORD_SWAP( "sfxj.03d", 0x000000, 0x80000, CRC(ab2c7259) SHA1(7ce64141ed83e1fd234a683cfbd1a2503f7c6617) )
+	ROM_LOAD16_WORD_SWAP( "sfxj.04a", 0x080000, 0x80000, CRC(98788878) SHA1(e2946a0080bc151745cdf9c7e844e01f20d802b5) )
 	ROM_LOAD16_WORD_SWAP( "sfxj.05",  0x100000, 0x80000, CRC(477b0a5e) SHA1(30e2981dafa13bf169dcb244dbadeaaa8e4f9539) )
-	ROM_LOAD16_WORD_SWAP( "sfxj.06b", 0x180000, 0x80000, CRC(c7875314) SHA1(4bbe6d7bbdf54431d9d8ab5a8abfb7d7daef1b19) )
-	ROM_LOAD16_WORD_SWAP( "sfxj.07a", 0x200000, 0x80000, CRC(a26ea41c) SHA1(614759d87d8de704d9cad3456f75c6b1487ade95) )
+	ROM_LOAD16_WORD_SWAP( "sfxj.06b", 0x180000, 0x80000, CRC(2dcf69af) SHA1(3d20fe31132a47c926f527b3f8eba0177ec220f2) )
+	ROM_LOAD16_WORD_SWAP( "sfxj.07a", 0x200000, 0x80000, CRC(09f9f27e) SHA1(af0189f70efe3e7d3942ea252bcd2534a1127082) )
 	ROM_LOAD16_WORD_SWAP( "sfxj.08",  0x280000, 0x80000, CRC(f7587a54) SHA1(72aa33ec06f196ae97671e2910fd5ad145686476) )
 	ROM_LOAD16_WORD_SWAP( "sfx.09",   0x300000, 0x80000, CRC(e06f41f4) SHA1(6af6b00f8e7e50f1836afab72fc8f2a01bfe0478) )
 
@@ -650,16 +650,16 @@ ROM_START( ssf2xucj )
 	ROM_LOAD64_WORD( "sfx.20m",   0x800006, 0x100000, CRC(c1595c87) SHA1(17365e57ea07473bbcdffc5f79ba191f67e48c23) )
 	ROM_LOAD64_WORD( "sfx.21m",   0xc00000, 0x100000, CRC(325b3cbe) SHA1(2048d078478fc84bcf44bc9c095d47baefcb4a09) )
 	ROM_LOAD64_WORD( "sfx.23m",   0xc00002, 0x100000, CRC(28ef0016) SHA1(d21e4e3f01f7dcf6b85fdcb08b3791451b8c1610) )
-	ROM_LOAD64_WORD( "sfx.25m",   0xc00004, 0x100000, CRC(cf4b60d7) SHA1(2fdee6f5ea46bbfa4e9c721af838eac7cd9cc50c) )
-	ROM_LOAD64_WORD( "sfx.27m",   0xc00006, 0x100000, CRC(194efa52) SHA1(6b9f9b54eb679938ceb935b19e755ee5403a7e1f) )
+	ROM_LOAD64_WORD( "sfx.25m",   0xc00004, 0x100000, CRC(506c177a) SHA1(b104f39648e55056993961492b2bc9b4d5b417c5) )
+	ROM_LOAD64_WORD( "sfx.27m",   0xc00006, 0x100000, CRC(86698dff) SHA1(c39854a64e15358189508f6d63fb8d074abb4cbe) )
 
 	ROM_REGION( QSOUND_SIZE, "audiocpu", 0 ) // 64k for the audio CPU (+banks)
-	ROM_LOAD( "sfx.01",   0x00000, 0x08000, CRC(dfeb7a6d) SHA1(0b915e91c9bd9f4ec3feadf16c69c03c23ebf4d9) )
+	ROM_LOAD( "sfx.01",   0x00000, 0x08000, CRC(a579f3a9) SHA1(28ac6ee1018583072463ddeeb1495a66c6d61731) )
 	ROM_CONTINUE(         0x10000, 0x18000 )
-	ROM_LOAD( "sfx.02",   0x28000, 0x20000, CRC(0328f08c) SHA1(08be688329cdaa1bb223dac3b0660b28211de516) )
+	ROM_LOAD( "sfx.02",   0x28000, 0x20000, CRC(02cd863d) SHA1(74a7c671d146e6d9eec323a668e13c2ab1d60742) )
 
 	ROM_REGION( 0x400000, "qsound", 0 ) // QSound samples
-	ROM_LOAD16_WORD_SWAP( "sfx.11m",   0x000000, 0x200000, CRC(e33ef750) SHA1(dfe9cbde7d4681852d764eda8ec8704e5acf5cc6) )
+	ROM_LOAD16_WORD_SWAP( "sfx.11m",   0x000000, 0x200000, CRC(75b39290) SHA1(862ccb88fbf2f116cedd939f172c1e7ea6dbca02) )
 	ROM_LOAD16_WORD_SWAP( "sfx.12m",   0x200000, 0x200000, CRC(a05e3aab) SHA1(d4eb9cae66c74e956569fea8b815156fbd420f83) )
 
 	ROM_REGION( 0x20, "key", 0 )
@@ -5020,8 +5020,8 @@ GAME( 1994, ssf2t08,    ssf2t,    cps2,      cps2_2p6b, cps2_state, init_cps2, R
 GAME( 2024, ssf2t09,    ssf2t,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "hack", "Super Street Fighter II Turbo (940223ETC, difficulty fix)", MACHINE_SUPPORTS_SAVE )
 GAME( 2024, ssf2t10,    ssf2t,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "hack", "Super Street Fighter II Turbo (940223U, difficulty fix)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, ssf2tgmc,   ssf2t,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Super Street Fighter II Turbo: Grand Master Challenge (940311J, English Restoration, 2026-11-14)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, ssf2tuc,    ssf2t,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Super Street Fighter II EX: The Ultimate Championship (940223U, 2026-12-12)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, ssf2xucj,   ssf2t,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Super Street Fighter II EX: The Ultimate Championship (940223J, 2026-12-12)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, ssf2tuc,    ssf2t,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Super Street Fighter II EX: The Ultimate Championship (940223U, 2026-12-27)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, ssf2xucj,   ssf2t,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Super Street Fighter II EX: The Ultimate Championship (940223J, 2026-12-27)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, usf2u,      ssf2t,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Ultra Street Fighter II: The Final Challengers (940223U, Backport, 2026-12-12)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, usf2j,      ssf2t,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Ultra Street Fighter II: The Final Challengers (940223J, Backport, 2026-12-12)", MACHINE_SUPPORTS_SAVE )
 GAME( 2024, ssf2tnl,    ssf2t,    cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "Born2SPD", "Super Street Fighter II Turbo (New Legacy v0.9 beta, 2024-04-02)", MACHINE_SUPPORTS_SAVE )
