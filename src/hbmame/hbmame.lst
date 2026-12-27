@@ -5925,6 +5925,7 @@ ndo_a_td
 neo2048
 neo2500
 neo3d
+neobk3d
 neocstlv
 neodemo
 neogal1
@@ -5935,6 +5936,7 @@ neonopon
 neopang
 neopong
 neopong01
+neopl
 neoromjb
 neotest
 neothund
@@ -5944,7 +5946,6 @@ neotrisd3
 nblktiger
 ng4psyschk
 ng4ptest
-neopl
 ngem2k
 ngftdemo
 ngmontst
@@ -5954,7 +5955,7 @@ ngtetris
 ngym2610
 nosignal
 nsmb
-nsmbd                 // unplayable demo
+nsmbd
 nyan
 nyan01
 outrunn
