@@ -223,13 +223,9 @@ u16 cps2_state::cps1_cps_b_r(offs_t offset)
 	else
 	if (m_cps_version == 2)
 	{
-		if (offset == 0x10/2)
-		{
-			// UNKNOWN--only mmatrix appears to read this, and I'm not sure if the result is actually used
-			return m_cps_b_regs[0x10 / 2];
-		}
-		if (offset == 0x12/2)
-			return m_cps_b_regs[0x12 / 2];
+		// scanline relative to raster counter #1, #2
+		if (offset == 0x10/2 || offset == 0x12/2)
+			return m_raster_counter[offset & 1];
 	}
 #ifdef MAME_DEBUG
 	popmessage("CPS-B read port %02x contact MAMEDEV", offset * 2);
@@ -244,6 +240,15 @@ void cps2_state::cps1_cps_b_w(offs_t offset, u16 data, u16 mem_mask)
 
 	if (m_cps_version == 2)
 	{
+		if (offset == 0x10/2 || offset == 0x12/2)
+		{
+			m_raster_reload[offset & 1] = data & 0x1ff;
+
+			// manually reload counter
+			if (BIT(data, 15))
+				m_raster_counter[offset & 1] = m_raster_reload[offset & 1];
+		}
+
 		/* To mark scanlines for raster effects */
 		if (offset == 0x0e/2)
 		{
@@ -335,6 +340,7 @@ void cps2_state::init_cps2_video()
 	m_scanline1 = 262;
 	m_scanline2 = 262;
 	m_scancalls = 0;
+	m_raster_reload[0] = m_raster_reload[1] = 0x1ff;
 	m_last_sprite_offset = 0;
 	m_cps2_last_sprite_offset = 0;
 	m_pri_ctrl = 0;
@@ -624,6 +630,8 @@ VIDEO_START_MEMBER(cps2_state,cps)
 	save_item(NAME(m_scanline1));
 	save_item(NAME(m_scanline2));
 	save_item(NAME(m_scancalls));
+	save_item(NAME(m_raster_counter));
+	save_item(NAME(m_raster_reload));
 #if 0
 	/* these do not need to be saved, because they are recovered from cps_a_regs in cps1_postload */
 	save_item(NAME(m_scroll1x));
