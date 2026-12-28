@@ -21,6 +21,8 @@ New Games
 - [sd_sslamjam]         Street Slam, Jam Edition (v1.13)
 - [tondemo01]           Incredible Crisis
 - [transuni]            Transcendantal Universe demo (v1.0.1)
+- [xmcotaex]            X-Men: Children of the Atom EX (950105U, 2026-12-28)
+- [xmcotaexj]           X-Men: Children of the Atom EX (950105J, 2026-12-28)
 - [xmvsfplus]           X-Men Vs. Street Fighter PLUS (Euro 961004, v1.5)
 
 
