@@ -201,6 +201,8 @@ public:
 	int          m_scanline1 = 0;
 	int          m_scanline2 = 0;
 	int          m_scancalls = 0;
+	u16          m_raster_counter[2]{};
+	u16          m_raster_reload[2]{};
 
 	int          m_scroll1x = 0;
 	int          m_scroll1y = 0;

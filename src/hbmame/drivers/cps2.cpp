@@ -884,6 +884,10 @@ TIMER_DEVICE_CALLBACK_MEMBER(cps2_state::cps2_interrupt)
 	if (param == 0)
 		m_scancalls = 0;
 
+	// clock raster counters on each scanline increment (as capcom/cps1.cpp), so that games can read the beam position
+	for (int i = 0; i < 2; i++)
+		m_raster_counter[i] = param ? ((m_raster_counter[i] - 1) & 0x1ff) : m_raster_reload[i];
+
 	if (m_cps_b_regs[0x10 / 2] & 0x8000)
 		m_cps_b_regs[0x10 / 2] &= 0x1ff;
 

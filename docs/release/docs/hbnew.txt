@@ -7,6 +7,7 @@
 
 New Games
 ---------------------------------
+- [cybotsre]            Cyberbots: Fullmetal Madness (950420J, English Restoration, 2026-12-27)
 - [daimakair01]         Daimakaimura (Old Man Full Disguise)
 - [daimakair02]         Daimakaimura (Old Man Slow-Shot)
 - [dlairn]              Dragon's Lair (Neo-Geo port, v0.2.2)
@@ -26,17 +27,64 @@ Updated Games
 ---------------------------------
 - [another]             Another World (v1.0.2)
 - [cosmogngn]           Cosmo Gang the video (Neo-Geo port, v1.2.1)
+- [cybotsex]            Cyberbots EX (950420U, 2026-12-27)
+- [cybotsexj]           Cyberbots EX (950420J, 2026-12-27)
+- [dstlkcex]            Darkstalkers Chronicle EX (970913U, 2026-12-27)
+- [dstlkcexj]           Vampire Chronicle EX (970913J, 2026-12-27)
+- [dstlkex]             Darkstalkers: The Night Warriors EX (940705U, 2026-12-27)
+- [dstlkexj]            Vampire: The Night Warriors EX (940705J, 2026-12-27)
+- [ffex2j]              Final Fight EX CPS2 (Japan, 2026-12-27)
+- [ffex2r]              Final Fight EX CPS2 (English Restoration, 2026-12-27)
+- [ffex2u]              Final Fight EX CPS2 (USA, 2026-12-27)
 - [gaidenn]             Ninja Gaiden/Shadow Warriors (Neo-Geo port, v1.0.7)
+- [hsf2ex]              Hyper Street Fighter II EX (040202U, 2026-12-27)
+- [hsf2exj]             Hyper Street Fighter II EX (040202J, 2026-12-27)
 - [knightsn]            Knights of the Round (Neo-Geo port, v1.1.6)
 - [mysticrin]           Mystic Riders (Neo-Geo port, v2.2.0)
 - [mk3trlgy]            Mortal Kombat Trilogy (Backport, 2026-12-20)
+- [mshvsfre]            Marvel Super Heroes Vs. Street Fighter (970625U, English Restoration, 2026-09-17) - was mshvsfru
+- [mshvsfrej]           Marvel Super Heroes Vs. Street Fighter (970707J, Restoration, 2026-09-17) - was mshvsfrj
+- [nwarrex]             Night Warriors: Darkstalkers' Revenge EX (950316U, 2026-12-27)
+- [nwarrexj]            Vampire Hunter: Darkstalkers' Revenge EX (950316J, 2026-12-27)
+- [nwarrre]             Night Warriors: Darkstalkers' Revenge (950316U, English Restoration, 2026-12-27) - was nwarrru
 - [outrunn]             Out Run (Neo-Geo port, v2.2.0)
 - [psychosn]            Psycho Soldier (Neo-Geo port, v1.0.2)
 - [rastann]             Rastan (Neo-Geo port, v1.0.9)
-- [sfa3max]             Street Fighter Alpha 3 MAX (060207U, Backport, 2026-12-20)
-- [sfa3up]              Street Fighter Alpha 3 Upper (060613U, Backport, 2026-12-20)
-- [sfz3dup]             Street Fighter Zero 3 Double Upper (060119J, Backport, 2026-12-20)
-- [sfz3up]              Street Fighter Zero 3 Upper (060525J, Backport, 2026-12-20)
+- [sfa2ds]              Street Fighter Alpha 2 Dash (960826, PS2 Backport, 2026-12-11) - was sfa2d
+- [sfa2ex]              Street Fighter Alpha 2 EX (960826, 2026-12-27)
+- [sfa2gl]              Street Fighter Alpha 2 Gold (960826, PS2 Backport, 2026-12-11) - was sfa2g
+- [sfa2re]              Street Fighter Alpha 2 (960430U, English Restoration, 2026-10-11) - was sfa2ru
+- [sfa3max]             Street Fighter Alpha 3 MAX (060207U, Backport, 2026-12-27)
+- [sfa3re]              Street Fighter Alpha 3 (980904J, English Restoration, 2026-12-27) - was sfa3ru
+- [sfa3up]              Street Fighter Alpha 3 Upper (060613U, Backport, 2026-12-27)
+- [sfaex]               Street Fighter Alpha EX (950727U, Enhanced, 2026-12-27) - was sfaexu
+- [sfare]               Street Fighter Alpha: Warriors' Dreams (950727U, English Restoration, 2026-12-01) - was sfaru
+- [sfz2alre]            Street Fighter Zero 2 Alpha (960805A, English Restoration, 2026-10-11) - was sfz2alr
+- [sfz2dsa]             Street Fighter Zero 2 Dash (960826, English, PS2 Backport, 2026-12-11) - was sfz2da
+- [sfz2dsj]             Street Fighter Zero 2 Dash (960805J, PS2 Backport, 2026-12-11) - was sfz2d
+- [sfz2exj]             Street Fighter Zero 2 EX (960805J, 2026-12-27) - was sfz2ex
+- [sfz2rea]             Street Fighter Zero 2 (960430A, English Restoration, 2026-10-11) - was sfz2ra
+- [sfz2rej]             Street Fighter Zero 2 (960430J, English Restoration, 2026-10-11) - was sfz2rj
+- [sfz3dup]             Street Fighter Zero 3 Double Upper (060119J, Backport, 2026-12-27)
+- [sfz3rej]             Street Fighter Zero 3 (980904J, Japanese Restoration, 2026-12-27) - was sfz3rj
+- [sfz3up]              Street Fighter Zero 3 Upper (060525J, Backport, 2026-12-27)
+- [sfzexa]              Street Fighter Zero EX (950727A, Enhanced, 2026-12-27)
+- [sfzexj]              Street Fighter Zero EX (950727J, Enhanced, 2026-12-27)
+- [sfzrea]              Street Fighter Zero (950727A, English Restoration, 2026-12-01) - was sfzra
+- [sfzrej]              Street Fighter Zero (950727J, English Restoration, 2026-12-01) - was sfzrj
+- [ssf2tuc]             Super Street Fighter II EX: The Ultimate Championship (940223U, 2026-12-27)
+- [ssf2xucj]            Super Street Fighter II EX: The Ultimate Championship (940223J, 2026-12-27) - was ssf2xuc
+- [usf2j]               Ultra Street Fighter II: The Final Challengers (940223J, Backport, 2026-12-27)
+- [usf2u]               Ultra Street Fighter II: The Final Challengers (940223U, Backport, 2026-12-27)
+- [vhunt2arj]           Vampire Hunter 2 Arrange (970929J, 2026-12-27) - was vhunt2s03
+- [vhunt2aru]           Night Warriors 2 Arrange (970929J, English, 2026-12-27) - was vhunt2s02
+- [vhunt2te]            Night Warriors 2: Darkstalkers Revenge (970929J, English, 2026-12-07) - was vhunt2s01
+- [vsav2arj]            Vampire Savior 2 Arrange (970913J, 2026-12-27) - was vsav2s06
+- [vsav2aru]            Vampire Savior 2 Arrange (970913J, English, 2026-12-27) - was vsav2s05
+- [vsav2te]             Vampire Savior 2: The Lord of Vampire (970913J, English, 2026-12-07) - was vsav2s04
+- [vsavarj]             Vampire Savior Arrange (970519J, 2026-12-27) - was vsavs02
+- [vsavaru]             Vampire Savior Arrange (970519J, English, 2026-12-27) - was vsavs01
+- [vsavre]              Vampire Savior: The Lord of Vampire (970519U, English Restoration, 2026-12-07) - was vsavru
 
 
 
