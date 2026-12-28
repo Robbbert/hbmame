@@ -14,6 +14,7 @@ New Games
 - [fixfelix]            Fix-it Felix Jr (Neo-Geo port, 2026-11-23)
 - [gianan]              Great Giana Sisters Remake (3-level demo)
 - [kurogane]            Kurogane 2092 demo (v0.1.2)
+- [mvscre]              Marvel Vs. Capcom: Clash of Super Heroes (980123J, English Restoration, 2026-12-28)
 - [nbajamn]             NBA Jam (Neo-Geo port, v0.2.3)
 - [neobk3d]             3D engine demo (v0.2.0)
 - [pp2dx]               Pole Position II Deluxe (Neo-Geo port, v2.4.1)
