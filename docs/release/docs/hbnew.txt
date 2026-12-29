@@ -14,12 +14,15 @@ New Games
 - [fixfelix]            Fix-it Felix Jr (Neo-Geo port, 2026-11-23)
 - [gianan]              Great Giana Sisters Remake (3-level demo)
 - [kurogane]            Kurogane 2092 demo (v0.1.2)
+- [mvscre]              Marvel Vs. Capcom: Clash of Super Heroes (980123J, English Restoration, 2026-12-28)
 - [nbajamn]             NBA Jam (Neo-Geo port, v0.2.3)
 - [neobk3d]             3D engine demo (v0.2.0)
 - [pp2dx]               Pole Position II Deluxe (Neo-Geo port, v2.4.1)
 - [sd_sslamjam]         Street Slam, Jam Edition (v1.13)
 - [tondemo01]           Incredible Crisis
 - [transuni]            Transcendantal Universe demo (v1.0.1)
+- [xmcotaex]            X-Men: Children of the Atom EX (950105U, 2026-12-28)
+- [xmcotaexj]           X-Men: Children of the Atom EX (950105J, 2026-12-28)
 - [xmvsfplus]           X-Men Vs. Street Fighter PLUS (Euro 961004, v1.5)
 
 
@@ -40,10 +43,10 @@ Updated Games
 - [hsf2ex]              Hyper Street Fighter II EX (040202U, 2026-12-27)
 - [hsf2exj]             Hyper Street Fighter II EX (040202J, 2026-12-27)
 - [knightsn]            Knights of the Round (Neo-Geo port, v1.1.6)
-- [mysticrin]           Mystic Riders (Neo-Geo port, v2.2.0)
-- [mk3trlgy]            Mortal Kombat Trilogy (Backport, 2026-12-20)
+- [mk3trlgy]            Mortal Kombat Trilogy (Backport, 2026-12-28)
 - [mshvsfre]            Marvel Super Heroes Vs. Street Fighter (970625U, English Restoration, 2026-09-17) - was mshvsfru
 - [mshvsfrej]           Marvel Super Heroes Vs. Street Fighter (970707J, Restoration, 2026-09-17) - was mshvsfrj
+- [mysticrin]           Mystic Riders (Neo-Geo port, v2.2.0)
 - [nwarrex]             Night Warriors: Darkstalkers' Revenge EX (950316U, 2026-12-27)
 - [nwarrexj]            Vampire Hunter: Darkstalkers' Revenge EX (950316J, 2026-12-27)
 - [nwarrre]             Night Warriors: Darkstalkers' Revenge (950316U, English Restoration, 2026-12-27) - was nwarrru
