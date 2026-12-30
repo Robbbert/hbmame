@@ -19,8 +19,13 @@ New Games
 - [neobk3d]             3D engine demo (v0.2.0)
 - [pp2dx]               Pole Position II Deluxe (Neo-Geo port, v2.4.1)
 - [sd_sslamjam]         Street Slam, Jam Edition (v1.13)
+- [sfa3ex]              Street Fighter Alpha 3 EX (060207U, 2026-12-29)
+- [sfz3exj]             Street Fighter Zero 3 EX (060119J, 2026-12-29)
+- [sgemfre]             Super Gem Fighter Mini Mix (970904J, English Restoration, 2026-12-29)
 - [tondemo01]           Incredible Crisis
 - [transuni]            Transcendantal Universe demo (v1.0.1)
+- [vsavex]              Vampire Savior EX (970519U, 2026-12-29)
+- [vsavexj]             Vampire Savior EX (970519J, 2026-12-29)
 - [xmcotaex]            X-Men: Children of the Atom EX (950105U, 2026-12-28)
 - [xmcotaexj]           X-Men: Children of the Atom EX (950105J, 2026-12-28)
 - [xmvsfplus]           X-Men Vs. Street Fighter PLUS (Euro 961004, v1.5)
@@ -57,9 +62,9 @@ Updated Games
 - [sfa2ex]              Street Fighter Alpha 2 EX (960826, 2026-12-27)
 - [sfa2gl]              Street Fighter Alpha 2 Gold (960826, PS2 Backport, 2026-12-11) - was sfa2g
 - [sfa2re]              Street Fighter Alpha 2 (960430U, English Restoration, 2026-10-11) - was sfa2ru
-- [sfa3max]             Street Fighter Alpha 3 MAX (060207U, Backport, 2026-12-27)
-- [sfa3re]              Street Fighter Alpha 3 (980904J, English Restoration, 2026-12-27) - was sfa3ru
-- [sfa3up]              Street Fighter Alpha 3 Upper (060613U, Backport, 2026-12-27)
+- [sfa3max]             Street Fighter Alpha 3 MAX (060207U, Backport, 2026-12-29)
+- [sfa3re]              Street Fighter Alpha 3 (980904J, English Restoration, 2026-12-29)
+- [sfa3up]              Street Fighter Alpha 3 Upper (060613U, Backport, 2026-12-29)
 - [sfaex]               Street Fighter Alpha EX (950727U, Enhanced, 2026-12-27) - was sfaexu
 - [sfare]               Street Fighter Alpha: Warriors' Dreams (950727U, English Restoration, 2026-12-01) - was sfaru
 - [sfz2alre]            Street Fighter Zero 2 Alpha (960805A, English Restoration, 2026-10-11) - was sfz2alr
@@ -68,9 +73,9 @@ Updated Games
 - [sfz2exj]             Street Fighter Zero 2 EX (960805J, 2026-12-27) - was sfz2ex
 - [sfz2rea]             Street Fighter Zero 2 (960430A, English Restoration, 2026-10-11) - was sfz2ra
 - [sfz2rej]             Street Fighter Zero 2 (960430J, English Restoration, 2026-10-11) - was sfz2rj
-- [sfz3dup]             Street Fighter Zero 3 Double Upper (060119J, Backport, 2026-12-27)
-- [sfz3rej]             Street Fighter Zero 3 (980904J, Japanese Restoration, 2026-12-27) - was sfz3rj
-- [sfz3up]              Street Fighter Zero 3 Upper (060525J, Backport, 2026-12-27)
+- [sfz3dup]             Street Fighter Zero 3 Double Upper (060119J, Backport, 2026-12-29)
+- [sfz3rej]             Street Fighter Zero 3 (980904J, Japanese Restoration, 2026-12-29)
+- [sfz3up]              Street Fighter Zero 3 Upper (060525J, Backport, 2026-12-29)
 - [sfzexa]              Street Fighter Zero EX (950727A, Enhanced, 2026-12-27)
 - [sfzexj]              Street Fighter Zero EX (950727J, Enhanced, 2026-12-27)
 - [sfzrea]              Street Fighter Zero (950727A, English Restoration, 2026-12-01) - was sfzra

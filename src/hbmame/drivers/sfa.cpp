@@ -2995,6 +2995,37 @@ ROM_START( sgemf01 )
 	ROM_LOAD( "sgemf.key",    0x00, 0x14, CRC(3d604021) SHA1(f6189a7dcdd110f4d624cddfe2e51e49c40a0fdb) )
 ROM_END
 
+ROM_START( sgemfre )
+	ROM_REGION( CODE_SIZE, "maincpu", 0 )
+	ROM_LOAD16_WORD_SWAP( "pcfre.03", 0x000000, 0x80000, CRC(060c1ff3) SHA1(365f2b3d5fd053898b1981a598f097f2867ef25b) )
+	ROM_LOAD16_WORD_SWAP( "pcfre.04", 0x080000, 0x80000, CRC(6e9b4cfe) SHA1(c74f3c77a1deafd2f64c840b86953523328b6ec5) )
+	ROM_LOAD16_WORD_SWAP( "c74.p3",  0x100000, 0x80000, CRC(215655f6) SHA1(242c0f4401520f2a3b0deafc3a807b18b987e496) )
+	ROM_LOAD16_WORD_SWAP( "c74.p4",  0x180000, 0x80000, CRC(ea6f13ea) SHA1(1bc924a8a9da1d2ad7667685cdb92fe317a39aba) )
+	ROM_LOAD16_WORD_SWAP( "pcfre.07", 0x200000, 0x80000, CRC(c6b15e93) SHA1(2678e79d1b64bfc8fafcdee63fb6a9963a1a384b) )
+
+	ROM_REGION( 0x1400000, "gfx", 0 )
+	ROM_LOAD64_WORD( "pcfre.13m", 0x0000000, 0x400000, CRC(a487bf18) SHA1(536663287d643d8c3b6b662d7b2dd79f2de7cfc3) )
+	ROM_LOAD64_WORD( "pcfre.15m", 0x0000002, 0x400000, CRC(bd0569ae) SHA1(80ce75564247ac30f40cc7ea4da34d5aebdf7cad) )
+	ROM_LOAD64_WORD( "pcfre.17m", 0x0000004, 0x400000, CRC(66cb1a3d) SHA1(5be8d92e553700c661da6a499ece1f2aa3f73f5e) )
+	ROM_LOAD64_WORD( "pcfre.19m", 0x0000006, 0x400000, CRC(77f51261) SHA1(dd7b7e1eea5a35cafcf8815175c875058fea709b) )
+	ROM_LOAD64_WORD( "c74.c5",   0x1000000, 0x100000, CRC(0383897c) SHA1(aba14afa1d0c971afcee4317f480e88117d77b5e) )
+	ROM_LOAD64_WORD( "c74.c6",   0x1000002, 0x100000, CRC(76f91084) SHA1(3d1e32467f2aa5dd6fb96bd5c866ecc9691660fc) )
+	ROM_LOAD64_WORD( "c74.c7",   0x1000004, 0x100000, CRC(756c3754) SHA1(be2f709b90222a567f198f851cf07ffb0ad433d7) )
+	ROM_LOAD64_WORD( "c74.c8",   0x1000006, 0x100000, CRC(9ec9277d) SHA1(b7ceeaca30dfcdf498b61a6961f0aa1a068b8ec4) )
+
+	ROM_REGION( QSOUND_SIZE, "audiocpu", 0 )
+	ROM_LOAD( "c74.m1",   0x00000, 0x08000, CRC(254e5f33) SHA1(c413ec0630b9bdd15e64f42893eba8958a09b573) )
+	ROM_CONTINUE(         0x10000, 0x18000 )
+	ROM_LOAD( "c74.m2",   0x28000, 0x20000, CRC(6902f4f9) SHA1(9bfe4ddade3c666076d26a2b545120f6d059fd7c) )
+
+	ROM_REGION( 0x800000, "qsound", 0 )
+	ROM_LOAD16_WORD_SWAP( "c74.q1",   0x000000, 0x400000, CRC(a5dea005) SHA1(3ae79baf6ff5bd527f82b26f164c7e3c65423ae2) )
+	ROM_LOAD16_WORD_SWAP( "c74.q2",   0x400000, 0x400000, CRC(4ce235fe) SHA1(795b94557e954cc0e45fd3778b609064d57a34a2) )
+
+	ROM_REGION( 0x20, "key", 0 )
+	ROM_LOAD( "pfghtj.key",   0x00, 0x14, CRC(62297638) SHA1(efe090ffa8992823cfd787ade736df5487d69ca7) )
+ROM_END
+
 ROM_START( pfght01 )
 	ROM_REGION( CODE_SIZE, "maincpu", 0 )
 	ROM_LOAD16_WORD_SWAP( "c74j01.p1", 0x000000, 0x80000, CRC(d042b7c4) SHA1(d8bc507445f01d15fe57413d26d24376f1889183) )
@@ -3771,8 +3802,8 @@ ROM_END
 
 ROM_START( sfa3re )
 	ROM_REGION( CODE_SIZE, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "sz3j.03c", 0x000000, 0x80000, CRC(33de0069) SHA1(085924f012a90f05a73e55a302390c6576ad9189) )
-	ROM_LOAD16_WORD_SWAP( "sz3j.04c", 0x080000, 0x80000, CRC(9e919e7c) SHA1(3d95fea5fc1488f678978e14dabdb26caf4d9573) )
+	ROM_LOAD16_WORD_SWAP( "sz3j.03c", 0x000000, 0x80000, CRC(fcce66a9) SHA1(1cfb3349a8f9e8f8c14c21308ea66814c8354c4f) )
+	ROM_LOAD16_WORD_SWAP( "sz3j.04c", 0x080000, 0x80000, CRC(3250ebaa) SHA1(d0641c720c512c9ad5cf2f8493a918763fda4b2a) )
 	ROM_LOAD16_WORD_SWAP( "c78.p3",  0x100000, 0x80000, CRC(57fd0a40) SHA1(bc2d5f4d57117bbf58b1adb088e00424ef489e92) )
 	ROM_LOAD16_WORD_SWAP( "c78.p4",  0x180000, 0x80000, CRC(f6305f8b) SHA1(3fd1ebdbad96103aca604e950b488e52460a71ec) )
 	ROM_LOAD16_WORD_SWAP( "c78.p5",  0x200000, 0x80000, CRC(6eab0f6f) SHA1(f8d093dda65cf4e8a3000dc1b96355bb03dcb495) )
@@ -4455,8 +4486,8 @@ ROM_END
 
 ROM_START( sfz3rej )
 	ROM_REGION( CODE_SIZE, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "sz3j.03c", 0x000000, 0x80000, CRC(c452baa9) SHA1(f9cdfd35e6a067ecd580a1bd809b80b67f089186) )
-	ROM_LOAD16_WORD_SWAP( "sz3j.04c", 0x080000, 0x80000, CRC(44c06332) SHA1(944ac05b566314dab1becfdc507483654b1180a4) )
+	ROM_LOAD16_WORD_SWAP( "sz3j.03c", 0x000000, 0x80000, CRC(6ea1e39f) SHA1(c6edaa55c54a5bc3087c618c8d149c0213ed51b4) )
+	ROM_LOAD16_WORD_SWAP( "sz3j.04c", 0x080000, 0x80000, CRC(e116377f) SHA1(d00dfc3fa2bf16e97d6397c5f7e4ae4c06ef1da4) )
 	ROM_LOAD16_WORD_SWAP( "c78.p3",  0x100000, 0x80000, CRC(57fd0a40) SHA1(bc2d5f4d57117bbf58b1adb088e00424ef489e92) )
 	ROM_LOAD16_WORD_SWAP( "c78.p4",  0x180000, 0x80000, CRC(f6305f8b) SHA1(3fd1ebdbad96103aca604e950b488e52460a71ec) )
 	ROM_LOAD16_WORD_SWAP( "c78.p5",  0x200000, 0x80000, CRC(6eab0f6f) SHA1(f8d093dda65cf4e8a3000dc1b96355bb03dcb495) )
@@ -4997,6 +5028,7 @@ GAME( 2024, hsf2s15,    hsf2,     cps2,      cps2_2p6b, cps2_state, init_cps2, R
 GAME( 2026, hsf2re,     hsf2,     cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Hyper Street Fighter II: The Anniversary Edition (English Restoration, 2026-11-14)", MACHINE_SUPPORTS_SAVE )
 // Super Gem Fighter
 GAME( 1997, sgemf01,    sgemf,    cps2,      cps2_2p3b, cps2_state, init_cps2, ROT0, "hack", "Super Gem Fighter (970904U, Color remix)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, sgemfre,    sgemf,    cps2,      cps2_2p3b, cps2_state, init_cps2, ROT0, "strygo", "Super Gem Fighter Mini Mix (970904J, English Restoration, 2026-12-29)", MACHINE_SUPPORTS_SAVE )
 // Pocket Fighter
 GAME( 2008, pfght01,    sgemf,    cps2,      cps2_2p3b, cps2_state, init_cps2, ROT0, "Pipi899", "Pocket Fighter (970904J, Command Change, 2008-01-12)", MACHINE_SUPPORTS_SAVE )
 GAME( 2008, pfght02,    sgemf,    cps2,      cps2_2p3b, cps2_state, init_cps2, ROT0, "Pipi899", "Pocket Fighter (970904J, Enhanced Power, 2008-07-28)", MACHINE_SUPPORTS_SAVE )
@@ -5121,7 +5153,7 @@ GAME( 2009, sfa3s16,    sfa3,     cps2,      cps2_2p6bt,cps2_state, init_cps2, R
 GAME( 2009, sfa3s17,    sfa3,     cps2,      cps2_2p6bt,cps2_state, init_cps2, ROT0, "Pipi899", "Street Fighter Alpha 3 (980904E, Hidden Character Full Version Fix, 2009-09-27)", MACHINE_SUPPORTS_SAVE )
 GAME( 2009, sfa3s18,    sfa3,     cps2,      cps2_2p6bt,cps2_state, init_cps2, ROT0, "Pipi899", "Street Fighter Alpha 3 (980904E, Boss Special, 2009-07-03)", MACHINE_SUPPORTS_SAVE )
 GAME( 2009, sfa3s19,    sfa3,     cps2,      cps2_2p6bt,cps2_state, init_cps2, ROT0, "Dodowang", "Street Fighter Alpha 3 (980904U, Revision Version)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, sfa3re,     sfa3,     cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Street Fighter Alpha 3 (980904J, English Restoration, 2026-12-27)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, sfa3re,     sfa3,     cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Street Fighter Alpha 3 (980904J, English Restoration, 2026-12-29)", MACHINE_SUPPORTS_SAVE )
 // Street Fighter Zero 3
 GAME( 1998, sfz3j01,    sfa3,     cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "Pipi899", "Street Fighter Zero 3 (980904J, Balrog Lifts The Scene Crawl Limit)", MACHINE_SUPPORTS_SAVE )
 GAME( 1998, sfz3j02,    sfa3,     cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "Pipi899", "Street Fighter Zero 3 (980904J, Command Change)", MACHINE_SUPPORTS_SAVE )
@@ -5142,7 +5174,7 @@ GAME( 2007, sfz3j16,    sfa3,     cps2,      cps2_2p6b, cps2_state, init_cps2, R
 GAME( 2009, sfz3j17,    sfa3,     cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "Pipi899", "Street Fighter Zero 3 (980904J, Shin Edition, 2009-01-01)", MACHINE_SUPPORTS_SAVE )
 GAME( 2020, sfz3j18,    sfa3,     cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "0xZERO3", "Street Fighter Zero 3 (980629J, Training Edition v1.1)", MACHINE_SUPPORTS_SAVE )
 GAME( 2022, sfz3j19,    sfa3,     cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "0xZERO3", "Street Fighter Zero 3 (980629J, Training Edition v1.2)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, sfz3rej,    sfa3,     cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Street Fighter Zero 3 (980904J, Japanese Restoration, 2026-12-27)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, sfz3rej,    sfa3,     cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Street Fighter Zero 3 (980904J, Japanese Restoration, 2026-12-29)", MACHINE_SUPPORTS_SAVE )
 GAME( 2022, sfz3mix13,  sfa3,     dead_cps2, cps2_2p6b, cps2_state, init_cps2, ROT0, "Zero800", "Street Fighter Zero 3 (Mix 0.13)", MACHINE_SUPPORTS_SAVE )
 // Super Puzzle Fighter II X
 GAME( 1996, spf2t01,    spf2t,    cps2,      cps2_2p2b, cps2_state, init_cps2, ROT0, "hack", "Super Puzzle Fighter II Turbo (960620U, Boss Hack)", MACHINE_SUPPORTS_SAVE )
