@@ -22,6 +22,8 @@ New Games
 - [sgemfre]             Super Gem Fighter Mini Mix (970904J, English Restoration, 2026-12-29)
 - [tondemo01]           Incredible Crisis
 - [transuni]            Transcendantal Universe demo (v1.0.1)
+- [vsavex]              Vampire Savior EX (970519U, 2026-12-29)
+- [vsavexj]             Vampire Savior EX (970519J, 2026-12-29)
 - [xmcotaex]            X-Men: Children of the Atom EX (950105U, 2026-12-28)
 - [xmcotaexj]           X-Men: Children of the Atom EX (950105J, 2026-12-28)
 - [xmvsfplus]           X-Men Vs. Street Fighter PLUS (Euro 961004, v1.5)
