@@ -31,6 +31,7 @@
 */
 
 #include "emu.h"
+#include "abc1600_fpu.h"
 #include "abc1600_v.h"
 #include "abc1600_mmu.h"
 #include "bus/abcbus/abcbus.h"
@@ -115,6 +116,7 @@ public:
 		driver_device(mconfig, type, tag),
 		m_maincpu(*this, MC68008P8_TAG),
 		m_mac(*this, "mac"),
+		m_fpu(*this, "fpu"),
 		m_dma0(*this, Z8410AB1_0_TAG),
 		m_dma1(*this, Z8410AB1_1_TAG),
 		m_dma2(*this, Z8410AB1_2_TAG),
@@ -140,6 +142,7 @@ public:
 private:
 	required_device<m68008_device> m_maincpu;
 	required_device<abc1600_mmu_device> m_mac;
+	required_device<abc1600_fpu_slot_device> m_fpu;
 	required_device<z80dma_device> m_dma0;
 	required_device<z80dma_device> m_dma1;
 	required_device<z80dma_device> m_dma2;
@@ -531,6 +534,9 @@ void abc1600_state::fw1_w(uint8_t data)
 
 	// density select
 	m_fdc->dden_w(BIT(data, 1));
+
+	// 9229B divides 16 MHz to 1 MHz for 5.25" drives and to 2 MHz for 8" drives
+	m_fdc->set_unscaled_clock(XTAL(64'000'000) / (BIT(data, 3) ? 64 : 32));
 }
 
 
@@ -972,6 +978,7 @@ u8 abc1600_state::scc_irq_ack_r()
 static void abc1600_floppies(device_slot_interface &device)
 {
 	device.option_add("525qd", FLOPPY_525_QD);
+	device.option_add("8dsdd", FLOPPY_8_DSDD);
 }
 
 void abc1600_state::floppy_formats(format_registration &fr)
@@ -1051,6 +1058,7 @@ void abc1600_state::abc1600(machine_config &config)
 	m_mac->set_addrmap(AS_PROGRAM, &abc1600_state::mac_mem);
 	m_mac->set_addrmap(m68000_base_device::AS_CPU_SPACE, &abc1600_state::cpu_space_map);
 	m_mac->set_cpu(m_maincpu);
+	m_mac->set_fpu(m_fpu);
 	m_mac->set_pack_callback(ABC1600_MOVER_TAG, FUNC(abc1600_mover_device::cpu_pack_tick));
 	m_mac->in_tren_cb<0>().set(FUNC(abc1600_state::read_tren0));
 	m_mac->out_tren_cb<0>().set(FUNC(abc1600_state::write_tren0));
@@ -1058,6 +1066,8 @@ void abc1600_state::abc1600(machine_config &config)
 	m_mac->out_tren_cb<1>().set(m_bus1, FUNC(abcbus_slot_device::write_tren));
 	m_mac->in_tren_cb<2>().set(m_bus2, FUNC(abcbus_slot_device::read_tren));
 	m_mac->out_tren_cb<2>().set(m_bus2, FUNC(abcbus_slot_device::write_tren));
+
+	ABC1600_FPU_SLOT(config, m_fpu, XTAL(64'000'000)/8, abc1600_fpu_cards, nullptr);
 
 	// video hardware
 	abc1600_mover_device &mover(ABC1600_MOVER(config, ABC1600_MOVER_TAG, XTAL(64'000'000)));
