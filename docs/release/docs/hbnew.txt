@@ -57,7 +57,7 @@ Updated Games
 - [sfa2ex]              Street Fighter Alpha 2 EX (960826, 2026-12-27)
 - [sfa2gl]              Street Fighter Alpha 2 Gold (960826, PS2 Backport, 2026-12-11) - was sfa2g
 - [sfa2re]              Street Fighter Alpha 2 (960430U, English Restoration, 2026-10-11) - was sfa2ru
-- [sfa3max]             Street Fighter Alpha 3 MAX (060207U, Backport, 2026-12-27)
+- [sfa3max]             Street Fighter Alpha 3 MAX (060207U, Backport, 2026-12-29)
 - [sfa3re]              Street Fighter Alpha 3 (980904J, English Restoration, 2026-12-29)
 - [sfa3up]              Street Fighter Alpha 3 Upper (060613U, Backport, 2026-12-29)
 - [sfaex]               Street Fighter Alpha EX (950727U, Enhanced, 2026-12-27) - was sfaexu
@@ -68,7 +68,7 @@ Updated Games
 - [sfz2exj]             Street Fighter Zero 2 EX (960805J, 2026-12-27) - was sfz2ex
 - [sfz2rea]             Street Fighter Zero 2 (960430A, English Restoration, 2026-10-11) - was sfz2ra
 - [sfz2rej]             Street Fighter Zero 2 (960430J, English Restoration, 2026-10-11) - was sfz2rj
-- [sfz3dup]             Street Fighter Zero 3 Double Upper (060119J, Backport, 2026-12-27)
+- [sfz3dup]             Street Fighter Zero 3 Double Upper (060119J, Backport, 2026-12-29)
 - [sfz3rej]             Street Fighter Zero 3 (980904J, Japanese Restoration, 2026-12-29)
 - [sfz3up]              Street Fighter Zero 3 Upper (060525J, Backport, 2026-12-29)
 - [sfzexa]              Street Fighter Zero EX (950727A, Enhanced, 2026-12-27)
