@@ -19,6 +19,8 @@ New Games
 - [neobk3d]             3D engine demo (v0.2.0)
 - [pp2dx]               Pole Position II Deluxe (Neo-Geo port, v2.4.1)
 - [sd_sslamjam]         Street Slam, Jam Edition (v1.13)
+- [sfa3ex]              Street Fighter Alpha 3 EX (060207U, 2026-12-29)
+- [sfz3exj]             Street Fighter Zero 3 EX (060119J, 2026-12-29)
 - [sgemfre]             Super Gem Fighter Mini Mix (970904J, English Restoration, 2026-12-29)
 - [tondemo01]           Incredible Crisis
 - [transuni]            Transcendantal Universe demo (v1.0.1)
