@@ -19,6 +19,7 @@ New Games
 - [neobk3d]             3D engine demo (v0.2.0)
 - [pp2dx]               Pole Position II Deluxe (Neo-Geo port, v2.4.1)
 - [sd_sslamjam]         Street Slam, Jam Edition (v1.13)
+- [sgemfre]             Super Gem Fighter Mini Mix (970904J, English Restoration, 2026-12-29)
 - [tondemo01]           Incredible Crisis
 - [transuni]            Transcendantal Universe demo (v1.0.1)
 - [xmcotaex]            X-Men: Children of the Atom EX (950105U, 2026-12-28)

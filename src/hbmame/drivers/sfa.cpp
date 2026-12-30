@@ -2995,6 +2995,37 @@ ROM_START( sgemf01 )
 	ROM_LOAD( "sgemf.key",    0x00, 0x14, CRC(3d604021) SHA1(f6189a7dcdd110f4d624cddfe2e51e49c40a0fdb) )
 ROM_END
 
+ROM_START( sgemfre )
+	ROM_REGION( CODE_SIZE, "maincpu", 0 )
+	ROM_LOAD16_WORD_SWAP( "pcfre.03", 0x000000, 0x80000, CRC(060c1ff3) SHA1(365f2b3d5fd053898b1981a598f097f2867ef25b) )
+	ROM_LOAD16_WORD_SWAP( "pcfre.04", 0x080000, 0x80000, CRC(6e9b4cfe) SHA1(c74f3c77a1deafd2f64c840b86953523328b6ec5) )
+	ROM_LOAD16_WORD_SWAP( "c74.p3",  0x100000, 0x80000, CRC(215655f6) SHA1(242c0f4401520f2a3b0deafc3a807b18b987e496) )
+	ROM_LOAD16_WORD_SWAP( "c74.p4",  0x180000, 0x80000, CRC(ea6f13ea) SHA1(1bc924a8a9da1d2ad7667685cdb92fe317a39aba) )
+	ROM_LOAD16_WORD_SWAP( "pcfre.07", 0x200000, 0x80000, CRC(c6b15e93) SHA1(2678e79d1b64bfc8fafcdee63fb6a9963a1a384b) )
+
+	ROM_REGION( 0x1400000, "gfx", 0 )
+	ROM_LOAD64_WORD( "pcfre.13m", 0x0000000, 0x400000, CRC(a487bf18) SHA1(536663287d643d8c3b6b662d7b2dd79f2de7cfc3) )
+	ROM_LOAD64_WORD( "pcfre.15m", 0x0000002, 0x400000, CRC(bd0569ae) SHA1(80ce75564247ac30f40cc7ea4da34d5aebdf7cad) )
+	ROM_LOAD64_WORD( "pcfre.17m", 0x0000004, 0x400000, CRC(66cb1a3d) SHA1(5be8d92e553700c661da6a499ece1f2aa3f73f5e) )
+	ROM_LOAD64_WORD( "pcfre.19m", 0x0000006, 0x400000, CRC(77f51261) SHA1(dd7b7e1eea5a35cafcf8815175c875058fea709b) )
+	ROM_LOAD64_WORD( "c74.c5",   0x1000000, 0x100000, CRC(0383897c) SHA1(aba14afa1d0c971afcee4317f480e88117d77b5e) )
+	ROM_LOAD64_WORD( "c74.c6",   0x1000002, 0x100000, CRC(76f91084) SHA1(3d1e32467f2aa5dd6fb96bd5c866ecc9691660fc) )
+	ROM_LOAD64_WORD( "c74.c7",   0x1000004, 0x100000, CRC(756c3754) SHA1(be2f709b90222a567f198f851cf07ffb0ad433d7) )
+	ROM_LOAD64_WORD( "c74.c8",   0x1000006, 0x100000, CRC(9ec9277d) SHA1(b7ceeaca30dfcdf498b61a6961f0aa1a068b8ec4) )
+
+	ROM_REGION( QSOUND_SIZE, "audiocpu", 0 )
+	ROM_LOAD( "c74.m1",   0x00000, 0x08000, CRC(254e5f33) SHA1(c413ec0630b9bdd15e64f42893eba8958a09b573) )
+	ROM_CONTINUE(         0x10000, 0x18000 )
+	ROM_LOAD( "c74.m2",   0x28000, 0x20000, CRC(6902f4f9) SHA1(9bfe4ddade3c666076d26a2b545120f6d059fd7c) )
+
+	ROM_REGION( 0x800000, "qsound", 0 )
+	ROM_LOAD16_WORD_SWAP( "c74.q1",   0x000000, 0x400000, CRC(a5dea005) SHA1(3ae79baf6ff5bd527f82b26f164c7e3c65423ae2) )
+	ROM_LOAD16_WORD_SWAP( "c74.q2",   0x400000, 0x400000, CRC(4ce235fe) SHA1(795b94557e954cc0e45fd3778b609064d57a34a2) )
+
+	ROM_REGION( 0x20, "key", 0 )
+	ROM_LOAD( "pfghtj.key",   0x00, 0x14, CRC(62297638) SHA1(efe090ffa8992823cfd787ade736df5487d69ca7) )
+ROM_END
+
 ROM_START( pfght01 )
 	ROM_REGION( CODE_SIZE, "maincpu", 0 )
 	ROM_LOAD16_WORD_SWAP( "c74j01.p1", 0x000000, 0x80000, CRC(d042b7c4) SHA1(d8bc507445f01d15fe57413d26d24376f1889183) )
@@ -4997,6 +5028,7 @@ GAME( 2024, hsf2s15,    hsf2,     cps2,      cps2_2p6b, cps2_state, init_cps2, R
 GAME( 2026, hsf2re,     hsf2,     cps2,      cps2_2p6b, cps2_state, init_cps2, ROT0, "strygo", "Hyper Street Fighter II: The Anniversary Edition (English Restoration, 2026-11-14)", MACHINE_SUPPORTS_SAVE )
 // Super Gem Fighter
 GAME( 1997, sgemf01,    sgemf,    cps2,      cps2_2p3b, cps2_state, init_cps2, ROT0, "hack", "Super Gem Fighter (970904U, Color remix)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, sgemfre,    sgemf,    cps2,      cps2_2p3b, cps2_state, init_cps2, ROT0, "strygo", "Super Gem Fighter Mini Mix (970904J, English Restoration, 2026-12-29)", MACHINE_SUPPORTS_SAVE )
 // Pocket Fighter
 GAME( 2008, pfght01,    sgemf,    cps2,      cps2_2p3b, cps2_state, init_cps2, ROT0, "Pipi899", "Pocket Fighter (970904J, Command Change, 2008-01-12)", MACHINE_SUPPORTS_SAVE )
 GAME( 2008, pfght02,    sgemf,    cps2,      cps2_2p3b, cps2_state, init_cps2, ROT0, "Pipi899", "Pocket Fighter (970904J, Enhanced Power, 2008-07-28)", MACHINE_SUPPORTS_SAVE )
