@@ -5850,15 +5850,16 @@ caravan                                // HB
 cbarrel                                // HB
 centuryxi
 cheshire
-cndi		/* Chip n Dale Intro */
+cndi
 cndi01
 cnbe
 cnbe2018
 cphd
 cninjan
-columnsn	/* 2000 (c) 1990 Sega */
+columnsn
 columnsncd
 cosmogngn
+crs68k
 csw2
 csw2s01
 csw2s02
@@ -5876,8 +5877,8 @@ dti01
 dwi
 dwi01
 fantzonen
-ffeast		// Frog Feast
-ffeastd		// Frog Feast demo
+ffeast
+ffeastd
 ffightn
 fixfelix
 flapchck
@@ -5934,6 +5935,7 @@ neo2048
 neo2500
 neo3d
 neobk3d
+neobk3f
 neocstlv
 neodemo
 neogal1
@@ -5986,6 +5988,7 @@ rci
 rickdx
 robocopn
 rtypen
+salamandn
 samantha
 santabll
 sbpf
@@ -6008,6 +6011,7 @@ spkick
 spkick2
 ssodan
 ssridersn
+starbladn
 syscheck
 teot
 test01		// MVS Test 01 by Furrtek
@@ -6033,6 +6037,7 @@ wolf3d
 wrldracr
 wrldracr01
 wrldracr02
+x99gp
 xeno
 xeviousn
 xeviousn01
