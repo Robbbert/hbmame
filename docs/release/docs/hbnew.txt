@@ -15,9 +15,9 @@ New Games
 - [gianan]              Great Giana Sisters Remake (3-level demo)
 - [kurogane]            Kurogane 2092 demo (v0.1.2)
 - [mvscre]              Marvel Vs. Capcom: Clash of Super Heroes (980123J, English Restoration, 2026-12-28)
-- [nbajamn]             NBA Jam (Neo-Geo port, v0.2.3)
+- [nbajamn]             NBA Jam (Neo-Geo port, v0.2.9)
 - [neobk3d]             3D engine demo (v0.2.0)
-- [pp2dx]               Pole Position II Deluxe (Neo-Geo port, v2.4.1)
+- [pp2dx]               Pole Position II Deluxe (Neo-Geo port, v3.0.0)
 - [sd_sslamjam]         Street Slam, Jam Edition (v1.13)
 - [sfa3ex]              Street Fighter Alpha 3 EX (060207U, 2026-12-29)
 - [sfz3exj]             Street Fighter Zero 3 EX (060119J, 2026-12-29)
@@ -33,7 +33,7 @@ New Games
 
 Updated Games
 ---------------------------------
-- [another]             Another World (v1.0.2)
+- [another]             Another World (v1.0.3)
 - [cosmogngn]           Cosmo Gang the video (Neo-Geo port, v1.2.1)
 - [cybotsex]            Cyberbots EX (950420U, 2026-12-27)
 - [cybotsexj]           Cyberbots EX (950420J, 2026-12-27)
@@ -48,6 +48,7 @@ Updated Games
 - [hsf2ex]              Hyper Street Fighter II EX (040202U, 2026-12-27)
 - [hsf2exj]             Hyper Street Fighter II EX (040202J, 2026-12-27)
 - [knightsn]            Knights of the Round (Neo-Geo port, v1.1.6)
+- [lresort02]           Last Resort ++ (v0.2.0)
 - [mk3trlgy]            Mortal Kombat Trilogy (Backport, 2026-12-28)
 - [mshvsfre]            Marvel Super Heroes Vs. Street Fighter (970625U, English Restoration, 2026-09-17) - was mshvsfru
 - [mshvsfrej]           Marvel Super Heroes Vs. Street Fighter (970707J, Restoration, 2026-09-17) - was mshvsfrj
@@ -55,7 +56,7 @@ Updated Games
 - [nwarrex]             Night Warriors: Darkstalkers' Revenge EX (950316U, 2026-12-27)
 - [nwarrexj]            Vampire Hunter: Darkstalkers' Revenge EX (950316J, 2026-12-27)
 - [nwarrre]             Night Warriors: Darkstalkers' Revenge (950316U, English Restoration, 2026-12-27) - was nwarrru
-- [outrunn]             Out Run (Neo-Geo port, v2.2.0)
+- [outrunn]             Out Run (Neo-Geo port, v3.0.4)
 - [psychosn]            Psycho Soldier (Neo-Geo port, v1.0.2)
 - [rastann]             Rastan (Neo-Geo port, v1.0.9)
 - [sfa2ds]              Street Fighter Alpha 2 Dash (960826, PS2 Backport, 2026-12-11) - was sfa2d
@@ -82,6 +83,7 @@ Updated Games
 - [sfzrej]              Street Fighter Zero (950727J, English Restoration, 2026-12-01) - was sfzrj
 - [ssf2tuc]             Super Street Fighter II EX: The Ultimate Championship (940223U, 2026-12-27)
 - [ssf2xucj]            Super Street Fighter II EX: The Ultimate Championship (940223J, 2026-12-27) - was ssf2xuc
+- [tumblepn]            Tumble Pop (Neo-Geo port, v1.0.2)
 - [usf2j]               Ultra Street Fighter II: The Final Challengers (940223J, Backport, 2026-12-27)
 - [usf2u]               Ultra Street Fighter II: The Final Challengers (940223U, Backport, 2026-12-27)
 - [vhunt2arj]           Vampire Hunter 2 Arrange (970929J, 2026-12-27) - was vhunt2s03

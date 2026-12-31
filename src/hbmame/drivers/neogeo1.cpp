@@ -2302,15 +2302,15 @@ ROM_END
 
 ROM_START( lresort02 ) // lresortpp
 	ROM_REGION( 0x100000, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "024s02.p1", 0, 0x80000, CRC(b8ed3196) SHA1(fe4ad449ae4b789b5760bcfa16f982fa9033f88a) )
+	ROM_LOAD16_WORD_SWAP( "024s02.p1", 0, 0x80000, CRC(0ecac2d3) SHA1(f6f96313c909f06ffd8bc27b98c85dc652ad50fa) )
 
 	NEO_SFIX_128K( "024s02.s1", CRC(1e8ed2a1) SHA1(34cd377e8d5815af2cdd1917f5dbdad0af672bda) )
 
-	NEO_BIOS_AUDIO_128K( "024.m1", CRC(cec19742) SHA1(ab6c6ba7737e68d2420a0617719c6d4c89039c45) )
+	NEO_BIOS_AUDIO_128K( "024s02.m1", CRC(352fa7d6) SHA1(df4101fb7c5d43d08997ffd6b0146cd5019a65db) )
 
-	ROM_REGION( 0x200000, "ymsnd:adpcma", 0 )
-	ROM_LOAD( "024.v1", 0x000000, 0x100000, CRC(efdfa063) SHA1(e4609ecbcc1c820758f229da5145f51285b50555) )
-	ROM_LOAD( "024.v2", 0x100000, 0x100000, CRC(3c7997c0) SHA1(8cb7e8e69892b19d318978370dbc510d51b06a69) )
+	ROM_REGION( 0x1000000, "ymsnd:adpcma", 0 )
+	ROM_LOAD( "024s02.v1", 0x000000, 0x800000, CRC(1f9bf131) SHA1(23b8dde53ce12e5b5c5706c775974a44adf3b4d0) )
+	ROM_LOAD( "024s02.v2", 0x800000, 0x800000, CRC(522e1614) SHA1(97e131b089cc2fc77d6995724cf051ff5491981e) )
 
 	ROM_REGION( 0x300000, "sprites", 0 )
 	ROM_LOAD16_BYTE( "024.c1", 0x000000, 0x100000, CRC(3617c2dc) SHA1(8de2643a618272f8aa1c705363edb007f4a5f5b7) )
@@ -5341,7 +5341,7 @@ GAME( 2004, lans2004s01,    shocktr2, neogeo,        neogeo,   neogeo_state, ini
 GAME( 1990, lbowling01,     lbowling, neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "CD_conv", "League Bowling (CD Conversion)", MACHINE_SUPPORTS_SAVE )
 // Last Resort
 GAME( 1992, lresort01,      lresort,  neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "Xyahzhs", "Last Resort (Plus Max)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, lresort02,      lresort,  neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "Bendk97", "Last Resort ++ (v0.1.2)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, lresort02,      lresort,  neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "Bendk97", "Last Resort ++ (v0.2.0)", MACHINE_SUPPORTS_SAVE )
 // Magical Drop III
 GAME( 2018, magdrop3s01,    magdrop3, neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "GSC2007", "Magical Drop III (Enable Hidden Characters V1)", MACHINE_SUPPORTS_SAVE )
 GAME( 2018, magdrop3s02,    magdrop3, neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "GSC2007/Shyma.X/Gaston90", "Magical Drop III (Remix Edition 1.0, 2018-08-03)", MACHINE_SUPPORTS_SAVE )
