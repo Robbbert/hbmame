@@ -593,7 +593,7 @@ ROM_END
 
 ROM_START( blazstar03 ) // blazstarpp v0.2.0
 	ROM_REGION( 0x300000, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "239s03.p1",  0x000000, 0x100000, CRC(ac442c0e) SHA1(fa71aa4268981fd300a1ad4e5797465bdd4699dd) )
+	ROM_LOAD16_WORD_SWAP( "239s03.p1",  0x000000, 0x100000, CRC(4a82976a) SHA1(9438bd47971563c4f400fc27445f2a9cd910550c) )
 	ROM_LOAD16_WORD_SWAP( "239.p2", 0x100000, 0x200000, CRC(9a9f4154) SHA1(f8805453d0995c8fa16cd9accfb7a990071ca630) )
 
 	NEO_SFIX_128K( "239s03.s1", CRC(c3edcb9d) SHA1(54cbc424dd924164d0ebcb30e81b0c7d9a8b0b70) )
@@ -2302,7 +2302,7 @@ ROM_END
 
 ROM_START( lresort02 ) // lresortpp
 	ROM_REGION( 0x100000, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "024s02.p1", 0, 0x80000, CRC(0ecac2d3) SHA1(f6f96313c909f06ffd8bc27b98c85dc652ad50fa) )
+	ROM_LOAD16_WORD_SWAP( "024s02.p1", 0, 0x80000, CRC(4b1b4fef) SHA1(dea8ab036812ae1ce410cc8dc31faaf3fa1b2d9b) )
 
 	NEO_SFIX_128K( "024s02.s1", CRC(1e8ed2a1) SHA1(34cd377e8d5815af2cdd1917f5dbdad0af672bda) )
 
@@ -5246,7 +5246,7 @@ GAME( 2026, bjourney02,     bjourney, neogeo,        neogeo,   neogeo_state, ini
 // Blazing Star
 GAME( 2021, blazstar01,     blazstar, neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "NeoCvera", "Blazing Star (Stage Select hack)", MACHINE_SUPPORTS_SAVE )
 GAME( 2021, blazstar02,     blazstar, neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "Kuze", "Blazing Star (remove bonus sound)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, blazstar03,     blazstar, neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "Bendk97", "Blazing Star ++ (v0.2.0)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, blazstar03,     blazstar, neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "Bendk97", "Blazing Star ++ (v0.2.1)", MACHINE_SUPPORTS_SAVE )
 // Breakers
 GAME( 1996, breakers01,     breakers, neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "kawada7278", "Breakers (Mode Easy)", MACHINE_SUPPORTS_SAVE )
 GAME( 1996, breakers02,     breakers, neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "Yumeji", "Breakers (Enable Hidden Character)", MACHINE_SUPPORTS_SAVE )
@@ -5341,7 +5341,7 @@ GAME( 2004, lans2004s01,    shocktr2, neogeo,        neogeo,   neogeo_state, ini
 GAME( 1990, lbowling01,     lbowling, neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "CD_conv", "League Bowling (CD Conversion)", MACHINE_SUPPORTS_SAVE )
 // Last Resort
 GAME( 1992, lresort01,      lresort,  neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "Xyahzhs", "Last Resort (Plus Max)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, lresort02,      lresort,  neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "Bendk97", "Last Resort ++ (v0.2.0)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, lresort02,      lresort,  neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "Bendk97", "Last Resort ++ (v0.2.1)", MACHINE_SUPPORTS_SAVE )
 // Magical Drop III
 GAME( 2018, magdrop3s01,    magdrop3, neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "GSC2007", "Magical Drop III (Enable Hidden Characters V1)", MACHINE_SUPPORTS_SAVE )
 GAME( 2018, magdrop3s02,    magdrop3, neogeo,        neogeo,   neogeo_state, init_neogeo,    ROT0, "GSC2007/Shyma.X/Gaston90", "Magical Drop III (Remix Edition 1.0, 2018-08-03)", MACHINE_SUPPORTS_SAVE )
