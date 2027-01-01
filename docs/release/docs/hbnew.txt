@@ -1,7 +1,7 @@
 ﻿What's new in HBMAME
 ====================
 
-2027-0x-xx 0.2xx.x
+2027-01-xx 0.2xx.x
 
 
 
@@ -13,9 +13,13 @@ New Games
 - [daimakair02]         Daimakaimura (Old Man Slow-Shot)
 - [dlairn]              Dragon's Lair (Neo-Geo port, v0.2.2)
 - [fixfelix]            Fix-it Felix Jr (Neo-Geo port, 2026-11-23)
+- [future27]            2027 the future is now demo (v0.1.0)
 - [gianan]              Great Giana Sisters Remake (3-level demo)
 - [kurogane]            Kurogane 2092 demo (v0.1.2)
+- [ladykilln]           Lady Killer (Neo-Geo port)
+- [lstalker]            Land Stalker (Neo-Geo port)
 - [mvscre]              Marvel Vs. Capcom: Clash of Super Heroes (980123J, English Restoration, 2026-12-28)
+- [mwiv]                Monster World IV (Neo-Geo port)
 - [nbajamn]             NBA Jam (Neo-Geo port, v0.2.10)
 - [neobk3d]             3D engine demo (v0.2.0)
 - [neobk3f]             3D engine demo free movement (v0.7.0)
