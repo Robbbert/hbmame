@@ -194,6 +194,7 @@ function linkProjects_hbmame_hbmame(_target, _subtarget)
 		"galaxian",
 		"gottlieb",
 		"igs",
+		"invaders",
 		"irem",
 		"itech",
 		"jaleco",
@@ -469,6 +470,20 @@ files {
 	MAME_DIR .. "src/mame/igs/igsmahjong.cpp",
 }
 
+createHBMAMEProjects(_target, _subtarget, "invaders")
+files {
+	MAME_DIR .. "src/hbmame/invaders/attackfc.cpp",
+	MAME_DIR .. "src/hbmame/invaders/claybust.cpp",
+	MAME_DIR .. "src/hbmame/invaders/galactic.cpp",
+	MAME_DIR .. "src/hbmame/invaders/invaders.cpp",
+	MAME_DIR .. "src/hbmame/invaders/invcomm.cpp",
+	MAME_DIR .. "src/hbmame/invaders/schaser.cpp",
+	MAME_DIR .. "src/hbmame/invaders/sflush.cpp",
+	MAME_DIR .. "src/hbmame/invaders/skylove.cpp",
+	MAME_DIR .. "src/hbmame/invaders/spcenctr.cpp",
+	MAME_DIR .. "src/hbmame/invaders/yosaku.cpp",
+}
+
 createHBMAMEProjects(_target, _subtarget, "irem")
 files {
 	MAME_DIR .. "src/hbmame/drivers/m52.cpp",
@@ -564,9 +579,6 @@ files {
 
 createHBMAMEProjects(_target, _subtarget, "midway")
 files {
-	MAME_DIR .. "src/hbmame/drivers/invcomm.cpp",
-	MAME_DIR .. "src/hbmame/drivers/invaders.cpp",
-	MAME_DIR .. "src/hbmame/drivers/spcenctr.cpp",
 	MAME_DIR .. "src/hbmame/drivers/astrocde.cpp",
 	MAME_DIR .. "src/mame/bally/astrocde_v.cpp",
 	MAME_DIR .. "src/mame/bally/csd.cpp",
@@ -1015,19 +1027,12 @@ files {
 
 createHBMAMEProjects(_target, _subtarget, "misc")
 files {
-	MAME_DIR .. "src/hbmame/drivers/attackfc.cpp",
-	MAME_DIR .. "src/hbmame/drivers/claybust.cpp",
 	MAME_DIR .. "src/hbmame/drivers/dotrikun.cpp",
-	MAME_DIR .. "src/hbmame/drivers/galactic.cpp",
 	MAME_DIR .. "src/hbmame/drivers/goldnpkr.cpp",
 	MAME_DIR .. "src/hbmame/drivers/kyugo.cpp",
 	MAME_DIR .. "src/hbmame/drivers/mcatadv.cpp",
 	MAME_DIR .. "src/hbmame/drivers/monaco.cpp",
-	MAME_DIR .. "src/hbmame/drivers/schaser.cpp",
-	MAME_DIR .. "src/hbmame/drivers/sflush.cpp",
-	MAME_DIR .. "src/hbmame/drivers/skylove.cpp",
 	MAME_DIR .. "src/hbmame/drivers/timelimit.cpp",
-	MAME_DIR .. "src/hbmame/drivers/yosaku.cpp",
 	MAME_DIR .. "src/hbmame/drivers/vamphalf.cpp",
 	MAME_DIR .. "src/mame/misc/vamphalf_prot.cpp",
 	MAME_DIR .. "src/hbmame/drivers/hh_sm510.cpp",
