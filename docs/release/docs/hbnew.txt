@@ -45,7 +45,7 @@ Updated Games
 - [another]             Another World (v1.0.3)
 - [blazstar03]          Blazing Star ++ (v0.2.1)
 - [cninjan]             Caveman Ninja (Neo-Geo port, v1.0.4)
-- [cosmogngn]           Cosmo Gang the video (Neo-Geo port, v1.2.1)
+- [cosmogngn]           Cosmo Gang the video (Neo-Geo port, v1.2.3)
 - [cybotsex]            Cyberbots EX (950420U, 2026-12-27)
 - [cybotsexj]           Cyberbots EX (950420J, 2026-12-27)
 - [dstlkcex]            Darkstalkers Chronicle EX (970913U, 2026-12-27)
@@ -67,9 +67,10 @@ Updated Games
 - [nwarrex]             Night Warriors: Darkstalkers' Revenge EX (950316U, 2026-12-27)
 - [nwarrexj]            Vampire Hunter: Darkstalkers' Revenge EX (950316J, 2026-12-27)
 - [nwarrre]             Night Warriors: Darkstalkers' Revenge (950316U, English Restoration, 2026-12-27) - was nwarrru
-- [outrunn]             Out Run (Neo-Geo port, v3.0.4)
+- [outrunn]             Out Run (Neo-Geo port, v3.0.5)
 - [psychosn]            Psycho Soldier (Neo-Geo port, v1.0.2)
-- [rastann]             Rastan (Neo-Geo port, v1.0.9)
+- [rastann]             Rastan (Neo-Geo port, v1.0.11)
+- [rtypen]              R-Type (Neo-Geo port, v1.4.10)
 - [sfa2ds]              Street Fighter Alpha 2 Dash (960826, PS2 Backport, 2026-12-11) - was sfa2d
 - [sfa2ex]              Street Fighter Alpha 2 EX (960826, 2026-12-27)
 - [sfa2gl]              Street Fighter Alpha 2 Gold (960826, PS2 Backport, 2026-12-11) - was sfa2g
