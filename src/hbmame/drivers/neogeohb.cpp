@@ -186,6 +186,8 @@ NUM GAME YEAR COMPANY                 TITLE
 430 0276 2012 NeoGeoFreak             Time's Up!
 431 0273 2006 Rastersoft              Frog Feast
 436 0275 2010 CeL                     Neo Pang
+437 0202 2026 Greg C Martin           Outrun: Baja Tour (https://github.com/gregcmartin/neobaja)
+438 9995 2026 Wovou                   Tetris the Grand Master (port) (https://www.neo-arcadia.com/jeux/tetris-the-grand-master-neo-geo/)
 443 1234 2012 M.Priewe                Santaball
 444 1234 2018 kl3mousse               Sea Fighter
 447 0600 2021 M.Priewe                Hypernoid
@@ -270,6 +272,7 @@ NUM GAME YEAR COMPANY                 TITLE
 784 0784 2026 Eagle Software          No Signal Z Alpha (https://github.com/eaglesoftware777/neogeosdk/)
 785 0785 2026 Eagle Software          Mahjong Demo (https://github.com/eaglesoftware777/neogeosdk/)
 787 0787 2026 Eagle Software          Century XI (https://github.com/eaglesoftware777/neogeosdk/)
+792 0792 2026 Nicoklem                R-Type Leo (port) (https://kanjinan.github.io/)
 931 0931 2026 Bendk97                 Caveman Ninja (port) (https://bendk97.itch.io/)
 934 0934 2026 Bendk97                 Psycho Soldier (port) (https://bendk97.itch.io/)
 935 0935 2026 Bendk97                 Tumble Pop (port) (https://bendk97.itch.io/)
@@ -1491,6 +1494,45 @@ ROM_START( neopang )
 	ROM_REGION( 0x200000, "sprites", 0 )
 	ROM_LOAD16_BYTE( "436.c1", 0, 0x100000, CRC(62f5405c) SHA1(f9eb8d1838da9953aecf40c3314c608ab655cb8f) )
 	ROM_LOAD16_BYTE( "436.c2", 1, 0x100000, CRC(e1183030) SHA1(60262d53ab12314db5e5c00a94463500abe3e8b0) )
+ROM_END
+
+
+// 437: Baja Tour by Greg C Martin
+ROM_START( bajatour )
+	ROM_REGION( 0x100000, "maincpu", 0 )
+	// First half all FF, so discarded
+	ROM_LOAD16_WORD_SWAP( "437.p1", 0, 0x100000, CRC(25c033ca) SHA1(0b43f146e58ec59e6774672a126805d6beb50976) )
+	ROM_CONTINUE(0, 0x100000)
+
+	NEO_SFIX_128K( "437.s1", CRC(a3591257) SHA1(b8817d950b7e387bed8065f3bf43c61c3f4abc66) )
+
+	NEO_BIOS_AUDIO_128K( "437.m1", CRC(8efd7449) SHA1(e447b447487385f1e2403d7048f4da94bc1c6b45) )
+
+	ROM_REGION( 0x400000, "ymsnd:adpcma", 0 )
+	ROM_LOAD( "437.v1", 0x000000, 0x200000, CRC(a31da1cb) SHA1(6d3baffc80481471c4912e84afd8294eaca9b476) )
+	ROM_LOAD( "437.v2", 0x200000, 0x200000, CRC(bf282522) SHA1(3250b79557bb3d59532b8863a0f5824cb8f30ae7) )
+
+	ROM_REGION( 0x800000, "sprites", 0 )
+	ROM_LOAD16_BYTE( "437.c1", 0, 0x400000, CRC(1c5d63ce) SHA1(13448c19ccc3f1dbd0e71d8df919fe4d38c5ec33) )
+	ROM_LOAD16_BYTE( "437.c2", 1, 0x400000, CRC(6a8aaa2a) SHA1(958e210c8a1978918325c4812f3be3af16ded3cf) )
+ROM_END
+
+
+// 438: Tetris the Grand Master port by Wovou
+ROM_START( tgmn )
+	ROM_REGION( 0x800000, "maincpu", 0 )
+	ROM_LOAD16_WORD_SWAP( "438.p1", 0, 0x800000, CRC(5497ab32) SHA1(9a79288574120c4870dae6c6650f82f8a08249d7) )
+
+	NEO_SFIX_128K( "438.s1", CRC(cf61cf94) SHA1(01b1bc9518939b526696f8524b60c5e057238843) )
+
+	NEO_BIOS_AUDIO_128K( "438.m1", CRC(763b2b62) SHA1(df3479b1e31e60a601efa0b175af651082024b9f) )
+
+	ROM_REGION( 0x1000000, "ymsnd:adpcma", 0 )
+	ROM_LOAD( "437.v1", 0, 0x1000000, CRC(90e44e2d) SHA1(03c61f87d81248e6fb45d04ca573a663ce20b9a1) )
+
+	ROM_REGION( 0x4000000, "sprites", 0 )
+	ROM_LOAD16_BYTE( "438.c1", 0, 0x2000000, CRC(d80ed7fe) SHA1(c62e224f0f31ee2817429d1e839781f4b04aacf2) )
+	ROM_LOAD16_BYTE( "438.c2", 1, 0x2000000, CRC(a434f9ec) SHA1(c5e037c440545347f8834e50b91475521333a1cd) )
 ROM_END
 
 
@@ -3297,6 +3339,24 @@ ROM_START( centuryxi )
 ROM_END
 
 
+// 792: R-Type Leo port by NicoKlem
+ROM_START( rtypeleon )
+	ROM_REGION( 0x800000, "maincpu", 0 )
+	ROM_LOAD16_WORD_SWAP( "792.p1", 0, 0x800000, CRC(e525aec4) SHA1(83677e73e0f96ea82ba3780e4e1a5b808509abfb) )
+
+	NEO_SFIX_128K( "792.s1", CRC(83cc95d4) SHA1(a35bb0ae4c8f2cb7811e0b33d861289553e28250) )
+
+	NEO_BIOS_AUDIO_128K( "792.m1", CRC(864409ae) SHA1(337256b079c1eeaf73671b3c0948e6c40ab962d6) )
+
+	ROM_REGION( 0x1000000, "ymsnd:adpcma", 0 )
+	ROM_LOAD( "792.v1", 0, 0x1000000, CRC(316ac031) SHA1(976ff68cd60c28ecd596fea0cb13b1fa972fee53) )
+
+	ROM_REGION( 0x800000, "sprites", 0 )
+	ROM_LOAD16_BYTE( "792.c1", 0, 0x400000, CRC(ebde8b16) SHA1(166846d411c0118c62253f8fe56b38fdad15c55e) )
+	ROM_LOAD16_BYTE( "792.c2", 1, 0x400000, CRC(0402c0b8) SHA1(21ecb8726791bc034fb57688d1d63b22c518fd43) )
+ROM_END
+
+
 // 931: Caveman Ninja port by Bendk97
 ROM_START( cninjan )
 	ROM_REGION( 0x200000, "maincpu", 0 )
@@ -3454,10 +3514,10 @@ ROM_END
 // 974: Star Blade port by Bendk97
 ROM_START( starbladn )
 	ROM_REGION( 0x800000, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "974.p1", 0x000000, 0x100000, CRC(c019af04) SHA1(94d863ea2e3d4701e5bf9c117060dbbdd66192f6) )
+	ROM_LOAD16_WORD_SWAP( "974.p1", 0x000000, 0x100000, CRC(3f2297fb) SHA1(5d292914baf1abd3ce8b13106b9d8fcfdac47ff2) )
 	ROM_LOAD16_WORD_SWAP( "974.p2", 0x100000, 0x400000, CRC(688142fb) SHA1(11b8cdd8ad970778d2437cba7985f543a1d85049) )
 	ROM_LOAD16_WORD_SWAP( "974.p3", 0x500000, 0x200000, CRC(266fab90) SHA1(128be65b0c88c743df47119a1554044eef8dbdd9) )
-	ROM_LOAD16_WORD_SWAP( "974.p4", 0x700000, 0x100000, CRC(c6dde866) SHA1(4af22164787ada43319d4cddc880c2b44936b501) )
+	ROM_LOAD16_WORD_SWAP( "974.p4", 0x700000, 0x100000, CRC(e8e31ff6) SHA1(da992ff54136b2a35d3add6d133faa0d3e23b885) )
 
 	NEO_SFIX_128K( "974.s1", CRC(bb7a207d) SHA1(dac9e36450247c11f931654cb1df84735736021a) )
 
@@ -5228,6 +5288,7 @@ GAME( 2026, psychosn,     neogeo,   neogeo,          neogeo,  neogeo_state, init
 GAME( 2026, pulirulan,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "PuLiRuLa (Neo-Geo port, v1.0.0)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, rastann,      neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Rastan (Neo-Geo port, v1.0.11)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, robocopn,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Teo Tormo", "Robocop (Neo-Geo port, v13)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, rtypeleon,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Nicoklem", "R-Type Leo (Neo-Geo port, v1.0)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, rtypen,       neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "R-Type (Neo-Geo port, v1.4.10)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, salamandn,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Saebaryo", "Salamander (Neo-Geo port, 2026-12-13)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, shdancern,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "ShinobiZ", "Shadow Dancer (Neo-Geo port)", MACHINE_SUPPORTS_SAVE )
@@ -5236,7 +5297,8 @@ GAME( 2026, snowbrosn,    neogeo,   neogeo,          neogeo,  neogeo_state, init
 GAME( 2026, sotbn,        neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Shadow of the Beast (Neo-Geo port, v1.0.6)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, ssodan,       neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Sword of Sodan (Neo-Geo port, beta-0.5)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, ssridersn,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Sunset Riders (Neo-Geo port, v1.7.2)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, starbladn,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Star Blade (Neo-Geo port, v0.1.2)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, starbladn,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Star Blade (Neo-Geo port, v1.0.0)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, tgmn,         neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Wovou", "Tetris the Grandmaster (Neo-Geo port)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, thunderxn,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Saebaryo", "Thunder Cross (Neo-Geo port, 2026-12-12)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, tmntn,        neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Arcade Perfect Ports", "Teenage Mutant Ninja Turtles (Neo-Geo port, v1.2)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, tumblepn,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Tumble Pop (Neo-Geo port, v1.0.2)", MACHINE_SUPPORTS_SAVE )
@@ -5267,6 +5329,7 @@ GAME( 2017, badapple,     neogeo,   neogeo,          neogeo,  neogeo_state, init
 GAME( 2017, badapple01,   badapple, neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "BEY", "Bad Apple demo (v2)", MACHINE_SUPPORTS_SAVE )
 GAME( 2017, badapple02,   badapple, neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "HP Man", "Bad Apple demo (Giga Power Edition)", MACHINE_SUPPORTS_SAVE )
 GAME( 2025, baddudesn,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "La Casa De Ruivo / Neo Byte Force", "Bad Dudes vs Dragonninja Burger Edition demo (2025-06-28)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, bajatour,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Greg C Martin", "Baja Outrun: Baja Tour", MACHINE_SUPPORTS_SAVE )
 GAME( 2025, bbb2d1,       neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Pixelheart", "Bang Bang Busters 2 (demo 1)", MACHINE_SUPPORTS_SAVE )
 GAME( 2025, bbb2d2,       neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Pixelheart", "Bang Bang Busters 2 (demo 2)", MACHINE_SUPPORTS_SAVE )
 GAME( 2002, beast,        neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Jeff Kurtz", "Shadow of the Beast (Neo-Geo Demo)", MACHINE_IMPERFECT_GRAPHICS | MACHINE_SUPPORTS_SAVE )

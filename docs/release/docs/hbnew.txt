@@ -7,6 +7,7 @@
 
 New Games
 ---------------------------------
+- [bajatour]            Baja Outrun: Baja Tour
 - [crs68k]              Neo Cho Ren Sha 68k (Neo-Geo port, v1)
 - [cybotsre]            Cyberbots: Fullmetal Madness (950420J, English Restoration, 2026-12-27)
 - [daimakair01]         Daimakaimura (Old Man Full Disguise)
@@ -24,12 +25,14 @@ New Games
 - [neobk3d]             3D engine demo (v0.2.0)
 - [neobk3f]             3D engine demo free movement (v0.7.0)
 - [pp2dx]               Pole Position II Deluxe (Neo-Geo port, v3.2.0)
+- [rtypeleon]           R-Type Leo (Neo-Geo port, v1.0)
 - [salamandn]           Salamander (Neo-Geo port, 2026-12-13)
 - [sd_sslamjam]         Street Slam, Jam Edition (v1.13)
 - [sfa3ex]              Street Fighter Alpha 3 EX (060207U, 2026-12-29)
 - [sfz3exj]             Street Fighter Zero 3 EX (060119J, 2026-12-29)
 - [sgemfre]             Super Gem Fighter Mini Mix (970904J, English Restoration, 2026-12-29)
-- [starbladn]           Star Blade (Neo-Geo port, v0.1.2)
+- [starbladn]           Star Blade (Neo-Geo port, v1.0.0)
+- [tgmn]                Tetris the Grandmaster (Neo-Geo port)
 - [tondemo01]           Incredible Crisis
 - [transuni]            Transcendantal Universe demo (v1.0.1)
 - [vsavex]              Vampire Savior EX (970519U, 2026-12-29)
